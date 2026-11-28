@@ -347,6 +347,6 @@
     file and an empty vendor reply through `data_store.read` and `daily_data.yahoo_raw`; the
     classification check reads only the entries and appendices.
 - Checks: `tutorial_check docs/REPRODUCE.md` passes (23 blocks run, 21 compared, 7 skipped);
-  the touched test modules pass (106 tests); `ctx drift` 0 problems; links clean.
+  the `relative` tests (14) and the modules that read the index and the inventory (`test_repro_entry_points`, `test_tutorials`, `test_data_inventory`, `test_front_door_links`: 92) pass; `ctx drift` 0 problems; links clean.
 - Next: an R22 test that runs all 25 recomputations against the index's table, then final
   verification at 7:30 ET.

@@ -352,9 +352,10 @@ with exact-stop fills versus −10.15% with gap-aware fills; 34 of 127 overnight
 through the stop) stand on the
 writeup and the web, not on a run a reader can repeat. The program's audits of the paper
 trader's own records are different: 24 of the program's 54 studies read only committed source
-and the `data/live_runs` archive, and their figures reproduce offline from a direct call of the
-audit function (for example `archived_incomplete_bar_materiality()` in the tool), which
-`--audits` only smoke-tests. Six are listed in appendix A (studies #44, #45 and #47–#50; #46 is
+and the `data/live_runs` archive, and their figures reproduce offline from the audit function:
+`--audits` runs seventeen of them (it calls only the functions that take no arguments and end in
+`_audit`), and the other seven, such as `archived_incomplete_bar_materiality()`, need a direct
+call. Six are listed in appendix A (studies #44, #45 and #47–#50; #46 is
 not one of them) and eighteen in appendix B.
 
 ### R7. What win rate does a bracket need to break even after costs?
@@ -689,23 +690,26 @@ not printed. Where a node records a DSR, the printed DSR equals it to the precis
 where it records a range of p-values, the printed values agree to rounding (the two edge cases,
 `F404709` and `F404730`, are spelled out in the table). **Does not show:** era Sharpes and the
 vol-matched columns of the other rows, or that the series are right (re-running the rules needs
-the private snapshots). **One observation, recorded for the owner, not changed:** when a family's
-members form a single cluster (every single-member product and ratio test, and `F404714`,
-`F404729`, `F404730`), the cross-trial Sharpe variance is zero, so SR0 is 0 whatever prior is
-declared and the declared prior never moves those DSRs; the recorded DSRs were computed the
-same way. **Verified here:** on every test run,
+the private snapshots). **One observation, recorded for the owner, not changed:** in the
+13 rows whose SR0 is 0.00 (`F404714`, `F404729`, `F404730`, `F404731`, `F404732`, `F404733`, `F404734`, `F404735`, `F404736`, `F366200`, `F366201`, `F366202`, `F366204`), the family's
+members form a single cluster, so the cross-trial Sharpe variance is zero, SR0 is 0 whatever
+prior is declared and the declared prior never moves those DSRs; the recorded DSRs were computed
+the same way. **Verified here:** on every test run,
 [`tests/test_reproduce_recomputations.py`](../tests/test_reproduce_recomputations.py) runs all 25
-commands and holds each to its row of the table, and the `F404737` recipe below to its figures.
+commands and holds each to its row of the table (the printed figures, the family, and every
+four-decimal p-value the last column cites), holds the counts and lists in this paragraph and the
+priors below to the table and the ledger, and holds the vol-matched figures in the table and the
+prose to the checked output of the recipe below.
 
-The vol-matched recomputation for `F404738`: the cash leg is read from the ETF-timing search's
-turn-of-month rule, which holds only cash on most sessions, carried to the family's own
-sessions, and the verdict series is negated because the domain asks whether the funds *lose* to
-SPY (`sign=-1` in `src/research/daily_domains.py`). For `F404737` the same recipe with
-`benchmark, search, sign = "TR-20261008T152822Z-80310298#0", "TR-20261008T152830Z-b81f40c2", 1`
-prints, in ascending order, held SSO −0.37, timed SSO daily +0.02, timed SPY +0.07 and tranched
-SSO +0.08 (the writeup's grid order is +0.02 / +0.08 / +0.07 / −0.37), and SPA 0.417 / 0.419 /
-0.402. Its first 224 sessions precede the first cash-only session (2007-06-13), so their rate
-is carried back. The writeup's active DSR (0.04) is not recomputed here.
+The vol-matched recomputations for `F404737` and `F404738`: the cash leg is read from the
+ETF-timing search's turn-of-month rule, which holds only cash on most sessions, and carried to
+each family's own sessions; `F404738`'s verdict series is negated because the domain asks
+whether the funds *lose* to SPY (`sign=-1` in `src/research/daily_domains.py`). Each member is
+labelled by its grid parameters. For `F404737`, `SSO` is SSO held and the other three are
+timed by SPY's 200-day average; the writeup lists them in grid order, `SSO daily SPY 200`
++0.02, `SSO tranched SPY 200` +0.08, `SPY daily SPY 200` +0.07 and `SSO` −0.37. Its first 224
+sessions precede the first cash-only session (2007-06-13), so their rate is carried back. The
+writeup's active DSR (0.04) is not recomputed here.
 
 ```bash
 venv/bin/python - <<'EOF'
@@ -719,39 +723,50 @@ recs = list(trials.iter_trials())
 key = {r.key: r for r in recs}
 tom = next(r for r in recs if r.run_id == "TR-20261006T005054Z-9e4bbccf"
            and r.spec["params"]["params"] == {"first": -1, "last": 3, "off": "cash"})
-benchmark, search, sign = "TR-20261008T153109Z-f7cca740#0", "TR-20261008T153110Z-b4f08d24", -1
-members = [r.key for r in recs if r.run_id == search and r.status == "ok"]
-series = {k: stored_returns(s) for k, s in trials.load_returns([tom] + [key[k] for k in members + [benchmark]]).items()}
-
-t = series[tom.key]
+t = stored_returns(trials.load_returns([tom])[tom.key])
 month = pd.Series(t.index.to_period("M"), index=t.index)
 cash_only = (month.groupby(month).cumcount(ascending=False) + 1 > 2) & (month.groupby(month).cumcount() + 1 > 3)
 rate = (t / t.index.to_series().diff().dt.days).where(cash_only).dropna()   # per calendar day
-bench = series[benchmark]
-cash = rate.reindex(rate.index.union(bench.index)).ffill().bfill().reindex(bench.index) \
-       * bench.index.to_series().diff().dt.days.fillna(1)
 
-matched = {k: sign * stats.vol_matched_active(series[k], bench, cash) for k in members}
-for k in sorted(members, key=lambda k: stats.annualized_sharpe(sign * matched[k])):
-    print(f"{' '.join(map(str, key[k].spec['params']['params'].values())):<5} vol-matched Sharpe {stats.annualized_sharpe(sign * matched[k]):+.2f}")
-best = max(matched, key=lambda k: stats.annualized_sharpe(matched[k]))
-print("SPA on the negated series:" if sign < 0 else "SPA:", " / ".join(f"{t['spa_pvalue']:.3f}" for t in stats.familywise(matched, best)))
+for finding, benchmark, search, sign in (
+        ("F404737", "TR-20261008T152822Z-80310298#0", "TR-20261008T152830Z-b81f40c2", 1),
+        ("F404738", "TR-20261008T153109Z-f7cca740#0", "TR-20261008T153110Z-b4f08d24", -1)):
+    members = [r.key for r in recs if r.run_id == search and r.status == "ok"]
+    series = {k: stored_returns(s) for k, s in trials.load_returns([key[k] for k in members + [benchmark]]).items()}
+    bench = series[benchmark]
+    cash = rate.reindex(rate.index.union(bench.index)).ffill().bfill().reindex(bench.index) \
+           * bench.index.to_series().diff().dt.days.fillna(1)
+    matched = {k: sign * stats.vol_matched_active(series[k], bench, cash) for k in members}
+    print(finding)
+    for k in sorted(members, key=lambda k: stats.annualized_sharpe(sign * matched[k])):
+        label = " ".join(map(str, key[k].spec["params"]["params"].values()))
+        print(f"  {label:<20} vol-matched Sharpe {stats.annualized_sharpe(sign * matched[k]):+.2f}")
+    best = max(matched, key=lambda k: stats.annualized_sharpe(matched[k]))
+    print("  SPA on the negated series:" if sign < 0 else "  SPA:",
+          " / ".join(f"{b['spa_pvalue']:.3f}" for b in stats.familywise(matched, best)))
 EOF
 ```
 
 <!-- tutorial: expected -->
 ```text
-FFTY  vol-matched Sharpe -0.74
-IPO   vol-matched Sharpe -0.53
-FPX   vol-matched Sharpe -0.38
-ARKK  vol-matched Sharpe -0.28
-SPHB  vol-matched Sharpe -0.28
-SPA on the negated series: 0.004 / 0.001 / 0.002
+F404737
+  SSO                  vol-matched Sharpe -0.37
+  SSO daily SPY 200    vol-matched Sharpe +0.02
+  SPY daily SPY 200    vol-matched Sharpe +0.07
+  SSO tranched SPY 200 vol-matched Sharpe +0.08
+  SPA: 0.417 / 0.419 / 0.402
+F404738
+  FFTY                 vol-matched Sharpe -0.74
+  IPO                  vol-matched Sharpe -0.53
+  FPX                  vol-matched Sharpe -0.38
+  ARKK                 vol-matched Sharpe -0.28
+  SPHB                 vol-matched Sharpe -0.28
+  SPA on the negated series: 0.004 / 0.001 / 0.002
 ```
 
 The 25 commands (run any of them; add `--all` to list every member's active Sharpe, which the
 per-member figures in the Recorded column need). Each passes its prior explicitly. Omitting `--prior` reads the
-latest run's recorded value instead, which agrees for 24 of the 25 (checked 2026-11-28); for `F404708`
+latest run's recorded value instead, which agrees for 24 of the 25; for `F404708`
 the recorded verdict charged H404701's registered 4, while the tax-loss run itself declared 7:
 
 ```text
@@ -1049,11 +1064,12 @@ new HEAD, and eighteen execution-risk audit rows were relabelled after a third r
 inputs committed 63, private snapshot 21, not obtainable 9, public network 8, nothing to run 26.
 Offline, 62 commands or audits run, 35 stop at an input check with the reason, one
 (`screener_lab refresh`) exits 0 having screened nothing, and two are servers that were not
-started. **The eighteen `D6_*` audit rows** are labelled by what reproduces their figures: each
-audit reads committed source and the `data/live_runs` archive and runs offline (`--audits`, or a
-direct call for the two it skips), while the writeup's own `--selfcheck` command stops at its
-input check because it also needs four never-committed CSVs; only
-`D6_software_risk_fallback_freshness_audit` needs bytes no clone holds. **Figures:** for each run
+started. **The nineteen `D6_*` audit rows:** eighteen are labelled by what reproduces their
+figures, since each audit reads committed source and the `data/live_runs` archive and runs
+offline (sixteen through `--audits`, two by a direct call, because `--audits` calls only the
+functions that take no arguments), while the writeup's own `--selfcheck` command stops at its
+input check because it also needs four never-committed CSVs; the nineteenth,
+`D6_software_risk_fallback_freshness_audit`, needs bytes no clone holds. **Figures:** for each run
 that prints a figure its writeup records, the classifier compared one: 36 match and 8 do not (`F185_narrative_traversal_rederived`, `F186_staleness_detector_revalidated`, `F241_opposing_exit_gap_accounting`, `LIVE_backtest_parity_census`, `PT01_substrate_readiness`, `SCREENER_value_growth_sentiment`, `UI_surface_unification`, `WEB_HYGIENE_QUESTION`). The
 Notes record further figures that have moved since (at least eleven more rows), so read them
 before relying on a writeup's numbers. `tests/test_tutorials.py` fails if a writeup under
@@ -1133,7 +1149,7 @@ before relying on a writeup's numbers. `tests/test_tutorials.py` fails if a writ
 | [`D6_trader_singleton_launch_safety_audit`](research/D6_trader_singleton_launch_safety_audit.md) | read-only operational-risk audit; no live/config/service change authorized | `tools/overnight_gap_risk_study.py` | Committed: the audit reads committed source and the data/live_runs archive; the writeup's own --selfcheck command needs four never-committed CSVs | the audit runs (--audits: ok); the documented --selfcheck exits 1 at its input check | trader_singleton_launch_safety_audit() hashes only committed source: ops/, live/, config_modules/live.py and the root AGENTS.md, README.md and OPERATIONS.md. A direct offline call reproduces 6 launch paths, 2 with the full preflight and 0 with an atomic lock. No trader was started. |
 | [`D6_unfilled_parent_phantom_trade_audit`](research/D6_unfilled_parent_phantom_trade_audit.md) | read-only reachability and archive-provenance audit; no live/config/order-path change authorized | `tools/overnight_gap_risk_study.py` | Committed: the audit reads committed source and the data/live_runs archive; the writeup's own --selfcheck command needs four never-committed CSVs | the audit runs (--audits: ok); the documented --selfcheck exits 1 at its input check | unfilled_parent_phantom_trade_audit() reads only committed source plus the archive. A direct offline call reproduces 6 inference warnings joined to 5 unique target_hit trade rows, 1 of the warnings a duplicate. |
 | [`D6_unresolved_close_back_to_back_reentry_audit`](research/D6_unresolved_close_back_to_back_reentry_audit.md) | reproducible reachability + archive-boundary audit; no live/config/order-path change authorized | `tools/overnight_gap_risk_study.py` | Committed: the audit reads committed source and the data/live_runs archive; the writeup's own --selfcheck command needs four never-committed CSVs | the audit runs (--audits: ok); the documented --selfcheck exits 1 at its input check | The audit reads only committed source plus the archive. A direct offline call reproduces 32 back-to-back entries, 2 of them ~14 s after a fill-unavailable timeout. --audits shows 17/18 ok but exits 1 because _durable_ordering_audit lacks its CSV. |
-| [`DATA_REDISTRIBUTION_AUDIT`](research/DATA_REDISTRIBUTION_AUDIT.md) | Decision (2026-10-09): option A, implemented; no restricted vendor observations committed | `tools/data_inventory.py` | Committed: committed manifests under docs/research/data/ and the trial ledger; checks local_research_data/ if present | runs; prints restricted and public: 0 (0.0 MB) | The invariant holds (0 restricted in the public tree). Other counts grew: 31 private sets cited by 267 trials (writeup: 24/197), all absent here. The writeup says the 24 migrated files stay in git history. export_pages and research_ui were not run. |
+| [`DATA_REDISTRIBUTION_AUDIT`](research/DATA_REDISTRIBUTION_AUDIT.md) | Decision (2026-10-09): option A, implemented; no restricted vendor observations committed | `tools/data_inventory.py` | Committed: committed manifests under docs/research/data/ and the trial ledger; checks local_research_data/ if present | runs; prints restricted and public: 0 (0.0 MB) | The invariant holds (0 restricted in the public tree). Other counts grew: 31 private sets cited by 219 trials (267 citations; writeup: 24 sets, 197 trials), all absent here. The writeup says the 24 migrated files stay in git history. export_pages and research_ui were not run. |
 | [`F176_vol_target_provenance`](research/F176_vol_target_provenance.md) | provenance audit: source facts reproduce; four quoted Sharpe figures not recoverable | `tests/test_f176_vol_target_provenance.py` | Committed: seeded synthetic series plus tools/mr_daily_lab.py, tools/vol_target_study.py, src/strategy/sizing.py source | runs; prints 17 passed | Re-run with the test's helpers: base 0.6551, lab 0.8006, study 0.8087, diff -0.0081, financing 0.8026, all as recorded. The quoted 0.66/0.42/0.56→0.67 need mr_daily_lab and Yahoo. Cite 'line 173' is now line 175. |
 | [`F260_recompute_audit`](research/F260_recompute_audit.md) | no Status line; two divergences in momentum.py:38-39, not fixed (fenced) | `tools/recompute_audit.py` | Committed: parses committed src/ and live/ Python source trees only (DEFAULT_PATHS = ("src", "live")) | runs; prints 2 divergent, 5 benign duplicate(s) | Exit code 1 is by design while divergences exist. The output matches: compute_rsi/compute_macd recomputed at momentum.py:38/39, canonical :164/:165. The cited guard tests/test_f246_recompute_audit.py does not exist; the real guard is tests/test_f260_recompute_audit.py. |
 | [`F264_bar_continuity`](research/F264_bar_continuity.md) | Detector, not wired in; one intra-session hole found, cause unattributable from the record | `tools/bar_continuity.py` | Committed: data/live_runs/archive_2026-06-18_pre_clean_run/signal_history.jsonl (the committed live archive) | runs; prints 47 session boundaries, 1 intra-session hole | Exits 1 by design whenever a hole is found: '2026-05-07 15:30:00 -> 2026-05-07 17:30:00 (1 bar(s) missing)', which matches the writeup. It imports pandas. Guard: tests/test_f264_bar_continuity.py. |
