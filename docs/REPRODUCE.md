@@ -84,9 +84,9 @@ that loads and verifies), and a search of the research web and the writeups for 
 **Without the data set**, the families' return series are still committed with the ledger, so
 their relative statistics (the active series, the familywise SPA test, the active DSR) can be
 recomputed from them alone; a verdict on the vol-matched series also needs the cash leg, which
-a family yields only if one of its rules sits in cash (tutorial 4 step 5). That is verified for
-`daily_alloc` (tutorial 4, R21); for the other families the series are present and load, but no
-one has yet recomputed their verdicts here.
+a family yields only if one of its rules sits in cash (tutorial 4 step 5). [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone)
+does this for 25 recorded daily-search findings with `tools/trial_ledger.py relative`: 23
+reproduce from the ledger alone.
 
 | Data set | Source | Size, window | Trials (series committed) | Counted families | Research-web nodes | Writeups naming it |
 |---|---|---|---|---|---|---|

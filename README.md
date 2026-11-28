@@ -331,7 +331,7 @@ import on Python 3.9.
 
 What a command needs differs by study — committed fixtures only, a live public fetch, or an exact
 private snapshot — and so does what a successful run demonstrates. The
-**[reproduction index](docs/REPRODUCE.md)** records both for twenty-one representative entries,
+**[reproduction index](docs/REPRODUCE.md)** records both for twenty-two representative entries,
 verified from a clean, offline clone on 2026-11-28. Start with
 `python3 tools/data_inventory.py` to see which private snapshots your checkout holds.
 
