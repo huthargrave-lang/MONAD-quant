@@ -106,7 +106,8 @@ venv/bin/python -m unittest tests.test_tutorials -v    # the tutorials, run end 
 Twelve test modules create throwaway git repositories and commit in them. They import
 `tests/_git_isolation.py`, which turns commit signing off for the test run's own git processes
 (git's `GIT_CONFIG_COUNT` override), so a global `commit.gpgsign = true` with a signer that cannot
-run non-interactively no longer fails them (it did: 56 tests errored, measured 2026-11-28).
+run non-interactively no longer fails them (it did: 56 tests errored, measured 2026-11-28) — also where the
+environment already uses `GIT_CONFIG_COUNT` for other settings, as cloud sessions and devcontainers do.
 
 A clean checkout outside CI reports failures and errors in `test_drift_arming_surfaces` and
 `test_brief_drift_surface` (16 tests on 2026-11-28): they read the deployment's

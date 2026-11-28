@@ -426,20 +426,57 @@ class ThrowawayRepositoriesDoNotSignTests(unittest.TestCase):
                                   "tests/_git_isolation.py".format(path.name))
         self.assertGreaterEqual(len(committing), 10, committing)
 
-    def test_the_isolation_sets_the_override_only_when_absent(self):
-        import importlib
+    def _isolation(self):
         sys.path.insert(0, str(ROOT))
         from tests import _git_isolation
+        return _git_isolation
+
+    def test_the_isolation_turns_signing_off_in_a_clean_environment(self):
+        iso = self._isolation()
         with mock.patch.dict(os.environ, {}, clear=True):
-            importlib.reload(_git_isolation)
-            self.assertEqual(os.environ["GIT_CONFIG_KEY_0"], "commit.gpgsign")
-            self.assertEqual(os.environ["GIT_CONFIG_VALUE_0"], "false")
-        with mock.patch.dict(os.environ, {"GIT_CONFIG_COUNT": "1",
-                                          "GIT_CONFIG_KEY_0": "user.name",
-                                          "GIT_CONFIG_VALUE_0": "x"}, clear=True):
-            importlib.reload(_git_isolation)
-            self.assertEqual(os.environ["GIT_CONFIG_KEY_0"], "user.name",
-                             "a caller's own GIT_CONFIG_COUNT override must be left alone")
+            iso.apply()
+            self.assertEqual(os.environ["GIT_CONFIG_COUNT"], "2")
+            self.assertEqual((os.environ["GIT_CONFIG_KEY_0"], os.environ["GIT_CONFIG_VALUE_0"]),
+                             ("commit.gpgsign", "false"))
+            self.assertEqual((os.environ["GIT_CONFIG_KEY_1"], os.environ["GIT_CONFIG_VALUE_1"]),
+                             ("tag.gpgsign", "false"))
+
+    def test_the_isolation_appends_after_a_callers_own_entries(self):
+        """A cloud session or devcontainer already using GIT_CONFIG_COUNT (this one sets 3)
+        must still get signing off — skipping in that case left 14 errors in one module."""
+        iso = self._isolation()
+        mine = {"GIT_CONFIG_COUNT": "2",
+                "GIT_CONFIG_KEY_0": "credential.interactive", "GIT_CONFIG_VALUE_0": "false",
+                "GIT_CONFIG_KEY_1": "commit.gpgsign", "GIT_CONFIG_VALUE_1": "true"}
+        with mock.patch.dict(os.environ, mine, clear=True):
+            iso.apply()
+            self.assertEqual(os.environ["GIT_CONFIG_COUNT"], "4")
+            self.assertEqual(os.environ["GIT_CONFIG_KEY_0"], "credential.interactive",
+                             "a caller's own entries must be kept")
+            self.assertEqual((os.environ["GIT_CONFIG_KEY_2"], os.environ["GIT_CONFIG_VALUE_2"]),
+                             ("commit.gpgsign", "false"), "the later entry must win")
+
+    def test_importing_it_twice_appends_once(self):
+        iso = self._isolation()
+        with mock.patch.dict(os.environ, {"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "a.b",
+                                          "GIT_CONFIG_VALUE_0": "c"}, clear=True):
+            iso.apply()
+            iso.apply()  # as when it is imported both as tests._git_isolation and _git_isolation
+            self.assertEqual(os.environ["GIT_CONFIG_COUNT"], "3")
+
+    def test_git_itself_reads_signing_as_off(self):
+        """The real check: a git process started under the override sees commit.gpgsign false,
+        whatever the global configuration says."""
+        iso = self._isolation()
+        with tempfile.TemporaryDirectory() as home:
+            Path(home, ".gitconfig").write_text("[commit]\n\tgpgsign = true\n", encoding="utf-8")
+            env = {"HOME": home, "PATH": os.environ.get("PATH", ""), "GIT_CONFIG_NOSYSTEM": "1",
+                   "GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "user.name", "GIT_CONFIG_VALUE_0": "t"}
+            with mock.patch.dict(os.environ, env, clear=True):
+                iso.apply()
+                out = subprocess.run(["git", "config", "--get", "commit.gpgsign"],
+                                     capture_output=True, text=True, check=True, cwd=home)
+            self.assertEqual(out.stdout.strip(), "false")
 
 
 class StudyTenNamesItsMissingInputsTests(unittest.TestCase):
