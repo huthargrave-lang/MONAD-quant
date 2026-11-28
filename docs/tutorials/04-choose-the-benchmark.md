@@ -358,6 +358,7 @@ rm -rf "$WORK"
 | Compare Sharpe at matched risk | `vol_matched_active(strategy, reference, cash)` | a rule that holds more or less risk than its benchmark |
 | Recover an input the record does not store, from a trial that holds only it | step 5: the cash leg from the turn-of-month rule's cash-only sessions | checking a reported statistic whose input is not committed on its own |
 | Ask whether anything in the search beats the benchmark | `familywise()`: Hansen's SPA at mean blocks 20, 63 and 126 sessions | a grid or family, not a single survivor |
+| All of step 4 in one command, for any recorded search and benchmark | `tools/trial_ledger.py relative <benchmark trial> <search run> --prior N` ([reproduction index R21](../REPRODUCE.md#r21-does-any-daily-timing-rule-beat-a-static-6040)) | re-checking a recorded verdict without the price data |
 | Deflate the active series, not the raw one | `deflate_active(..., prior_trials=)` | admitting a winner, with the search the ledger cannot see declared |
 | Record the benchmark as a counted trial under the same execution model | the `*_reference` families in [the trial ledger](../research/trials/README.md) | making the bar as checkable as the result |
 | Name the episodes a drawdown advantage rests on | `deepest_drawdowns()` in step 3 | any claim of "lower drawdown" from a sample with few crises |

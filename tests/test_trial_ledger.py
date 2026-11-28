@@ -504,6 +504,41 @@ class TestCli(LedgerCase):
         self.assertEqual(trial_ledger.main(["stats", "--json"]), 0)
         self.assertEqual(trial_ledger.main(["show", run.run_id]), 0)
 
+
+class RelativeAgainstABenchmarkTests(unittest.TestCase):
+    """`trial_ledger.py relative` re-judges a recorded search from the committed ledger alone."""
+
+    BENCHMARK = "TR-20261006T005053Z-9336581d#0"   # the static 60/40 reference (F404704)
+    SEARCH = "TR-20261006T005054Z-9e4bbccf"        # the 27-point ETF-timing grid
+
+    def _run(self, *argv):
+        import contextlib
+        import io
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = trial_ledger.main(["relative", *argv])
+        return code, out.getvalue()
+
+    def test_the_recorded_etf_timing_verdict_recomputes(self):
+        code, out = self._run(self.BENCHMARK, self.SEARCH, "--prior", "30")
+        self.assertEqual(code, 0, out)
+        self.assertIn("members     27 trial(s) from 1 run(s), 4861 sessions", out)
+        self.assertIn("best        TR-20261006T005054Z-9e4bbccf#13  active Sharpe +0.02", out)
+        self.assertIn("SPA         family p 0.90 / 0.90 / 0.90 at mean blocks 20 / 63 / 126", out)
+        self.assertIn("active DSR  0.0003  (N 39.0 = 9.0 effective + 30 declared prior)", out)
+
+    def test_an_unknown_benchmark_is_refused(self):
+        code, out = self._run("TR-nothing#0", self.SEARCH)
+        self.assertEqual(code, 1)
+        self.assertIn("REFUSED", out)
+
+    def test_a_member_scored_on_other_sessions_is_refused(self):
+        """Two series on different windows are not comparable; the tool must not intersect them."""
+        code, out = self._run(self.BENCHMARK, "TR-20261006T034817Z-5245a64f#3")  # a CEF-discount trial
+        self.assertEqual(code, 1, out)
+        self.assertIn("other sessions than the benchmark", out)
+
+
 try:  # commit signing off for throwaway test repositories (tests/_git_isolation.py)
     from tests import _git_isolation  # noqa: F401,E402
 except ImportError:  # run as a script from tests/

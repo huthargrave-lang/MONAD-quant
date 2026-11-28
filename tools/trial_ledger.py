@@ -112,6 +112,84 @@ def cmd_seal(args) -> int:
     return 0
 
 
+def _member_label(rec) -> str:
+    """What a trial tested, from its recorded spec: `class {params}` for a daily strategy."""
+    p = (rec.spec or {}).get("params") or {}
+    if isinstance(p, dict) and "class" in p:
+        return f"{p['class']} " + json.dumps(p.get("params"), sort_keys=True, separators=(",", ":"))
+    return json.dumps(p, sort_keys=True, separators=(",", ":"))[:80]
+
+
+def cmd_relative(args) -> int:
+    """Judge recorded search trials against a recorded benchmark trial from the ledger alone.
+
+    The statistics a daily search is judged by (``src/research/allocation_stats.py``): each
+    member's active series (member minus benchmark, session by session), Hansen's SPA over
+    all of them at the standard mean block lengths, and the active DSR of the best member,
+    with N = effective active series + the declared prior search. Only committed return
+    series are read, so a clone without the private price snapshot can re-check a verdict.
+    """
+    from src.research import allocation_stats as stats
+    from src.research.daily_trials import stored_returns
+
+    everything = list(trials.iter_trials())
+    by_key = {r.key: r for r in everything}
+    ref = by_key.get(args.reference)
+    if ref is None:
+        print(f"REFUSED: no trial {args.reference!r} in the ledger")
+        return 1
+    members = []
+    for item in args.members:
+        found = ([by_key[item]] if item in by_key else
+                 [r for r in everything if r.run_id == item and r.key != ref.key])
+        if not found:
+            print(f"REFUSED: {item!r} names no trial or run in the ledger")
+            return 1
+        members += [r for r in found if r.status == "ok"]
+    members = list({r.key: r for r in members}.values())
+    series = trials.load_returns(members + [ref])
+    if ref.key not in series:
+        print(f"REFUSED: the benchmark {ref.key} has no committed return series")
+        return 1
+    bench = stored_returns(series[ref.key])
+    active, missing, misaligned = {}, [], []
+    for rec in members:
+        if rec.key not in series:
+            missing.append(rec.key)
+            continue
+        s = stored_returns(series[rec.key])
+        if not s.index.equals(bench.index):
+            misaligned.append(rec.key)
+            continue
+        active[rec.key] = stats.active_series(s, bench)
+    if misaligned:
+        print("REFUSED: these trials were scored on other sessions than the benchmark (a different "
+              "window or data set), so they are not comparable: " + ", ".join(misaligned))
+        return 1
+    if not active:
+        print("REFUSED: no member has a committed return series")
+        return 1
+    sharpe = {k: stats.annualized_sharpe(a) for k, a in active.items()}
+    best = max(sharpe, key=sharpe.get)
+    runs = sorted({by_key[k].run_id for k in active})
+    print(f"benchmark   {ref.key}  ({ref.family})")
+    print(f"members     {len(active)} trial(s) from {len(runs)} run(s), {len(bench)} sessions "
+          f"{bench.index[0]:%Y-%m-%d}..{bench.index[-1]:%Y-%m-%d}"
+          + (f"; {len(missing)} without a committed series left out" if missing else ""))
+    if args.all:
+        for k in sorted(active, key=lambda k: -sharpe[k]):
+            print(f"  {sharpe[k]:+6.2f}  {active[k].mean() * stats.PERIODS_PER_YEAR:+7.2%}/yr  {k}  "
+                  f"{_member_label(by_key[k])}")
+    print(f"best        {best}  active Sharpe {sharpe[best]:+.2f}  ({_member_label(by_key[best])})")
+    spa = stats.familywise(active, best)
+    print("SPA         family p " + " / ".join(f"{t['spa_pvalue']:.2f}" for t in spa)
+          + " at mean blocks " + " / ".join(str(t["mean_block"]) for t in spa) + " sessions")
+    d = stats.deflate_active(active, best, calendar=bench.index, prior_trials=args.prior)
+    print(f"active DSR  {d.dsr:.4f}  (N {d.n_trials:.1f} = {d.n_effective:.1f} effective + "
+          f"{d.prior_trials} declared prior)")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -133,6 +211,14 @@ def main(argv=None) -> int:
     se = sub.add_parser("seal", help="close a run whose process died")
     se.add_argument("run")
     se.set_defaults(fn=cmd_seal)
+    re_ = sub.add_parser("relative", help="judge recorded search trials against a recorded "
+                         "benchmark trial: active Sharpe, familywise SPA, active DSR")
+    re_.add_argument("reference", help="the benchmark trial, <run_id>#<trial>")
+    re_.add_argument("members", nargs="+", help="search runs (every ok trial) or single trials")
+    re_.add_argument("--prior", type=int, default=0,
+                     help="prior search declared for this family (added to the DSR's N)")
+    re_.add_argument("--all", action="store_true", help="also list every member's active Sharpe")
+    re_.set_defaults(fn=cmd_relative)
     args = ap.parse_args(argv)
     return args.fn(args)
 

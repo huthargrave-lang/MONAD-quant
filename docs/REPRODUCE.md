@@ -546,32 +546,22 @@ of the static 60/40 reference, net of costs, are committed with the trial ledger
 (`research/trials/artifacts/`). The prices they were computed from are the private snapshot
 `DS-32c992fb…`; only its manifest is committed. Needs numpy and pandas; about ten seconds.
 
-```bash
-venv/bin/python - <<'EOF'
-import sys
-sys.path.insert(0, ".")
-from src.research import trials, allocation_stats as stats
-from src.research.daily_trials import stored_returns
+`tools/trial_ledger.py relative` judges recorded search trials against a recorded benchmark
+trial from the ledger alone: each member's active series, Hansen's SPA over all of them, and
+the active DSR of the best, with the prior search declared for the run:
 
-BENCHMARK, SEARCH = "TR-20261006T005053Z-9336581d", "TR-20261006T005054Z-9e4bbccf"   # 60/40, frozen grid
-records = [r for r in trials.iter_trials() if r.run_id in (BENCHMARK, SEARCH)]
-loaded = {key: stored_returns(s) for key, s in trials.load_returns(records).items()}
-bench = loaded[BENCHMARK + "#0"]
-active = {r.key: stats.active_series(loaded[r.key], bench) for r in records if r.run_id == SEARCH}
-best = max(active, key=lambda key: stats.annualized_sharpe(active[key]))
-print(f"{len(active)} rules; best active Sharpe {stats.annualized_sharpe(active[best]):+.2f} ({best})")
-print("SPA family p at mean blocks 20, 63, 126:",
-      ", ".join(f"{t['spa_pvalue']:.2f}" for t in stats.familywise(active, best)))
-d = stats.deflate_active(active, best, calendar=bench.index, prior_trials=30)
-print(f"active DSR {d.dsr:.4f}, N {d.n_trials:.0f} = {d.n_effective:.0f} effective + {d.prior_trials} prior")
-EOF
+```bash
+venv/bin/python tools/trial_ledger.py relative 'TR-20261006T005053Z-9336581d#0' \
+  TR-20261006T005054Z-9e4bbccf --prior 30
 ```
 
 <!-- tutorial: expected -->
 ```text
-27 rules; best active Sharpe +0.02 (TR-20261006T005054Z-9e4bbccf#13)
-SPA family p at mean blocks 20, 63, 126: 0.90, 0.90, 0.90
-active DSR 0.0003, N 39 = 9 effective + 30 prior
+benchmark   TR-20261006T005053Z-9336581d#0  (daily_alloc_reference.v1)
+members     27 trial(s) from 1 run(s), 4861 sessions 2007-06-08..2026-10-02
+best        TR-20261006T005054Z-9e4bbccf#13  active Sharpe +0.02  (dualmom {"lookback_months":6,"safe":"IEF"})
+SPA         family p 0.90 / 0.90 / 0.90 at mean blocks 20 / 63 / 126 sessions
+active DSR  0.0003  (N 39.0 = 9.0 effective + 30 declared prior)
 ```
 
 **Shows:** `F404704`'s verdict statistics follow from the committed series. The best of the 27
