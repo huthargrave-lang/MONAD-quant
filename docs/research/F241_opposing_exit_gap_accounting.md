@@ -108,3 +108,14 @@ guards, including the headline.
 Making the two conventions agree means changing `src/strategy/engine.py`, which is fenced and
 needs explicit approval — and the choice is not obvious, since the honest convention is the
 one that costs −10.15%. Recorded, guarded, and left for the owner.
+
+## Superseded, 2026-10-06 (note added 2026-11-28)
+
+This finding is superseded by `F404720` (reason: refined), which the research web records
+(`python3 tools/ctx.py web F241`). Engine version 3 (`ENGINE_V3_QUESTION.md`) books a gap through
+the stop at the gapped open less `stop_slippage_pct` (`gap_stop`), so with
+`USE_OPPOSING_SIGNAL_EXIT=False` the frame above now records about −60%, not −1.00%. The two paths
+price the gap the same way, and what remains between them is the stop slippage. The guard
+`tests/test_f241_opposing_exit_gap_accounting.py` pins the v3 values, so the −1.00% headline above
+no longer reproduces. This note was added because the reproduction index's second pass found the
+writeup carried no notice of its supersession; the text above is unchanged.
