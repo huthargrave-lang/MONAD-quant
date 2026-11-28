@@ -289,6 +289,29 @@ class TheCheckerIsNotVacuousTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("02-good.md", buf.getvalue(), "the second file was never checked")
 
+    def test_a_file_that_does_not_parse_does_not_hide_the_others(self):
+        bad = _write(self.tmp, "01-unclosed.md", """
+            ```bash
+            echo never closed
+        """)
+        good = _write(self.tmp, "02-good.md", """
+            ```bash
+            echo 13
+            ```
+
+            <!-- tutorial: expected -->
+            ```text
+            13
+            ```
+        """)
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = tutorial_check.main([str(bad), str(good)])
+        self.assertEqual(code, 1)
+        self.assertIn("01-unclosed.md", buf.getvalue())
+        self.assertIn("unclosed code fence", buf.getvalue())
+        self.assertIn("PASS", buf.getvalue(), "the parseable file after it was never checked")
+
 
 class WildcardSemanticsTests(unittest.TestCase):
     def test_the_whole_output_must_match(self):

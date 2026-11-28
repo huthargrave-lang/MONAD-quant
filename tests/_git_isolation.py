@@ -14,17 +14,47 @@ those environments (14 errors in `tests.test_trial_ledger` alone, measured 2026-
 append happens at most once, however many names the module is imported under.
 """
 import os
+import re
 
 _OVERRIDES = (("commit.gpgsign", "false"), ("tag.gpgsign", "false"))
+_INT_MAX = 2 ** 31 - 1
+#: git reads the count with strtoul(..., 10): leading whitespace and a sign, then digits and
+#: nothing else ("bogus count"); a value above INT_MAX, or a negative one, which wraps there,
+#: is "too many entries".
+_COUNT = re.compile(r"[ \t\n\v\f\r]*([+-]?)([0-9]+)\Z", re.ASCII)
+
+
+def _git_count(raw):
+    """GIT_CONFIG_COUNT as git reads it, or None where git refuses it."""
+    if not raw:
+        return 0
+    match = _COUNT.match(raw)
+    if not match:
+        return None
+    count = int(match.group(2))
+    if (match.group(1) == "-" and count) or count > _INT_MAX:
+        return None
+    return count
 
 
 def _entries():
-    try:
-        count = int(os.environ.get("GIT_CONFIG_COUNT", "0") or "0")
-    except ValueError:
-        return None  # git refuses a malformed count itself; adding to it would hide that
-    return [(os.environ.get("GIT_CONFIG_KEY_%d" % i, ""), os.environ.get("GIT_CONFIG_VALUE_%d" % i, ""))
-            for i in range(count)]
+    """The caller's GIT_CONFIG_* entries, or None for an environment git itself refuses.
+
+    None leaves the environment exactly as it was, so git's own error stays visible. The loop
+    stops at the first missing key or value (git refuses that too), so a huge count costs
+    nothing.
+    """
+    count = _git_count(os.environ.get("GIT_CONFIG_COUNT"))
+    if count is None:
+        return None
+    entries = []
+    for i in range(count):
+        key = os.environ.get("GIT_CONFIG_KEY_%d" % i)
+        value = os.environ.get("GIT_CONFIG_VALUE_%d" % i)
+        if key is None or value is None:
+            return None
+        entries.append((key, value))
+    return entries
 
 
 def apply():

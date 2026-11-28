@@ -570,6 +570,37 @@ class ThrowawayRepositoriesDoNotSignTests(unittest.TestCase):
             iso.apply()  # as when it is imported both as tests._git_isolation and _git_isolation
             self.assertEqual(os.environ["GIT_CONFIG_COUNT"], "3")
 
+    #: Counts git itself refuses ("bogus count", "too many entries", a missing key): the module
+    #: must leave them exactly as they are, so git's own error stays visible.
+    REFUSED_BY_GIT = ("1 ", "1\n", "-1", "\u0661", "1_0", "x", "2147483648", "99999999999", "2", "2147483647")
+
+    def test_an_environment_git_refuses_is_left_exactly_as_it_was(self):
+        iso = self._isolation()
+        for raw in self.REFUSED_BY_GIT:
+            env = {"GIT_CONFIG_COUNT": raw, "GIT_CONFIG_KEY_0": "user.name", "GIT_CONFIG_VALUE_0": "t"}
+            with self.subTest(count=raw), mock.patch.dict(os.environ, env, clear=True):
+                iso.apply()  # returns at once even for a huge count: it stops at the first gap
+                self.assertEqual(dict(os.environ), env)
+
+    def test_git_refuses_each_of_those_counts_too(self):
+        """The model above is git's: each count it leaves alone, git rejects on its own."""
+        for raw in self.REFUSED_BY_GIT:
+            env = {"PATH": os.environ.get("PATH", ""), "HOME": tempfile.gettempdir(),
+                   "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_COUNT": raw,
+                   "GIT_CONFIG_KEY_0": "user.name", "GIT_CONFIG_VALUE_0": "t"}
+            with self.subTest(count=raw):
+                proc = subprocess.run(["git", "config", "--get", "user.name"], env=env,
+                                      capture_output=True, text=True)
+                self.assertNotEqual(proc.returncode, 0, proc.stdout)
+
+    def test_a_count_git_reads_as_zero_gets_the_overrides(self):
+        iso = self._isolation()
+        for raw in ("", "0", "-0", "+0", " 0"):
+            with self.subTest(count=raw), mock.patch.dict(os.environ, {"GIT_CONFIG_COUNT": raw}, clear=True):
+                iso.apply()
+                self.assertEqual(os.environ["GIT_CONFIG_COUNT"], "2")
+                self.assertEqual(os.environ["GIT_CONFIG_KEY_0"], "commit.gpgsign")
+
     def test_git_itself_reads_signing_as_off(self):
         """The real check: a git process started under the override sees commit.gpgsign false,
         whatever the global configuration says."""

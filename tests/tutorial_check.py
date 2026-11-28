@@ -205,12 +205,20 @@ def run(tutorial: Tutorial, root: Path = ROOT, timeout: int = 600) -> List[Resul
 
 
 def check(path: Path, root: Path = ROOT, verbose: bool = False) -> bool:
-    tutorial = parse(path)
+    try:
+        tutorial = parse(path)
+    except ValueError as exc:  # a malformed file fails on its own, not the files after it
+        print(f"FAIL {path}: {exc}")
+        return False
     expected_count = sum(1 for b in tutorial.runnable if b.expected is not None)
     if expected_count == 0:
         print(f"FAIL {path}: no expected-output blocks — the check would be vacuous")
         return False
-    results = run(tutorial, root)
+    try:
+        results = run(tutorial, root)
+    except subprocess.TimeoutExpired as exc:
+        print(f"FAIL {path}: timed out after {exc.timeout} s")
+        return False
     ok = all(r.ok for r in results)
     try:
         shown = path.relative_to(root)
