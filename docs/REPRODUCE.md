@@ -16,7 +16,7 @@ writeups whose header carries a Reproduce command.
 so **no entry below was freshly replayed from a vendor or government source**; those rows say
 so. Every command block is re-run by `tests/test_tutorials.py` on every test run, so its
 expected output stays true or the suite fails — except blocks whose command ends in a
-`# public network` or `# private snapshot` comment, which need inputs a clean clone lacks.
+`# public network`, `# private snapshot` or `# not obtainable` comment, which need inputs a clean clone lacks.
 
 ## What the labels mean
 
@@ -38,6 +38,7 @@ expected output stays true or the suite fails — except blocks whose command en
 | **Committed** | everything is in the clone; no network, no keys |
 | **Public network** | a live fetch from a named public host; no snapshot is kept, so a later fetch can differ |
 | **Private snapshot** | exact content-addressed bytes in the git-ignored `local_research_data/` store (or a sha-pinned cache), obtainable only from a collaborator's export (`tools/data_inventory.py import`); a rebuild that hashes differently cannot replay the result ([`research/data/README.md` §4](research/data/README.md#4-getting-the-private-store)) |
+| **Not obtainable** | the inputs existed only where the study ran (files never committed, temporary caches); a committed manifest names their hashes, but neither the repository nor any store export holds them, so the result is archived |
 
 **Setup.** Entries marked *stdlib* need only Python 3.11+. The others need the research
 environment: `python3 -m venv venv && venv/bin/pip install -r requirements.txt -r requirements-dev.txt`.
@@ -82,7 +83,7 @@ and is filed under its topic.
 | [R3](#r3-when-did-each-corporate-action-fact-become-knowable) | When did each corporate-action fact become knowable? | CA-01 | Fixture demonstration | Committed | ran, matches |
 | [R4](#r4-do-index-additions-and-deletions-move-prices-predictably) | Do index additions and deletions move prices predictably? | IX-00 | Recomputation (pooling); batch figures need a fresh replay | Public network | guards and pooling ran; batches not replayable |
 | [R5](#r5-can-sec-acceptance-times-be-turned-into-tradable-times-without-sec-access) | Can SEC acceptance times be turned into tradable times without SEC access? | EDGAR ledger | Fixture demonstration (code only; no ledger rows exist) | Committed | 71 tests ran |
-| [R6](#r6-how-much-overnight-loss-does-an-exact-stop-backtest-hide) | How much overnight loss does an exact-stop backtest hide? | Studies #16–69 | Archived result | Private snapshot | fails cleanly at its input check |
+| [R6](#r6-how-much-overnight-loss-does-an-exact-stop-backtest-hide) | How much overnight loss does an exact-stop backtest hide? | Studies #16–69 | Archived result | Not obtainable | fails cleanly at its input check |
 | [R7](#r7-what-win-rate-does-a-bracket-need-to-break-even-after-costs) | What win rate does a bracket need to break even after costs? | F179 | Recomputation | Committed (stdlib) | ran, matches |
 | [R8](#r8-does-one-fixed-cost-per-backtest-get-a-dip-buyers-trading-costs-right) | Does one fixed cost per backtest get a dip-buyer's costs right? | F242 / F245 | Recomputation | Committed (stdlib) | ran; matches F245's corrected figures, not F242's |
 | [R9](#r9-does-an-active-daily-mean-reversion-engine-beat-a-static-6040) | Does an active daily mean-reversion engine beat a static 60/40? | Study #2 (D6) | Fresh replay | Public network | not replayable here; exits 2 cleanly |
@@ -268,15 +269,16 @@ nothing — since 2026-11-28 it says so on stderr instead of letting "0 problem(
 **Study:** [study #16, overnight gap risk](research/D6_overnight_gap_risk_study.md) and the
 execution-risk program (#16–69) whose writeups run `tools/overnight_gap_risk_study.py` · nodes
 `E40`, `F47`, `F50`, `F53`; [`docs/LESSONS.md` §6](LESSONS.md#6-a-tight-stop-does-not-bound-overnight-risk-in-a-leveraged-etf-gap-tails-scale-with-leverage).
-**Kind / inputs:** **archived result** · private snapshot. The tool needs four derived CSVs that
+**Kind / inputs:** **archived result** · not obtainable. The tool needs four derived CSVs that
 were never committed (a blanket `*.csv` ignore rule blocked them) *and* six sha-pinned Yahoo
 caches under `/tmp` captured 2026-07-23 (listed in
 [`overnight_gap_input_manifest_2026.json`](research/data/overnight_gap_input_manifest_2026.json),
-`raw_bytes_committed: false`). Committing the four CSVs alone would not make it run.
+`raw_bytes_committed: false`). No private-store export holds them either. Committing the four
+CSVs alone would not make it run.
 
 <!-- tutorial: skip -->
 ```bash
-venv/bin/python tools/overnight_gap_risk_study.py --selfcheck --json "$WORK/gap-program.json"   # private snapshot
+venv/bin/python tools/overnight_gap_risk_study.py --selfcheck --json "$WORK/gap-program.json"   # not obtainable
 ```
 
 Offline it stops in under a second with a clean message — `missing 4 required research

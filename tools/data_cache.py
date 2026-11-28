@@ -98,8 +98,8 @@ def format_missing_artifacts(missing, *, repo_relative_to: Optional[str] = None)
             lines.append("      declared sha256: {}".format(sha))
     lines.append("")
     lines.append(
-        "These are committed fixtures, not caches — they cannot be regenerated "
-        "offline. A blanket `*.csv` rule in .gitignore silently dropped them when "
+        "These are fixtures the study expected in the repository, not caches, and they were never committed: they cannot be regenerated "
+        "offline, and no private-store export holds them. A blanket `*.csv` rule in .gitignore silently dropped them when "
         "they were first added (`git add` on an ignored path is a no-op); the rule "
         "now has an exception for docs/research/data/*.csv, so re-adding them "
         "works. Each declared sha256 is the one the study recorded for that input (for the gap study: the raw source "

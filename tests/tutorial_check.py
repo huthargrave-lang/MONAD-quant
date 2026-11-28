@@ -248,7 +248,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 first = block.code.strip().splitlines()[0] if block.code.strip() else ""
                 print(f"{path.name}:{block.line}\t{state}\t{first}")
         return 0
-    return 0 if all(check(path, verbose=args.verbose) for path in files) else 1
+    results = [check(path, verbose=args.verbose) for path in files]  # every file, not up to the first failure
+    return 0 if all(results) else 1
 
 
 if __name__ == "__main__":

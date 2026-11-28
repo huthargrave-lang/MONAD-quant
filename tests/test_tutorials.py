@@ -126,7 +126,7 @@ class TheReproductionIndexRunsTests(unittest.TestCase):
         for block in tutorial_check.parse(self.INDEX).blocks:
             if block.skip:
                 last = block.code.strip().splitlines()[-1]
-                self.assertRegex(last, r"#\s*(public network|private snapshot)",
+                self.assertRegex(last, r"#\s*(public network|private snapshot|not obtainable)",
                                  "skipped block at line {} does not say what it needs".format(
                                      block.line))
 
@@ -259,6 +259,35 @@ class TheCheckerIsNotVacuousTests(unittest.TestCase):
         """)
         with self.assertRaises(ValueError):
             tutorial_check.parse(path)
+
+    def test_one_failing_file_does_not_hide_the_others(self):
+        """`tutorial_check.py` with no argument checks every tutorial; a failure in the first
+        (tutorial 2 run without the venv, say) must not stop the later ones from reporting."""
+        bad = _write(self.tmp, "01-bad.md", """
+            ```bash
+            echo 12
+            ```
+
+            <!-- tutorial: expected -->
+            ```text
+            14
+            ```
+        """)
+        good = _write(self.tmp, "02-good.md", """
+            ```bash
+            echo 13
+            ```
+
+            <!-- tutorial: expected -->
+            ```text
+            13
+            ```
+        """)
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = tutorial_check.main([str(bad), str(good)])
+        self.assertEqual(code, 1)
+        self.assertIn("02-good.md", buf.getvalue(), "the second file was never checked")
 
 
 class WildcardSemanticsTests(unittest.TestCase):

@@ -155,10 +155,12 @@ print(json.dumps(next(e for e in state["events"] if e["announced_symbol"] == "SG
 
 Note `security_id: symbol-scope:SGEN` and its `identity_quality`: the ID is a placeholder scoped
 to the ticker, loudly labelled as such until a rights-cleared security master supplies durable
-identifiers (the other events read `symbol_scoped_pending_security_master`). A ticker is
-presentation, not identity — which matters in step 3, where the corporate-action lab keys the
-same company by its SEC CIK instead. `transition_type: corporate_action_replacement` already
-says this deletion was caused by a deal, not by ranking.
+identifiers. SGEN's label also records that the company was acquired in 2023; SPLK, acquired
+the next year, reads `symbol_scoped_acquired_2024`, and the other twelve events read
+`symbol_scoped_pending_security_master`. A ticker is presentation, not identity — which
+matters in step 3, where the corporate-action lab keys the same company by its SEC CIK instead.
+`transition_type: corporate_action_replacement` already says this deletion was caused by a deal,
+not by ranking.
 
 ## 3. Follow SGEN into the corporate-action outcome lab
 

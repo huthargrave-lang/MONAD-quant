@@ -141,7 +141,7 @@ ones. Status is as recorded in the compendium; node IDs resolve with `ctx web <I
 
 Negative results, rigorously proven, are quant knowledge — usually the expensive kind that
 funds keep private. Here they sit beside the positive ones with the same evidence standard.
-Each row links to a deterministic, re-runnable study and its graph nodes.
+Node IDs resolve with `python3 tools/ctx.py web <ID>`. What each result needs to re-run — committed fixtures, a live public fetch, a private snapshot, or archived inputs no clone holds (as for the execution-risk rows) — is in the [reproduction index](docs/REPRODUCE.md).
 
 | What was established | Why it matters beyond this repo | Nodes |
 |---|---|---|
@@ -331,13 +331,13 @@ import on Python 3.9.
 
 What a command needs differs by study — committed fixtures only, a live public fetch, or an exact
 private snapshot — and so does what a successful run demonstrates. The
-**[reproduction index](docs/REPRODUCE.md)** records both for twenty representative entries,
+**[reproduction index](docs/REPRODUCE.md)** records both for twenty-one representative entries,
 verified from a clean, offline clone on 2026-11-28. Start with
 `python3 tools/data_inventory.py` to see which private snapshots your checkout holds.
 
 ```bash
 # From a clean clone, offline: committed inputs only
-python3 tests/tutorial_check.py                       # every tutorial, end to end, against its expected output
+venv/bin/python tests/tutorial_check.py               # every tutorial, end to end, against its expected output (1 and 3 also run on plain python3)
 python3 tools/trial_ledger.py verify --require-closed --against origin/development
 python3 tools/ctx.py web --lint
 python3 tools/return_convention_lab.py verify
@@ -353,7 +353,7 @@ venv/bin/python tools/correlation_regime_study.py
 
 # Needs the private store (tools/data_inventory.py import <archive>; docs/research/data/README.md)
 venv/bin/python tools/domain_search.py cef_discount --snapshot <DS sha> --panel <CEFNAV sha> --report-only
-venv/bin/python tools/overnight_gap_risk_study.py --selfcheck   # archived: also needs four uncommitted CSVs
+venv/bin/python tools/overnight_gap_risk_study.py --selfcheck   # not obtainable, in no store: four never-committed CSVs and six /tmp caches (index R6); exits 1 at its input check
 
 # The reference engine (fetches market data; paper only)
 python main.py                                    # standard backtest
