@@ -16,7 +16,7 @@ epistemics of research, plus the machinery that disciplines those claims
 as the reference test bench ([`REFERENCE_ENGINE.md`](REFERENCE_ENGINE.md)).
 
 It is research, not advice: "Nothing here is a recommendation to buy, sell, or hold anything"
-([`../README.md:364-366`](../README.md); [`../VISION.md:134`](../VISION.md)). Results are findings
+([`../README.md:424-426`](../README.md); [`../VISION.md:152`](../VISION.md)). Results are findings
 about specific instruments, data and protocols, not claims about markets
 ([`../SCHEMA.md` §8](../SCHEMA.md)).
 
@@ -25,7 +25,7 @@ that the active daily mean-reversion engine shows no demonstrated advantage over
 static blend of the same assets — active Sharpe 0.69 against 0.80 (50/50) and 0.86 (60/40),
 with the Sharpe-difference bootstrap straddling zero
 ([`../RESEARCH_WEB.md:392-397`](../RESEARCH_WEB.md)). The program that tested this verdict to
-destruction (studies 1–15) is recorded as closed ([`research/README.md:13`](research/README.md)),
+destruction (studies 1–15) is recorded as closed ([`research/README.md:36`](research/README.md)),
 and the contributing standard requires any timing or overlay claim to be measured "against
 the trivial static mix that killed the reference engine (`D6`), not only against
 buy-and-hold" ([`../CONTRIBUTING.md` §Standards](../CONTRIBUTING.md)). As of 2026-10-29 the base
@@ -76,10 +76,10 @@ day ends in a `seal` row that hashes that day's lines
 
 Entries and weights use only lagged information. For the research studies this is literal:
 `mr_daily_lab.py` lags every rolling input that feeds an entry with `.shift(1)`
-([`research/README.md:215`](research/README.md)). The same table draws a distinction worth
+([`research/README.md:245`](research/README.md)). The same table draws a distinction worth
 keeping: in the engine code (`src/signals/`, `src/strategy/`) the `.shift(1)` *letter* is not
 followed even though the no-look-ahead *property* holds
-([`research/README.md:215`](research/README.md)). The contributing standard therefore asks for a
+([`research/README.md:245`](research/README.md)). The contributing standard therefore asks for a
 decision-time proof rather than a `.shift(1)` citation ([`../CONTRIBUTING.md` §Standards](../CONTRIBUTING.md)).
 
 The model proof is the vol20 audit. For each session `t` the tool reconstructs annualised
@@ -189,7 +189,7 @@ mean-reversion family (`mr_daily_lab`, `power_study`, `power_study_6040`,
 `exp(cumsum)` curves; the static-product family (`static_product_study`, `gold_oos_study`,
 `voltarget_riskparity_study`, `bond_ladder_study`) uses simple returns with `cumprod(1+r)`.
 On a provably identical 60/40 they publish 0.70 and 0.82
-([`research/README.md:235-243`](research/README.md); node `F153`), now pinned by
+([`research/README.md:270-278`](research/README.md); node `F153`), now pinned by
 [`../tests/test_return_convention_lab.py:191-204`](../tests/test_return_convention_lab.py) for the five
 active files and three of the four static files (`voltarget_riskparity_study` is not in the
 test's list). The

@@ -201,7 +201,7 @@ first-parent merge order; it sets the watch's alpha share.
 
 **Paper-only** — The reference engine connects only to the IBKR paper port 7497; the live port
 is prohibited, and the evidence does not justify arming it.
-[`../README.md:373-376`](../README.md); [`../OPERATIONS.md:28`](../OPERATIONS.md).
+[`../README.md:433-436`](../README.md); [`../OPERATIONS.md:28`](../OPERATIONS.md).
 
 **Pending** — The "what still needs doing" predicate shared by `ctx web --pending` and the map:
 a live Decision not titled RESOLVED/DONE, or a live OPEN node that no current, uncontradicted
