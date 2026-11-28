@@ -38,7 +38,7 @@ expected output stays true or the suite fails — except blocks whose command en
 | **Committed** | everything is in the clone; no network, no keys |
 | **Public network** | a live fetch from a named public host; no snapshot is kept, so a later fetch can differ |
 | **Private snapshot** | exact content-addressed bytes in the git-ignored `local_research_data/` store (or a sha-pinned cache), obtainable only from a collaborator's export (`tools/data_inventory.py import`); a rebuild that hashes differently cannot replay the result ([`research/data/README.md` §4](research/data/README.md#4-getting-the-private-store)) |
-| **Not obtainable** | the inputs existed only where the study ran (files never committed, temporary caches); a committed manifest names their hashes, but neither the repository nor any store export holds them, so the result is archived |
+| **Not obtainable** | the inputs existed only where the study ran (files never committed, temporary caches); the repository may record some of their hashes, but neither it nor any store export holds the bytes, so the result is archived |
 
 **Setup.** Entries marked *stdlib* need only Python 3.11+. The others need the research
 environment: `python3 -m venv venv && venv/bin/pip install -r requirements.txt -r requirements-dev.txt`.
@@ -91,7 +91,7 @@ and is filed under its topic.
 | [R11](#r11-do-the-static-mix-conclusions-survive-the-other-stockbond-correlation-regime) | Do the static-mix conclusions survive the other stock–bond correlation regime? | Study #13 | Fresh replay | Public network | not replayable here; exits 2 cleanly |
 | [R12](#r12-how-wide-is-the-uncertainty-around-a-backtests-headline-numbers) | How wide is the uncertainty around a backtest's headline numbers? | `src/backtest/uncertainty.py` | Synthetic demonstration | Committed | ran, deterministic |
 | [R13](#r13-do-log--and-simple-return-sharpe-ratios-differ-enough-to-matter) | Do log- and simple-return Sharpe ratios differ enough to matter? | F147 / F153 | Recomputation | Committed (stdlib) | ran; one count differs from the node |
-| [R21](#r21-does-any-daily-timing-rule-beat-a-static-6040) | Does any daily timing rule beat a static 60/40? | F404704 | Recomputation; the vol-matched verdict is archived | Committed (derived return series; prices private) | ran, matches |
+| [R21](#r21-does-any-daily-timing-rule-beat-a-static-6040) | Does any daily timing rule beat a static 60/40? | F404704 | Recomputation, including the post-hoc vol-matched diagnostic from a recovered cash leg | Committed (derived return series; prices private) | ran, matches |
 | [R14](#r14-is-the-record-of-every-trial-intact) | Is the record of every trial intact? | Trial ledger | Integrity check | Committed (stdlib) | ran, 0 invalid |
 | [R15](#r15-what-is-a-recorded-result-worth-after-deflating-by-its-familys-search) | What is a recorded result worth after deflating by its family's search? | Trial ledger | Recomputation | Committed | ran |
 | [R16](#r16-what-is-registered-objected-to-and-admitted) | What is registered, objected to and admitted? | Governance records | Integrity check | Committed | ran, matches |
@@ -529,10 +529,14 @@ active Sharpe of +0.02. Hansen's SPA family p is 0.90 at all three block lengths
 is 0.0003, with N 39: 9 effective series plus the 30 prior trials declared for that run (the
 domain declares 51 today, `src/research/daily_domains.py`). **Does not show:** that the series
 are right, since re-running the rules and the look-ahead check at 12 cuts needs the snapshot.
-Nor does it show the vol-matched verdict (+0.14 for the 200-day trend filter, SPA p 0.68–0.74),
-which needs the snapshot's cash series. On a clean clone, `tools/daily_search.py --report-only
---snapshot <full sha>` exits 2 with the restore command. **Verified here:** ran offline,
-matches the node.
+On a clean clone, `tools/daily_search.py --report-only --snapshot <full sha>` exits 2 with the
+restore command. **The vol-matched figure** (+0.14 for the 200-day trend filter, SPA p
+0.68–0.74), which `F404704` records as a diagnostic chosen after the results, not a test, needs a
+cash series that is not committed on its own. [Tutorial 4](tutorials/04-choose-the-benchmark.md)
+step 5 recovers it from the committed turn-of-month rule's cash-only sessions (exact on 3,699 of
+4,861, carried forward on the rest) and matches the node to its two decimals. **Verified here:**
+ran offline, matches the node; the vol-matched recomputation found by the 2026-11-28 second
+review, which corrected this entry's first wording ("needs the snapshot's cash series").
 
 ---
 
@@ -752,7 +756,7 @@ are not classified here.
 | `tools/tips_sleeve_study.py` | [`D6_tips_sleeve_study`](research/D6_tips_sleeve_study.md) | Public network: Yahoo, FRED | exits 2 | — |
 | `tools/ballast_blend_study.py` | [`D6_ballast_blend_study`](research/D6_ballast_blend_study.md) | Public network: Yahoo, FRED | exits 2 | — |
 | `tools/live_backtest_reconciliation_study.py` | [`D6_live_backtest_reconciliation`](research/D6_live_backtest_reconciliation.md) | Private: the Pi's trade export (never committed) and two hourly caches — an archived result | exits 2 naming the inputs | — |
-| `tools/overnight_gap_risk_study.py` | the 35 execution-risk writeups listed below | Private: four derived CSVs never committed and six sha-pinned `/tmp` vendor panels — an archived result | `--selfcheck`: exit 1 at its input check; otherwise exits 2 | [R6](#r6-how-much-overnight-loss-does-an-exact-stop-backtest-hide) |
+| `tools/overnight_gap_risk_study.py` | the 35 execution-risk writeups listed below | Not obtainable: four derived CSVs never committed and six sha-pinned `/tmp` vendor panels, in no store — an archived result | `--selfcheck`: exit 1 at its input check; otherwise exits 2 | [R6](#r6-how-much-overnight-loss-does-an-exact-stop-backtest-hide) |
 
 **The execution-risk writeups that run `tools/overnight_gap_risk_study.py`:** [`D6_archived_incomplete_bar_materiality`](research/D6_archived_incomplete_bar_materiality.md), [`D6_calendar_gap_mitigation_study`](research/D6_calendar_gap_mitigation_study.md), [`D6_close_proxy_policy_sensitivity`](research/D6_close_proxy_policy_sensitivity.md), [`D6_closing_auction_benchmark_identity`](research/D6_closing_auction_benchmark_identity.md), [`D6_closing_auction_evidence_protocol`](research/D6_closing_auction_evidence_protocol.md), [`D6_closing_auction_runtime_readiness`](research/D6_closing_auction_runtime_readiness.md), [`D6_corporate_action_gap_audit`](research/D6_corporate_action_gap_audit.md), [`D6_corrected_execution_ledger`](research/D6_corrected_execution_ledger.md), [`D6_cross_instrument_gap_history`](research/D6_cross_instrument_gap_history.md), [`D6_entry_bar_calibration_study`](research/D6_entry_bar_calibration_study.md), [`D6_exchange_calendar_closed_cycle_audit`](research/D6_exchange_calendar_closed_cycle_audit.md), [`D6_execution_semantics_study`](research/D6_execution_semantics_study.md), [`D6_fixed_cohort_dependence_stress`](research/D6_fixed_cohort_dependence_stress.md), [`D6_flatten_intervention_outcomes`](research/D6_flatten_intervention_outcomes.md), [`D6_forward_shadow_validation_design`](research/D6_forward_shadow_validation_design.md), [`D6_gap_cluster_volatility_study`](research/D6_gap_cluster_volatility_study.md), [`D6_gap_mitigation_frontier_study`](research/D6_gap_mitigation_frontier_study.md), [`D6_historical_duplicate_writer_forensics`](research/D6_historical_duplicate_writer_forensics.md), [`D6_input_provenance_audit`](research/D6_input_provenance_audit.md), [`D6_live_bar_completion_timezone_audit`](research/D6_live_bar_completion_timezone_audit.md), [`D6_local_volatility_threshold_robustness`](research/D6_local_volatility_threshold_robustness.md), [`D6_mitigation_benefit_concentration`](research/D6_mitigation_benefit_concentration.md), [`D6_mitigation_path_decomposition`](research/D6_mitigation_path_decomposition.md), [`D6_mitigation_uncertainty_cost_study`](research/D6_mitigation_uncertainty_cost_study.md), [`D6_one_minute_entry_resolution_study`](research/D6_one_minute_entry_resolution_study.md), [`D6_overnight_gap_risk_study`](research/D6_overnight_gap_risk_study.md), [`D6_pinned_calendar_misfire_materiality`](research/D6_pinned_calendar_misfire_materiality.md), [`D6_sanitized_holiday_runtime_evidence`](research/D6_sanitized_holiday_runtime_evidence.md), [`D6_session_open_source_audit`](research/D6_session_open_source_audit.md), [`D6_simple_risk_classifier_benchmarks`](research/D6_simple_risk_classifier_benchmarks.md), [`D6_volatility_decision_time_audit`](research/D6_volatility_decision_time_audit.md), [`D6_volatility_distribution_audit`](research/D6_volatility_distribution_audit.md), [`D6_volatility_gap_severity_calibration`](research/D6_volatility_gap_severity_calibration.md), [`D6_volatility_lookback_oos_study`](research/D6_volatility_lookback_oos_study.md), [`D6_volatility_regime_stability`](research/D6_volatility_regime_stability.md).
 

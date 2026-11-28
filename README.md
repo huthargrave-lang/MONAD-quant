@@ -345,15 +345,15 @@ python3 tools/epistemic_audit_lab.py risk             # reads git history: use a
 venv/bin/python tools/edge_scorecard.py
 venv/bin/python tools/bond_ladder_study.py --selfcheck
 
-# Needs a live public fetch (Yahoo, FRED): a run re-measures rather than replays.
-# Offline, each exits 2 with "no usable price data" and writes no cache.
+# Needs a live public fetch (Yahoo, FRED): a run re-measures rather than replays. Offline, each exits 2 with "no usable price data" and writes no cache.
 venv/bin/python tools/power_study_6040.py
 venv/bin/python tools/bond_ladder_study.py
 venv/bin/python tools/correlation_regime_study.py
 
 # Needs the private store (tools/data_inventory.py import <archive>; docs/research/data/README.md)
 venv/bin/python tools/domain_search.py cef_discount --snapshot <DS sha> --panel <CEFNAV sha> --report-only
-venv/bin/python tools/overnight_gap_risk_study.py --selfcheck   # not obtainable, in no store: four never-committed CSVs and six /tmp caches (index R6); exits 1 at its input check
+# Not obtainable, in no store or export (index R6): four never-committed CSVs and six /tmp caches; exits 1 at its input check
+venv/bin/python tools/overnight_gap_risk_study.py --selfcheck
 
 # The reference engine (fetches market data; paper only)
 python main.py                                    # standard backtest

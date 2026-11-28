@@ -6,8 +6,9 @@ return series committed with this base's trial ledger.*
 **You will:** take a 200-day trend filter whose recorded Sharpe beats a static 60/40 and whose
 drawdown is less than half the 60/40's, and judge it three ways: against zero, against the 60/40
 session by session, and against the whole search it came from. You will also find out which
-episodes its drawdown advantage rests on. Every number is recomputed from committed data, and
-each one matches the record (`F404704`).
+episodes its drawdown advantage rests on. Step 1 reads the metrics recorded with each trial;
+steps 3 to 5 recompute from the committed return series, every figure `F404704` states comes
+back as recorded, and step 3 adds statistics the record does not give.
 **You need:** the research environment (`python3 -m venv venv && venv/bin/pip install -r
 requirements.txt -r requirements-dev.txt`; the statistics use numpy and pandas). No network after
 that install, no keys. Everything you write goes to a scratch directory.
@@ -133,15 +134,18 @@ trials      ... recorded, ... with returns, ... distinct
 DSR         ...  = P(true Sharpe > SR0)
 ```
 
-On 2026-11-28 the static 60/40, which has no timing in it at all, scored **DSR 0.9996**. The trend
-filter, deflated by every one of the 43 trials then in its family, scored **0.8698**. (The tool's
-Sharpe is of total returns, bill rate included, over a weekday calendar, so it reads higher than
-the recorded excess Sharpe. Against zero, that is the literal question.) Both pass because they
-own stocks and bonds. A zero bar cannot tell a rule from its holdings. So for these domains the
-base deflates the active series instead (step 4). The `allocation_stats.py` docstring records why:
+On 2026-11-28 the static 60/40, which has no timing in it at all, scored **DSR 0.9996**, above
+the base's floor of 0.95 (`MIN_THRESHOLD` in
+[`src/research/prereg.py`](../../src/research/prereg.py)). The trend filter, deflated at an
+effective N of 12 from the 43 trials then in its family, scored **0.8698**: it falls short of the
+floor only because the search lifts its bar to SR0 +0.68. (The tool's Sharpe is of total returns,
+bill rate included, over a weekday calendar, so it reads higher than the recorded excess Sharpe.
+Against zero, that is the literal question.) Both score high because they own stocks and bonds,
+and a zero bar cannot tell a rule from its holdings. So for these domains the base deflates the
+active series instead (step 4). The `allocation_stats.py` docstring gives the cautionary case:
 H404700 passed the zero-bar test at DSR 0.9999 and turned out to be an execution artifact
-(`F404703`). The two DSRs move when their families record more trials, so the check does not pin
-them.
+(`F404703`). A pass against zero says little about a long-only rule. The two DSRs move when their
+families record more trials, so the check does not pin them.
 
 ## 3. Judged against the 60/40, session by session
 
@@ -209,10 +213,11 @@ Read the three lines in order:
   its tranches sold during the crash, sat in cash from April to June while the 60/40 rebounded
   about 12%, and were back in by July: 13.3 points behind for the year.
 - **The drawdown advantage rests on episodes you can name.** Through the 60/40's worst decline
-  (December 2007 to March 2009) the rule lost 1.5%. A crash as fast as 2020's is over before a
-  monthly check can react: the rule fell 13.2% against 18.6%, its own worst drawdown. The "less
-  than half the drawdown" in step 1 is mostly one slow crisis, a property of 2008 rather than a
-  promise about the next one (`F36`).
+  (December 2007 to March 2009) the rule lost 1.5%. In 2020 both fell 6.4% in the week before the
+  first tranche sold; the rest sold as their monthly checks came up, and by the March trough about
+  three-quarters of the rule was in cash, yet it still fell 13.2% against 18.6%. The "less than
+  half the drawdown" in step 1 is mostly one slow crisis, a property of 2008 rather than a promise
+  about the next one (`F36`).
 
 ## 4. Judged against its family
 
@@ -260,33 +265,82 @@ active DSR 0.0003   N 39 = 9 effective + 30 declared prior
 These are `F404704`'s recorded figures. The best rule against the 60/40 is a six-month dual
 momentum switch at +0.02 active Sharpe, not the trend filter. The family p-value of 0.90 means 27
 zero-edge rules would usually produce a winner at least this good. The deflated active Sharpe is
-0.0003. Same series as step 2, different benchmark, opposite verdict. (`30` is the prior search
+0.0003. Step 2 judged the trend filter against zero; against the 60/40 no rule in the whole search
+comes near the bar. (`30` is the prior search
 declared for this run. The domain has declared 51 since then,
 [`src/research/daily_domains.py`](../../src/research/daily_domains.py), because every later
 search in the family adds to it. That only lowers the DSR further.)
 
-## 5. The comparison a clone cannot make: Sharpe at matched risk
+## 5. Sharpe at matched risk: a diagnostic, from a recovered cash series
 
 Step 3 compared returns. But the trend filter's Sharpe *is* higher (0.73 against 0.63), and it
-takes less risk. A fair risk-adjusted question is whether a 60/40 **scaled down to the trend
+takes less risk. The risk-adjusted question is whether a 60/40 **scaled down to the trend
 filter's volatility**, with the rest in cash, would have done as well. That is the
-**vol-matched active series**, `allocation_stats.vol_matched_active(strategy, reference, cash)`.
-Its mean is positive exactly when the strategy's Sharpe beats the reference's. It needs the cash
-series. The bill rate itself is public (FRED `DTB3`), but the exact lagged series this run used
-is pinned inside the private snapshot, so here the full report stops at its input check (exit 2,
-with the restore command):
+**vol-matched active series**, `allocation_stats.vol_matched_active(strategy, reference, cash)`,
+whose mean is positive exactly when the strategy's Sharpe beats the reference's. `F404704`
+reports it as a disclosed diagnostic, chosen after seeing the results, not as one of the tests
+frozen with the grid. Later protocols declare it before they run
+([`DAILY_STRATEGIES.md`](../research/DAILY_STRATEGIES.md), "Guards added along the way").
 
-<!-- tutorial: skip -->
+It needs the cash leg, which is not committed on its own: the full report
+(`tools/daily_search.py --report-only --snapshot <sha>`) stops at its input check, exit 2, because
+the snapshot holding the bill rate is private. The committed series contain it, though. The
+turn-of-month rule `tom {"first":-1,"last":3,"off":"cash"}` holds SPY only from a month's last
+session through the new month's third. On every session from the fourth to the third-to-last it
+holds cash and trades nothing, so its return there *is* the cash leg: the previous session's
+bond-equivalent bill rate times the calendar days since, over 365 (`session_returns` in
+[`src/research/daily_data.py`](../../src/research/daily_data.py)). On the other sessions, carry
+that per-day rate forward. This step takes about ten seconds:
+
 ```bash
-venv/bin/python tools/daily_search.py --report-only \
-  --snapshot 32c992fb5395668529a6bfca3214bf59a1242fbc1c6efb52ab97664154c3aaaf   # private snapshot
+venv/bin/python - "$WORK" <<'EOF'
+import pathlib, sys
+sys.path.insert(0, ".")
+import pandas as pd
+from src.research import allocation_stats as stats
+
+work = pathlib.Path(sys.argv[1])
+returns = pd.read_csv(work / "returns.csv.gz", index_col=0, parse_dates=True)
+
+TOM = 'tom {"first":-1,"last":3,"off":"cash"}'
+month = pd.Series(returns.index.to_period("M"), index=returns.index)
+from_end = month.groupby(month).cumcount(ascending=False) + 1      # 1 = last session of the month
+from_start = month.groupby(month).cumcount() + 1                   # 1 = first session
+cash_only = (from_end > 2) & (from_start > 3)                      # holds cash, trades nothing
+gap_days = returns.index.to_series().diff().dt.days.fillna(1)
+per_day = (returns[TOM] / gap_days).where(cash_only).ffill().bfill()
+cash = returns[TOM].where(cash_only, per_day * gap_days)
+print(f"cash leg read exactly on {cash_only.sum()} of {len(cash)} sessions, carried forward on the rest")
+
+bench = returns.pop("60/40")
+TREND = 'sma {"off":"cash","sma_sessions":200}'
+print(f"excess Sharpe from it: 60/40 {stats.annualized_sharpe(bench - cash):.2f}, "
+      f"trend filter {stats.annualized_sharpe(returns[TREND] - cash):.2f}")
+
+matched = {rule: stats.vol_matched_active(returns[rule], bench, cash) for rule in returns}
+sharpe = pd.Series({rule: stats.annualized_sharpe(a) for rule, a in matched.items()}).sort_values()
+best = sharpe.index[-1]
+print(f"vol-matched: best {sharpe[best]:+.2f}, {best}")
+for test in stats.familywise(matched, best):
+    print(f"SPA, mean block {test['mean_block']:>3} sessions: family p = {test['spa_pvalue']:.2f}")
+EOF
 ```
 
-The recorded answer is an **archived result**: on the vol-matched series the trend filter is the
-best rule, at +0.14 Sharpe, with SPA p 0.68–0.74, which is also null (`F404704`, run on the
-snapshot). A 0.1–0.15 Sharpe edge is below what 19 years of daily data can resolve (`F34`).
-Against the 60/40 the verdict is the same on return, across the family and at matched risk: no
-reliable edge.
+<!-- tutorial: expected -->
+```text
+cash leg read exactly on 3699 of 4861 sessions, carried forward on the rest
+excess Sharpe from it: 60/40 0.63, trend filter 0.73
+vol-matched: best +0.14, sma {"off":"cash","sma_sessions":200}
+SPA, mean block  20 sessions: family p = 0.74
+SPA, mean block  63 sessions: family p = 0.72
+SPA, mean block 126 sessions: family p = 0.68
+```
+
+The recovered cash leg gives back the excess Sharpes recorded in step 1, and the vol-matched
+figures are `F404704`'s: the trend filter is the best rule at +0.14, with a family p-value of
+0.68–0.74, which is null. A 0.1–0.15 Sharpe edge is below what 19 years of daily data can resolve
+(`F34`). Against the 60/40 the tests frozen before the run are null on return and across the
+family, and the matched-risk diagnostic agrees: no reliable edge.
 
 ## 6. Clean up
 
@@ -302,6 +356,7 @@ rm -rf "$WORK"
 |---|---|---|
 | Judge on the active series: strategy minus benchmark on identical sessions, costs and cash | `active_series()` in [`src/research/allocation_stats.py`](../../src/research/allocation_stats.py), which refuses misaligned windows rather than intersecting them | any timing, overlay or selection rule with a natural passive alternative |
 | Compare Sharpe at matched risk | `vol_matched_active(strategy, reference, cash)` | a rule that holds more or less risk than its benchmark |
+| Recover an input the record does not store, from a trial that holds only it | step 5: the cash leg from the turn-of-month rule's cash-only sessions | checking a reported statistic whose input is not committed on its own |
 | Ask whether anything in the search beats the benchmark | `familywise()`: Hansen's SPA at mean blocks 20, 63 and 126 sessions | a grid or family, not a single survivor |
 | Deflate the active series, not the raw one | `deflate_active(..., prior_trials=)` | admitting a winner, with the search the ledger cannot see declared |
 | Record the benchmark as a counted trial under the same execution model | the `*_reference` families in [the trial ledger](../research/trials/README.md) | making the bar as checkable as the result |
@@ -312,7 +367,9 @@ rm -rf "$WORK"
 - That the return series are right. They are the committed outputs of the rules. Re-running the
   rules, and the look-ahead check `F404704` passed at 12 cuts, needs the private snapshot. What
   this tutorial recomputes is every statistic of the verdict from those outputs.
-- The vol-matched result in step 5, which is archived.
+- The vol-matched figures to the last digit: 1,162 sessions of the cash leg are carried forward
+  rather than read, so step 5 matches the record to the two decimals it states. And that
+  comparison was a diagnostic chosen after the results, not a test.
 - That the 60/40 is the right bar for every question. Each domain's benchmark is fixed with its
   grid before the run: an equal-weight universe for fund selection, a 50% BTC blend for crypto
   trend ([the domain table](../research/DAILY_STRATEGIES.md#domains-families-and-benchmarks)).
