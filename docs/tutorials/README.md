@@ -7,6 +7,7 @@ and ends with what you can reuse elsewhere and what the study does *not* establi
 | # | Tutorial | Problem it solves | Needs | Time |
 |---|---|---|---|---|
 | 1 | [A revised index announcement, and the stock that stopped trading](01-index-revision-to-corporate-action.md) | Point-in-time event data: keep a backtest from knowing an index change before it was published, and label a deleted stock by what holders actually received (cash, successor shares, nothing) instead of dropping it | Python 3.11+, no packages, offline | ~10 min |
+| 2 | [Count every trial: how a search manufactures a Sharpe ratio](02-count-every-trial.md) | Multiple testing: verify and deflate the committed record of every backtest, then run a search on synthetic noise and see its winner judged against the whole search versus alone | the research venv (numpy, pandas), offline | ~10 min |
 
 **Each tutorial is a test.** `tests/test_tutorials.py` runs every command block with
 [`tests/tutorial_check.py`](../../tests/tutorial_check.py) and fails if a command errors, an

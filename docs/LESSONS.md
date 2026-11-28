@@ -160,7 +160,8 @@ search; simulate your deflation rule's size and power on synthetic families.
 `tools/spa_size_study.py` (results in `docs/research/spa_size_study.json`). [`stats` shows the
 trial counts and `verify` the ledger's integrity offline; H404701's DSR and SPA figures come from
 `tools/admit.py`, which replays on private snapshots; `spa_size_study.py` is a long synthetic
-simulation — [index R14–R16](REPRODUCE.md#r14-is-the-record-of-every-trial-intact).]
+simulation — [index R14–R16](REPRODUCE.md#r14-is-the-record-of-every-trial-intact); a runnable walkthrough on
+synthetic data is [tutorial 2](tutorials/02-count-every-trial.md).]
 
 ## 6. A tight stop does not bound overnight risk in a leveraged ETF; gap tails scale with leverage
 

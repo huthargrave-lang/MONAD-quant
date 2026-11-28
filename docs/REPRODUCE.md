@@ -506,7 +506,7 @@ reached `development`. **Does not show:** that any trial's result is right.
 **Study:** [the trial ledger](research/trials/README.md), the deflated Sharpe in
 [`docs/METHODS.md` §6](METHODS.md#6-multiple-testing) · nodes `F404702`, `F404713`.
 **Kind / inputs:** recomputation from the committed return bundles · committed · needs numpy and
-pandas.
+pandas. Walkthrough, with a synthetic search of your own: [tutorial 2](tutorials/02-count-every-trial.md).
 
 ```bash
 venv/bin/python tools/trial_ledger.py deflate 'TR-20261006T034817Z-5245a64f#3' | head -2

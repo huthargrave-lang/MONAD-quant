@@ -30,7 +30,9 @@ changes as of Nasdaq's first release, fourteen after its update added TTWO and r
 then follow Seagen into the corporate-action outcome lab and resolve what its holders actually
 received ($229 cash per share) instead of treating the vanished ticker as a return. Python 3.11+,
 no packages, no network, no keys; every command and output is checked by
-`tests/test_tutorials.py`. More in [`docs/tutorials/`](docs/tutorials/README.md).
+`tests/test_tutorials.py`. [Tutorial 2](docs/tutorials/02-count-every-trial.md) does the same for
+multiple testing: a search on synthetic noise, its winner deflated against the whole search
+versus reported alone. More in [`docs/tutorials/`](docs/tutorials/README.md).
 
 ---
 
@@ -43,7 +45,7 @@ no packages, no network, no keys; every command and output is checked by
 | Picking the benchmark that would kill your strategy | [lesson 2](docs/LESSONS.md#2-a-real-signal-is-not-a-tradable-edge-the-benchmark-that-kills-most-timing-is-a-trivial-static-blend), [lesson 7](docs/LESSONS.md#7-benchmark-every-risk-classifier-against-trivial-nulls-and-report-exposure-removed-beside-tail-capture) | [index R9](docs/REPRODUCE.md#r9-does-an-active-daily-mean-reversion-engine-beat-a-static-6040) (needs Yahoo) |
 | Execution assumptions: stops, overnight gaps, fills, costs | [lesson 6](docs/LESSONS.md#6-a-tight-stop-does-not-bound-overnight-risk-in-a-leveraged-etf-gap-tails-scale-with-leverage), [lesson 8](docs/LESSONS.md#8-live-is-not-executed-and-a-simulator-can-be-provably-wrong-while-the-correction-stays-unidentifiable), [methods §4](docs/METHODS.md#4-the-execution-model) | [index R7–R8](docs/REPRODUCE.md#r7-what-win-rate-does-a-bracket-need-to-break-even-after-costs) (offline) |
 | Significance on autocorrelated returns | [lesson 4](docs/LESSONS.md#4-naive-t-statistics-on-autocorrelated-returns-overstate-significance-about-threefold), [methods §5](docs/METHODS.md#5-uncertainty) | [index R12](docs/REPRODUCE.md#r12-how-wide-is-the-uncertainty-around-a-backtests-headline-numbers) |
-| Counting every trial and deflating by the search | [lesson 5](docs/LESSONS.md#5-count-every-trial--and-measure-the-power-of-your-multiplicity-rule-before-trusting-it), [methods §6](docs/METHODS.md#6-multiple-testing) | [index R14–R16](docs/REPRODUCE.md#r14-is-the-record-of-every-trial-intact) (offline) |
+| Counting every trial and deflating by the search | [lesson 5](docs/LESSONS.md#5-count-every-trial--and-measure-the-power-of-your-multiplicity-rule-before-trusting-it), [methods §6](docs/METHODS.md#6-multiple-testing) | [tutorial 2](docs/tutorials/02-count-every-trial.md); [index R14–R16](docs/REPRODUCE.md#r14-is-the-record-of-every-trial-intact) (offline) |
 | Freezing the protocol before the data | [lesson 13](docs/LESSONS.md#13-freeze-the-protocol-before-the-data-and-let-a-skeptic-rule), [methods §7](docs/METHODS.md#7-pre-registration-and-admission) | [index R16](docs/REPRODUCE.md#r16-what-is-registered-objected-to-and-admitted) |
 | Keeping a research record honest through corrections — in your own repository | [lesson 14](docs/LESSONS.md#14-supersede-never-delete--and-make-the-graph-police-reliance-on-retracted-claims), [`CONTEXT_KIT.md`](CONTEXT_KIT.md) | [the portable example](examples/minimal-research-web/README.md) (offline) |
 
