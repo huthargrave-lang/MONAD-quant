@@ -276,3 +276,31 @@
   unknown benchmark and a misaligned member.
 - Running: a third independent review (code, facts, reader) of `c3c76a2^..HEAD`, and a workflow
   that runs `relative` on ~24 more daily-family findings against their recorded figures.
+
+### C10 — 2026-11-28 06:45 UTC (01:45 ET) — 23 of 25 daily verdicts recompute from the ledger; third review closed
+
+- `d60701b` **Index R22**: `tools/trial_ledger.py relative` run on 25 recorded daily-search
+  findings (benchmark, members and prior chosen as each recorded run did; one agent per three
+  findings worked them out, every command re-run by hand offline). 21 reproduce as recorded, two
+  more (H404701's) with `--candidate`; the two vol-matched product verdicts (`F404737`, `F404738`)
+  need a cash leg the tool does not use. Observation for the owner, not changed: with one member
+  SR0 is 0 whatever prior is declared, so the declared prior never moves a single-member DSR
+  (the recorded DSRs were computed the same way).
+- **Third review** (9 agents; 21 findings: 6 skeptic-confirmed, 15 checked by hand, all real or
+  duplicates). Fixed in `961aed9`, `405681d`, `485b36f`, `00ecca3`:
+  - `run_guarded` caught every `SnapshotError`, including defect checks; now only the new
+    `SnapshotUnavailableError` (absent or altered data set, missing manifest), defined at the
+    end of `data_store.py` so no cited line moves.
+  - `atm_424b5_lab --financing-pressure` still wrote 0 or 1 priced episodes over its committed
+    76 when SPY and one ticker came back; it now refuses when nothing is priced and will not
+    replace an existing output with fewer episodes unless `--allow-fewer-episodes`.
+  - `commodity_atlas` needs its control symbols; four tools imported `data_cache` in a way that
+    fails under `python -P` (a new test runs every such entry point with `-P --help`); the
+    behavioural harness now also catches loader caches and ignored-path writes.
+  - `relative` reads each run's declared prior from its `run_open` row (24 of R22's 25 agree with
+    the record; `F404708` charged H404701's registered 4, not the tax-loss run's 7) and flags
+    families judged on the vol-matched series.
+  - Index: the data-set table reports series held (not requested), full sources and citing runs;
+    eighteen D6 audit rows are labelled by what reproduces them; labels and counts made consistent;
+    README and LESSONS count 194 writeups.
+- Running: full suite at `00ecca3` in a fresh CI-like clone.
