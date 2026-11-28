@@ -114,7 +114,7 @@ GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=commit.gpgsign GIT_CONFIG_VALUE_0=false \
 ```
 
 A clean checkout outside CI reports failures and errors in `test_drift_arming_surfaces` and
-`test_brief_drift_surface` (16 of 3,699 tests on 2026-11-28): they read the deployment's
+`test_brief_drift_surface` (16 tests on 2026-11-28): they read the deployment's
 health-check and git-drift JSON artifacts, which CI writes under a local logs directory in its
 "deployment-compatible runtime layout" step (`.github/workflows/test.yml`). That is the
 environment, not your change.

@@ -192,7 +192,8 @@ leave-largest-events-out.
 byte-identified by SHA-256 but the raw vendor panels live only in `/tmp` (`F63`, `F71`). [An
 archived result: it also needs four derived CSVs that were never committed, so a clone stops at
 the input check — [index R6](REPRODUCE.md#r6-how-much-overnight-loss-does-an-exact-stop-backtest-hide).
-The same holds for §7 and §8 below.]
+§7 and §8 below rest on the same archived inputs: §8's command (with `--selfcheck`) stops at the
+same check, and §7's (`--json` alone) exits 2 at the Yahoo fetch with "no usable price data".]
 
 ## 7. Benchmark every risk classifier against trivial nulls, and report exposure removed beside tail capture
 

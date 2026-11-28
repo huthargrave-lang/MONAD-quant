@@ -3,9 +3,10 @@
 The 2026-11-28 reproduction audit (docs/REPRODUCE.md; handoff in
 docs/research/reviews/2026-11-28-overnight-handoff.md) ran every market-data study's entry
 point offline from a clean clone, with an empty private /tmp. REPRO-00 had already made a
-blocked fetch raise instead of poisoning the cache, but only 3 of 16 entry points turned that
-into `data_cache.fail_cleanly`'s actionable exit-2 message. The other 12 ended in a raw
-traceback that reads like a defect in the study:
+blocked fetch raise instead of poisoning the cache, but of the fifteen market-data entry points
+first run, only 3 turned that into `data_cache.fail_cleanly`'s actionable exit-2 message (a
+sixteenth, `ballast_blend_study`, was found later by the sweep below). The other 12 ended in a
+raw traceback that reads like a defect in the study:
 
 * nine let `data_cache.EmptyFetchError` escape `main()`;
 * two raised a network error *inside* their fetch callback, which `load_cached_frame` passed

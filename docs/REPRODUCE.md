@@ -248,9 +248,9 @@ reader's own git settings (commit signing, for example) out of the eight tests t
 commits. **Does not show:** any ledger content — **no ledger rows exist yet**. The ledger lives on
 a separate, orphan `edgar-ledger` branch filled by a GitHub Actions job; on 2026-11-28 that branch
 held only its bootstrap README (`2b9f67f`, 2026-10-30: "no data row until a probe passes"). A
-clone of `development` does not fetch it (`git fetch origin edgar-ledger` does), and the tools
-live on `development`, so to check a populated ledger, check the branch out elsewhere and pass
-`--ledger <that checkout>/data/edgar_ledger`. Without one, `tools/edgar_ledger.py verify` checks
+default clone includes `origin/edgar-ledger`; a single-branch or shallow clone does not (`git fetch
+origin edgar-ledger`). The tools live on `development`, so to check a populated ledger, check the
+branch out elsewhere and pass `--ledger <that checkout>/data/edgar_ledger`. Without one, `tools/edgar_ledger.py verify` checks
 nothing — since 2026-11-28 it says so on stderr instead of letting "0 problem(s)" read as a pass.
 
 ---
@@ -275,7 +275,7 @@ venv/bin/python tools/overnight_gap_risk_study.py --selfcheck --json "$WORK/gap-
 
 Offline it stops in under a second with a clean message — `missing 4 required research
 artifact(s): …` — and writes nothing. Without `--selfcheck` it skips that check, tries Yahoo,
-and ends in a traceback. **What a clone can check:** `--audits` runs 17 of the 18 source
+and exits 2 with "no usable price data" (until 2026-11-28, a traceback). **What a clone can check:** `--audits` runs 17 of the 18 source
 tripwires that compare quoted engine code with the live source; that is a code-citation check,
 not a replay of any market-data figure. The headline figures (total return at fixed 10% sizing of −5.17%
 with exact-stop fills versus −10.15% with gap-aware fills; 34 of 127 overnight holds opening
@@ -359,7 +359,8 @@ point for the whole daily-MR arc).
 venv/bin/python tools/power_study_6040.py   # public network: query1.finance.yahoo.com
 ```
 
-**Recorded:** ΔSharpe (active − 60/40) −0.17 over 2014–2026 and −0.26 over 2000–2026, 95% CIs
+**Recorded:** ΔSharpe (active − 60/40) −0.17 over 2014–2026 and −0.26 over 2002–2026 (the long
+window, sliced to IEF's inception), 95% CIs
 [−0.56, +0.24] and [−0.58, +0.05]. **Verified here:** not replayable (Yahoo unreachable). The
 writeup's "every reported number reproduces byte-identically" holds only for identical cache
 bytes; `docs/METHODS.md` §10 records these figures drifting between capture and a later re-run
@@ -508,7 +509,7 @@ reached `development`. **Does not show:** that any trial's result is right.
 ### R15. What is a recorded result worth after deflating by its family's search?
 
 **Study:** [the trial ledger](research/trials/README.md), the deflated Sharpe in
-[`docs/METHODS.md` §6](METHODS.md#6-multiple-testing) · nodes `F404702`, `F404713`.
+[`docs/METHODS.md` §6](METHODS.md#6-multiple-testing) · nodes `H404702`, `F404713`.
 **Kind / inputs:** recomputation from the committed return bundles · committed · needs numpy and
 pandas. Walkthrough, with a synthetic search of your own: [tutorial 2](tutorials/02-count-every-trial.md).
 

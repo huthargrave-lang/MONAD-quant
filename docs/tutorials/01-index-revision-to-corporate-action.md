@@ -257,8 +257,9 @@ BBBYQ  bankruptcy_cancellation  missing: []
 FB     ticker_change            missing: []
 ```
 
-All four acquired companies lost exactly the price the label needs. A current-symbol data
-source selects against acquired predecessors — the names a survivorship-free study most needs.
+All five acquired companies — the four cash deals and XLNX, bought for AMD shares — lost exactly
+the price the label needs. A current-symbol data source selects against acquired predecessors —
+the names a survivorship-free study most needs.
 
 With a last tradable price, the return is mechanical. The `200` below is a **placeholder to show
 the arithmetic, not a Seagen price**; supply a price from a source you are licensed to use:
@@ -275,7 +276,8 @@ resolved 229.0 0.145
 
 ## 5. Watch the lab refuse to guess
 
-Every case outside fixed cash needs a market price for some leg, and the lab will not invent
+A case whose value runs through another security — successor shares, a spun-off child, the
+same share under a new ticker — needs a market price for that leg, and the lab will not invent
 one. Use it as a library across all eight cases with no prices supplied:
 
 ```bash

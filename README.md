@@ -313,8 +313,8 @@ What you install depends on what you want to run:
 
 | To run | You need |
 |---|---|
-| The [tutorials](docs/tutorials/README.md), the Context Kit (`tools/ctx.py`), the trial-ledger and governance checks, and the fixture-based labs | `git` and Python **3.11+**; nothing to install |
-| The market-data studies, the test suite, the research UI | a virtual environment with `requirements.txt` and `requirements-dev.txt` (and network access to the data providers, for studies that fetch) |
+| Tutorials [1](docs/tutorials/01-index-revision-to-corporate-action.md) and [3](docs/tutorials/03-execution-assumptions.md), the Context Kit (`tools/ctx.py`), `trial_ledger.py verify` and `stats`, and the fixture-based labs | `git` and Python **3.11+**; nothing to install |
+| [Tutorial 2](docs/tutorials/02-count-every-trial.md), deflation, the governance scorecard and `prereg.py verify`, the market-data studies, the test suite, the research UI | a virtual environment with `requirements.txt` and `requirements-dev.txt` (and network access to the data providers, for studies that fetch) |
 | The paper trader and dashboard | additionally `requirements-live.txt` (paper only — see [`docs/REFERENCE_ENGINE.md`](docs/REFERENCE_ENGINE.md)); on a Raspberry Pi, `requirements-pi.txt` |
 
 ```bash

@@ -159,12 +159,14 @@ guard:
   `/tmp` vendor panels listed in `data/overnight_gap_input_manifest_2026.json`
   (`raw_bytes_committed: false`). Committing the four CSVs would not make it run from a clone; it
   is an archived result.
-- **The guard reached three entry points, not all of them.** Of sixteen market-data study entry
-  points, three printed `fail_cleanly`'s message offline; twelve ended in a raw traceback —
-  nine because nothing caught `EmptyFetchError`, two because a fetch callback *raised* a network
-  error that `load_cached_frame` passed through, one on an input never committed. All sixteen now
-  exit 2 with the reason (`data_cache.run_guarded`, `call_fetch`, `require_inputs`;
-  `tests/test_repro_entry_points.py`).
+- **The guard reached three entry points, not all of them.** Of fifteen market-data study entry
+  points first run offline, three printed `fail_cleanly`'s message; twelve ended in a raw
+  traceback — nine because nothing caught `EmptyFetchError`, two because a fetch callback
+  *raised* a network error that `load_cached_frame` passed through, one on an input never
+  committed. A sixteenth (`ballast_blend_study`) was found by the new sweep. All sixteen now exit
+  2 with the reason (`data_cache.run_guarded`, `call_fetch`, `require_inputs`;
+  `tests/test_repro_entry_points.py`). The gap study's `--selfcheck` still stops earlier, at its
+  input check, with its own clean message (exit 1).
 - **A fourth class is "live fetch, no snapshot"**: beyond "from the repository alone" and "needs
   the private store", many studies cache vendor panels only in `/tmp`, so a re-run re-measures.
   `docs/METHODS.md` §10 now names it.
