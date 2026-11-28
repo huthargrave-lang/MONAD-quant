@@ -559,7 +559,7 @@ def fetch_prices(
         threads=False,
     )
     if frame.empty:
-        raise RuntimeError("price download returned no rows")
+        raise _no_rows("price download returned no rows")
     return frame, retrieved_at, yf.__version__
 
 
@@ -605,5 +605,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     return 0
 
 
+def _no_rows(message: str) -> RuntimeError:
+    """A download with no rows is missing market data, reported by data_cache (exit 2)."""
+    try:
+        import data_cache
+    except ImportError:  # imported from outside tools/
+        return RuntimeError(message)
+    return data_cache.EmptyFetchError(message + " — usually no network access to Yahoo")
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import data_cache  # missing data exits 2 with the remedy, not a traceback
+    raise SystemExit(data_cache.run_guarded(main))

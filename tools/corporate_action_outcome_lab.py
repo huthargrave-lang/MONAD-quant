@@ -1044,6 +1044,28 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return 0
     if args.command == "coverage":
         result = audit_provider_coverage(load_fixture(args.fixture))
+        attempts = [
+            attempt
+            for action in result["actions"]
+            for query in action["queries"]
+            for attempt in query["attempts"]
+        ]
+        if attempts and not any(attempt["rows"] for attempt in attempts):
+            # Offline, every attempt fails the same way and the audit would report
+            # 0 of 12 roles — indistinguishable from "the provider has none of these"
+            # (2026-11-28 reproduction audit). A fetch that reached nothing is not a
+            # coverage measurement, so refuse to print one.
+            kinds = sorted({a["error"].split(":")[0] for a in attempts if a["error"]})
+            print(
+                "no provider data reached the coverage audit: all {} download attempts "
+                "returned no rows{}.\nThis is a failed fetch (usually no network access "
+                "to Yahoo, or yfinance not installed), not a coverage result, so none is "
+                "printed. The recorded result is "
+                "docs/research/data/ca00_free_provider_coverage.json.".format(
+                    len(attempts), " ({})".format(", ".join(kinds)) if kinds else ""),
+                file=sys.stderr,
+            )
+            return 2
         if args.summary_only:
             result["actions"] = [
                 {

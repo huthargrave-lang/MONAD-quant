@@ -89,7 +89,7 @@ def load():
                                          label="income_universe")
             for p in (CACHE_ADJ, CACHE_RAW))
 
-    adj, rawpx = _fetch_both()
+    adj, rawpx = data_cache.call_fetch(_fetch_both, "income_universe")
     for frame, name in ((adj, "adj"), (rawpx, "raw")):
         data_cache.validate_frame(frame, min_rows=500,
                                   source="income_universe fetch ({})".format(name),
@@ -351,4 +351,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import data_cache  # missing data exits 2 with the remedy, not a traceback
+    data_cache.run_guarded(main)

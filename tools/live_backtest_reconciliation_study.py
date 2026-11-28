@@ -215,6 +215,13 @@ def main():
     ap = argparse.ArgumentParser(description="study #10 — live ↔ backtest reconciliation (read-only)")
     ap.add_argument("--json", metavar="PATH")
     a_ = ap.parse_args()
+    import data_cache
+    data_cache.require_inputs(
+        [(HOURLY["QQQ"], "hourly QQQ cache that sweep.py writes from Yahoo; git-ignored"),
+         (HOURLY["TQQQ"], "hourly TQQQ cache that sweep.py writes from Yahoo; git-ignored"),
+         (LIVE_TRADES, "the paper trader's 2026-06-26 export, which exists only on the Pi "
+                       "(docs/research/DECOMMISSION_TRADER_QUESTION.md)")],
+        study="study #10 (live-backtest reconciliation)")
     a, b = part_a(), part_b()
     head, bullets = verdict(a, b)
     print("=" * 104)
@@ -234,4 +241,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import data_cache  # missing data exits 2 with the remedy, not a traceback
+    data_cache.run_guarded(main)

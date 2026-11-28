@@ -159,7 +159,7 @@ def load_hourly(refresh: bool = False, csv_path: Optional[str] = None) -> pd.Dat
             progress=False,
         )
         if raw.empty:
-            raise RuntimeError("Yahoo Finance returned no hourly TQQQ bars")
+            raise data_cache.EmptyFetchError("Yahoo Finance returned no hourly TQQQ bars")
         df = _flatten_yfinance(raw, SYMBOL)
         if csv_path is None:
             df.to_csv(CACHE)
@@ -1609,7 +1609,7 @@ def load_daily_panel(refresh: bool = False) -> pd.DataFrame:
         group_by="column",
     )
     if raw.empty:
-        raise RuntimeError("Yahoo Finance returned no long-history daily panel")
+        raise data_cache.EmptyFetchError("Yahoo Finance returned no long-history daily panel")
     parts = []
     for ticker in DAILY_TICKERS:
         one = _flatten_yfinance(raw, ticker)[["open", "close"]]
@@ -16562,4 +16562,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import data_cache  # missing data exits 2 with the remedy, not a traceback
+    data_cache.run_guarded(main)

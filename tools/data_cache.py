@@ -225,8 +225,91 @@ def load_cached_frame(path: str,
             ) from None
         return cached
 
-    fetched = fetch()
+    fetched = call_fetch(fetch, label)
     validate_frame(fetched, min_rows=min_rows, required_cols=required_cols,
                    source="{} fetch".format(label), error=EmptyFetchError)
     write_frame_atomic(fetched, path)
     return fetched
+
+
+# ── Entry-point guard (2026-11-28 reproduction audit) ─────────────────────────
+# REPRO-00 made a blocked fetch raise instead of poisoning the cache. The audit for
+# docs/REPRODUCE.md then ran every market-data study's entry point offline from a clean
+# clone: 3 printed `fail_cleanly`'s actionable message, 12 ended in a raw traceback —
+# nine `EmptyFetchError`s that no entry point caught, two network errors raised *inside*
+# a fetch (which `load_cached_frame` passed through unconverted), and one
+# `FileNotFoundError` for an input that was never committed. The three pieces below close
+# those paths; `tests/test_data_cache.py` sweeps the entry points so a new study cannot
+# reopen them.
+
+
+class FetchFailedError(MarketDataError):
+    """The fetch itself raised: no route to the provider, a refused host, or a missing client.
+
+    Distinct from `EmptyFetchError` (the fetch returned, but with nothing usable). Either
+    way nothing is cached.
+    """
+
+
+class MissingInputError(MarketDataError):
+    """A study input that the repository does not hold — a private export, a sweep cache."""
+
+
+def call_fetch(fetch: Callable[[], object], label: str):
+    """Call `fetch`; any failure other than a MarketDataError becomes FetchFailedError.
+
+    For labs that fetch outside `load_cached_frame` (two panels from one download,
+    for example) but still want the same clean exit.
+    """
+    try:
+        return fetch()
+    except MarketDataError:
+        raise
+    except ImportError as exc:
+        raise FetchFailedError(
+            "{} fetch: a required package is not installed ({}). Install the research "
+            "environment and re-run:\n    pip install -r requirements.txt -r "
+            "requirements-dev.txt".format(label, exc)) from exc
+    except Exception as exc:  # noqa: BLE001 — any fetch failure is "no usable data"
+        raise FetchFailedError(
+            "{} fetch failed: {}: {}\n\nThe data provider could not be reached or "
+            "refused the request — usually no network access, or the host is not "
+            "allowed. Nothing was cached; re-run with market-data access.".format(
+                label, type(exc).__name__, str(exc).strip().splitlines()[0][:300]
+                if str(exc).strip() else "")) from exc
+
+
+def require_inputs(specs, *, study: str) -> None:
+    """Raise `MissingInputError` naming every absent `(path, description)` at once.
+
+    For inputs that were never committed (unlike `missing_artifacts`, whose message is
+    about fixtures dropped by a `.gitignore` rule): the study cannot be re-run from a
+    clone, and the message says so instead of a bare `FileNotFoundError`.
+    """
+    missing = [(path, what) for path, what in specs if not os.path.exists(path)]
+    if not missing:
+        return
+    lines = ["{} needs {} input(s) that are not in this checkout:".format(
+        study, len(missing))]
+    lines += ["  - {}  ({})".format(path, what) for path, what in missing]
+    lines += ["", "They are not committed to the repository, so this study cannot be "
+              "re-run from a clone; its committed writeup and research-web nodes are "
+              "the record. docs/REPRODUCE.md lists what each study needs."]
+    raise MissingInputError("\n".join(lines))
+
+
+def run_guarded(main: Callable[..., object], *args, **kwargs):
+    """Call a study's entry point; a `MarketDataError` exits 2 via `fail_cleanly`.
+
+    Use as the whole `__main__` block::
+
+        if __name__ == "__main__":
+            import data_cache
+            data_cache.run_guarded(main)
+
+    Any other exception propagates unchanged, so a real defect still shows its traceback.
+    """
+    try:
+        return main(*args, **kwargs)
+    except MarketDataError as exc:
+        fail_cleanly(exc)

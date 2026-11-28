@@ -199,4 +199,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import data_cache  # missing data exits 2 with the remedy, not a traceback
+    data_cache.run_guarded(main)

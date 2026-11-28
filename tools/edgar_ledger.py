@@ -159,6 +159,13 @@ def cmd_sweep(args, get=None) -> int:
 
 def cmd_verify(args) -> int:
     store = el.Store(_ledger_dir(args))
+    if not store.root.is_dir():
+        # verify_shards() returns no problems for a missing directory, so this run
+        # checks nothing; say so rather than let "0 problem(s)" read as a pass
+        # (2026-11-28 reproduction audit). The exit code is unchanged.
+        print(f"edgar-ledger: no ledger directory at {store.root}; no rows were verified "
+              "(the ledger lives on the edgar-ledger branch, which a clone of development "
+              "does not have)", file=sys.stderr)
     problems = el.verify_shards(store.root)
     for p in problems:
         print(f"FAIL {p}")
