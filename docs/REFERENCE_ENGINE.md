@@ -20,7 +20,7 @@
 > **Looking for reusable methods rather than this engine?** Start with the
 > [tutorials](tutorials/README.md) and the
 > [problem map](research/README.md#find-a-study-by-the-problem-it-solves); the engine's
-> execution assumptions are worked through in [tutorial 3](tutorials/03-execution-assumptions.md).
+> execution assumptions are worked through in [tutorial 3](tutorials/03-execution-assumptions.md), and the benchmark that ended it (`D6`) in [tutorial 4](tutorials/04-choose-the-benchmark.md), on a later daily search.
 
 ---
 

@@ -83,7 +83,7 @@ bounded claim rather than a shrug.
 **Reproduce.** `venv/bin/python tools/power_study.py` and `venv/bin/python tools/power_study_6040.py`
 (deterministic, seed 0); cross-check `venv/bin/python tools/mr_daily_lab.py gonogo`. The lab's price
 cache is ephemeral and re-fetched from Yahoo (`F139`). [Public network; a run today re-measures
-rather than replays — [index R9](REPRODUCE.md#r9-does-an-active-daily-mean-reversion-engine-beat-a-static-6040).]
+rather than replays — [index R9](REPRODUCE.md#r9-does-an-active-daily-mean-reversion-engine-beat-a-static-6040).] The same benchmark question on a later daily search, offline, from return series committed with the trial ledger: [tutorial 4](tutorials/04-choose-the-benchmark.md), [index R21](REPRODUCE.md#r21-does-any-daily-timing-rule-beat-a-static-6040).
 
 ## 3. In mean reversion the exit, not the entry, is the lever
 

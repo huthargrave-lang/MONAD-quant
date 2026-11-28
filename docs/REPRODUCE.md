@@ -72,6 +72,9 @@ name; on a clean clone it lists each absent private file with its restore comman
 
 ## Summary
 
+Entry numbers are stable, so links to them keep working: a new entry takes the next number
+and is filed under its topic.
+
 | # | Reader's question | Study | Kind | Inputs | Verified 2026-11-28 |
 |---|---|---|---|---|---|
 | [R1](#r1-what-did-an-index-announcement-say-on-each-day) | What did an index announcement say on each day? | IX-01 | Fixture demonstration | Committed | ran, matches |
@@ -87,6 +90,7 @@ name; on a clean clone it lists each absent private file with its restore comman
 | [R11](#r11-do-the-static-mix-conclusions-survive-the-other-stockbond-correlation-regime) | Do the static-mix conclusions survive the other stock–bond correlation regime? | Study #13 | Fresh replay | Public network | not replayable here; exits 2 cleanly |
 | [R12](#r12-how-wide-is-the-uncertainty-around-a-backtests-headline-numbers) | How wide is the uncertainty around a backtest's headline numbers? | `src/backtest/uncertainty.py` | Synthetic demonstration | Committed | ran, deterministic |
 | [R13](#r13-do-log--and-simple-return-sharpe-ratios-differ-enough-to-matter) | Do log- and simple-return Sharpe ratios differ enough to matter? | F147 / F153 | Recomputation | Committed (stdlib) | ran; one count differs from the node |
+| [R21](#r21-does-any-daily-timing-rule-beat-a-static-6040) | Does any daily timing rule beat a static 60/40? | F404704 | Recomputation; the vol-matched verdict is archived | Committed (derived return series; prices private) | ran, matches |
 | [R14](#r14-is-the-record-of-every-trial-intact) | Is the record of every trial intact? | Trial ledger | Integrity check | Committed (stdlib) | ran, 0 invalid |
 | [R15](#r15-what-is-a-recorded-result-worth-after-deflating-by-its-familys-search) | What is a recorded result worth after deflating by its family's search? | Trial ledger | Recomputation | Committed | ran |
 | [R16](#r16-what-is-registered-objected-to-and-admitted) | What is registered, objected to and admitted? | Governance records | Integrity check | Committed | ran, matches |
@@ -478,6 +482,55 @@ Yahoo. **A count to reconcile:** `sites` classifies 5 wrong sites, while `F147` 
 own closing sentence) says the sentence was copied six times; the sixth copy,
 `D6_voltarget_riskparity_study.md:90`, is named in `F147` but missing from the lab's site list.
 Recorded in the 2026-11-28 handoff, not changed here.
+
+### R21. Does any daily timing rule beat a static 60/40?
+
+**Study:** [daily strategies through the accountable workflow](research/DAILY_STRATEGIES.md),
+its first family · node `F404704` (supports `D6`, `F34`); walked through step by step in
+[tutorial 4](tutorials/04-choose-the-benchmark.md).
+**Kind / inputs:** recomputation · committed. The daily return series of the 27 frozen rules and
+of the static 60/40 reference, net of costs, are committed with the trial ledger
+(`research/trials/artifacts/`). The prices they were computed from are the private snapshot
+`DS-32c992fb…`; only its manifest is committed. Needs numpy and pandas; about ten seconds.
+
+```bash
+venv/bin/python - <<'EOF'
+import sys
+sys.path.insert(0, ".")
+from src.research import trials, allocation_stats as stats
+from src.research.daily_trials import stored_returns
+
+BENCHMARK, SEARCH = "TR-20261006T005053Z-9336581d", "TR-20261006T005054Z-9e4bbccf"   # 60/40, frozen grid
+records = [r for r in trials.iter_trials() if r.run_id in (BENCHMARK, SEARCH)]
+loaded = {key: stored_returns(s) for key, s in trials.load_returns(records).items()}
+bench = loaded[BENCHMARK + "#0"]
+active = {r.key: stats.active_series(loaded[r.key], bench) for r in records if r.run_id == SEARCH}
+best = max(active, key=lambda key: stats.annualized_sharpe(active[key]))
+print(f"{len(active)} rules; best active Sharpe {stats.annualized_sharpe(active[best]):+.2f} ({best})")
+print("SPA family p at mean blocks 20, 63, 126:",
+      ", ".join(f"{t['spa_pvalue']:.2f}" for t in stats.familywise(active, best)))
+d = stats.deflate_active(active, best, calendar=bench.index, prior_trials=30)
+print(f"active DSR {d.dsr:.4f}, N {d.n_trials:.0f} = {d.n_effective:.0f} effective + {d.prior_trials} prior")
+EOF
+```
+
+<!-- tutorial: expected -->
+```text
+27 rules; best active Sharpe +0.02 (TR-20261006T005054Z-9e4bbccf#13)
+SPA family p at mean blocks 20, 63, 126: 0.90, 0.90, 0.90
+active DSR 0.0003, N 39 = 9 effective + 30 prior
+```
+
+**Shows:** `F404704`'s verdict statistics follow from the committed series. The best of the 27
+rules against the 60/40 (trial #13, six-month dual momentum with IEF as the safe asset) has an
+active Sharpe of +0.02. Hansen's SPA family p is 0.90 at all three block lengths. The active DSR
+is 0.0003, with N 39: 9 effective series plus the 30 prior trials declared for that run (the
+domain declares 51 today, `src/research/daily_domains.py`). **Does not show:** that the series
+are right, since re-running the rules and the look-ahead check at 12 cuts needs the snapshot.
+Nor does it show the vol-matched verdict (+0.14 for the 200-day trend filter, SPA p 0.68–0.74),
+which needs the snapshot's cash series. On a clean clone, `tools/daily_search.py --report-only
+--snapshot <full sha>` exits 2 with the restore command. **Verified here:** ran offline,
+matches the node.
 
 ---
 

@@ -34,7 +34,7 @@ no packages, no network, no keys; every command and output is checked by
 multiple testing: a search on synthetic noise, its winner deflated against the whole search
 versus reported alone; [tutorial 3](docs/tutorials/03-execution-assumptions.md) checks two
 execution assumptions — break-even win rates after costs, and a one-number cost model — with
-nothing to install. More in [`docs/tutorials/`](docs/tutorials/README.md).
+nothing to install; [tutorial 4](docs/tutorials/04-choose-the-benchmark.md) judges a trend filter against zero, against a static 60/40 and against its whole search, from return series committed with the trial ledger. More in [`docs/tutorials/`](docs/tutorials/README.md).
 
 ---
 
@@ -44,7 +44,7 @@ nothing to install. More in [`docs/tutorials/`](docs/tutorials/README.md).
 |---|---|---|
 | A backtest that may know an announcement before it was public | [methods §3](docs/METHODS.md#3-leak-free-construction); the IX-01 and CA-01 event labs | [tutorial 1](docs/tutorials/01-index-revision-to-corporate-action.md) |
 | Acquired, bankrupt or renamed stocks vanishing from the data | the CA-00 outcome lab (typed consideration legs, not a delisting return) | [tutorial 1](docs/tutorials/01-index-revision-to-corporate-action.md), §3–5 |
-| Picking the benchmark that would kill your strategy | [lesson 2](docs/LESSONS.md#2-a-real-signal-is-not-a-tradable-edge-the-benchmark-that-kills-most-timing-is-a-trivial-static-blend), [lesson 7](docs/LESSONS.md#7-benchmark-every-risk-classifier-against-trivial-nulls-and-report-exposure-removed-beside-tail-capture) | [index R9](docs/REPRODUCE.md#r9-does-an-active-daily-mean-reversion-engine-beat-a-static-6040) (needs Yahoo) |
+| Picking the benchmark that would kill your strategy | [lesson 2](docs/LESSONS.md#2-a-real-signal-is-not-a-tradable-edge-the-benchmark-that-kills-most-timing-is-a-trivial-static-blend), [lesson 7](docs/LESSONS.md#7-benchmark-every-risk-classifier-against-trivial-nulls-and-report-exposure-removed-beside-tail-capture) | [tutorial 4](docs/tutorials/04-choose-the-benchmark.md); [index R21](docs/REPRODUCE.md#r21-does-any-daily-timing-rule-beat-a-static-6040) (offline), [R9](docs/REPRODUCE.md#r9-does-an-active-daily-mean-reversion-engine-beat-a-static-6040) (needs Yahoo) |
 | Execution assumptions: stops, overnight gaps, fills, costs | [lesson 6](docs/LESSONS.md#6-a-tight-stop-does-not-bound-overnight-risk-in-a-leveraged-etf-gap-tails-scale-with-leverage), [lesson 8](docs/LESSONS.md#8-live-is-not-executed-and-a-simulator-can-be-provably-wrong-while-the-correction-stays-unidentifiable), [methods §4](docs/METHODS.md#4-the-execution-model) | [tutorial 3](docs/tutorials/03-execution-assumptions.md); [index R6–R8](docs/REPRODUCE.md#r6-how-much-overnight-loss-does-an-exact-stop-backtest-hide) |
 | Significance on autocorrelated returns | [lesson 4](docs/LESSONS.md#4-naive-t-statistics-on-autocorrelated-returns-overstate-significance-about-threefold), [methods §5](docs/METHODS.md#5-uncertainty) | [index R12](docs/REPRODUCE.md#r12-how-wide-is-the-uncertainty-around-a-backtests-headline-numbers) |
 | Counting every trial and deflating by the search | [lesson 5](docs/LESSONS.md#5-count-every-trial--and-measure-the-power-of-your-multiplicity-rule-before-trusting-it), [methods §6](docs/METHODS.md#6-multiple-testing) | [tutorial 2](docs/tutorials/02-count-every-trial.md); [index R14–R16](docs/REPRODUCE.md#r14-is-the-record-of-every-trial-intact) (offline) |
@@ -314,7 +314,7 @@ What you install depends on what you want to run:
 | To run | You need |
 |---|---|
 | Tutorials [1](docs/tutorials/01-index-revision-to-corporate-action.md) and [3](docs/tutorials/03-execution-assumptions.md), the Context Kit (`tools/ctx.py`), `trial_ledger.py verify` and `stats`, and the fixture-based labs | `git` and Python **3.11+**; nothing to install |
-| [Tutorial 2](docs/tutorials/02-count-every-trial.md), deflation, the governance scorecard and `prereg.py verify`, the market-data studies, the test suite, the research UI | a virtual environment with `requirements.txt` and `requirements-dev.txt` (and network access to the data providers, for studies that fetch) |
+| Tutorials [2](docs/tutorials/02-count-every-trial.md) and [4](docs/tutorials/04-choose-the-benchmark.md), deflation, the governance scorecard and `prereg.py verify`, the market-data studies, the test suite, the research UI | a virtual environment with `requirements.txt` and `requirements-dev.txt` (and network access to the data providers, for studies that fetch) |
 | The paper trader and dashboard | additionally `requirements-live.txt` (paper only — see [`docs/REFERENCE_ENGINE.md`](docs/REFERENCE_ENGINE.md)); on a Raspberry Pi, `requirements-pi.txt` |
 
 ```bash
