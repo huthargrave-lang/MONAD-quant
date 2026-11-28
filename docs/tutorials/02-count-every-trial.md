@@ -3,14 +3,15 @@
 *Multiple testing in about ten minutes, offline: the committed trial ledger, then a search of
 your own on clearly synthetic data.*
 
-**You will:** check that this base's record of every backtest it ever ran is intact; deflate a
+**You will:** check that this base's record of every backtest run since its trial ledger began
+(September 2026) is intact; deflate a
 recorded search result by everything its family tried; then run a twenty-variant search on pure
 noise, watch it produce a respectable-looking Sharpe ratio, and see the same number judged two
 ways — against the whole search, and as if the winner were the only thing tried. Last, you
 will edit one row of your ledger and watch the hash chain catch it.
 **You need:** the research environment (`python3 -m venv venv && venv/bin/pip install -r
-requirements.txt -r requirements-dev.txt`; the deflation uses numpy and pandas). No network, no
-keys. Everything you write goes to a scratch directory.
+requirements.txt -r requirements-dev.txt`; the deflation uses numpy and pandas). No network
+after that install, no keys. Everything you write goes to a scratch directory.
 **Read alongside:** [`docs/LESSONS.md` §5](../LESSONS.md#5-count-every-trial--and-measure-the-power-of-your-multiplicity-rule-before-trusting-it),
 [`docs/METHODS.md` §6](../METHODS.md#6-multiple-testing), the
 [trial ledger's rules](../research/trials/README.md). **Evidence nodes:** `F2` (holdout winners
