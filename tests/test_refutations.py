@@ -109,6 +109,11 @@ class History(unittest.TestCase):
             (d / "H5.jsonl").write_text("")
             self.assertTrue(R.verify_history("base", repo=repo))  # erasing is not
 
+try:  # commit signing off for throwaway test repositories (tests/_git_isolation.py)
+    from tests import _git_isolation  # noqa: F401,E402
+except ImportError:  # run as a script from tests/
+    import _git_isolation  # noqa: F401,E402
+
 
 if __name__ == "__main__":
     unittest.main()

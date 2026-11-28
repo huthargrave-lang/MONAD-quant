@@ -271,6 +271,11 @@ class BootstrapOfflineTests(unittest.TestCase):
         self.assertIn("0 violation(s)", v.stdout)
         self.run_step(PUSH_STEP, cwd=ws3, env={"RUN_NUMBER": "3"})
 
+try:  # commit signing off for throwaway test repositories (tests/_git_isolation.py)
+    from tests import _git_isolation  # noqa: F401,E402
+except ImportError:  # run as a script from tests/
+    import _git_isolation  # noqa: F401,E402
+
 
 if __name__ == "__main__":
     unittest.main()

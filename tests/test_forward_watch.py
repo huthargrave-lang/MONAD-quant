@@ -812,3 +812,8 @@ class H366201ReadsAsWritten(unittest.TestCase):
         spec, _h = fw.load("H366201")
         self.assertEqual(fw.first_decisive_anniversary(spec), 4)
         self.assertEqual(fw.episode_threshold(spec), 20)
+
+try:  # commit signing off for throwaway test repositories (tests/_git_isolation.py)
+    from tests import _git_isolation  # noqa: F401,E402
+except ImportError:  # run as a script from tests/
+    import _git_isolation  # noqa: F401,E402

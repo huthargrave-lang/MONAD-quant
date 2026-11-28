@@ -288,6 +288,11 @@ class RepoFlagProbeTests(unittest.TestCase):
         self.assertNotIn("d3 is not vendored", self.html.stdout)
         self.assertNotIn("__D3_MISSING__=1", self.html.stdout)
 
+try:  # commit signing off for throwaway test repositories (tests/_git_isolation.py)
+    from tests import _git_isolation  # noqa: F401,E402
+except ImportError:  # run as a script from tests/
+    import _git_isolation  # noqa: F401,E402
+
 
 if __name__ == "__main__":
     unittest.main()

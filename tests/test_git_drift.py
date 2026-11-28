@@ -243,6 +243,11 @@ class ArtifactShape(DriftFixture):
         _, d = self.run_drift()
         self.assertIn(d["verdict"], {"in_sync", "behind", "ahead", "diverged", "unknown"})
 
+try:  # commit signing off for throwaway test repositories (tests/_git_isolation.py)
+    from tests import _git_isolation  # noqa: F401,E402
+except ImportError:  # run as a script from tests/
+    import _git_isolation  # noqa: F401,E402
+
 
 if __name__ == "__main__":
     unittest.main()

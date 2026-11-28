@@ -165,6 +165,11 @@ class TheRealWeb(unittest.TestCase):
         self.assertTrue(set(t.values()) <= set(reeval.TIERS))
         self.assertTrue(all(k.startswith("F") for k in t))
 
+try:  # commit signing off for throwaway test repositories (tests/_git_isolation.py)
+    from tests import _git_isolation  # noqa: F401,E402
+except ImportError:  # run as a script from tests/
+    import _git_isolation  # noqa: F401,E402
+
 
 if __name__ == "__main__":
     unittest.main()

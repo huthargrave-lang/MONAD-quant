@@ -689,6 +689,11 @@ class Records(unittest.TestCase):
             path.write_text(path.read_text().replace("REJECT", "ADMIT"))
             self.assertTrue(admit.verify_history("base", repo=repo))
 
+try:  # commit signing off for throwaway test repositories (tests/_git_isolation.py)
+    from tests import _git_isolation  # noqa: F401,E402
+except ImportError:  # run as a script from tests/
+    import _git_isolation  # noqa: F401,E402
+
 
 if __name__ == "__main__":
     unittest.main()

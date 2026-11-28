@@ -350,3 +350,8 @@ class EveryMarketDataLabIsGuardedTests(unittest.TestCase):
         for name, reason in self.EXEMPT.items():
             self.assertTrue(str(reason).strip(),
                             "{} is exempted with no reason".format(name))
+
+try:  # commit signing off for throwaway test repositories (tests/_git_isolation.py)
+    from tests import _git_isolation  # noqa: F401,E402
+except ImportError:  # run as a script from tests/
+    import _git_isolation  # noqa: F401,E402

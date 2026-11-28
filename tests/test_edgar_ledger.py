@@ -1079,6 +1079,11 @@ class CliTests(unittest.TestCase):
         self.assertEqual(el.history_rule("data/edgar_ledger/fsds/sub-2024q1.jsonl.gz"), "identical")
         self.assertIsNone(el.history_rule("README.md"))
 
+try:  # commit signing off for throwaway test repositories (tests/_git_isolation.py)
+    from tests import _git_isolation  # noqa: F401,E402
+except ImportError:  # run as a script from tests/
+    import _git_isolation  # noqa: F401,E402
+
 
 if __name__ == "__main__":
     unittest.main()

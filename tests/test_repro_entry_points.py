@@ -365,5 +365,42 @@ class ReadCommandsAskForTheBuildFirstTests(unittest.TestCase):
                     self.assertNotIn("Traceback", proc.stderr)
 
 
+class ThrowawayRepositoriesDoNotSignTests(unittest.TestCase):
+    """Test repositories must not inherit a contributor's commit-signing setup.
+
+    With `commit.gpgsign = true` and a signer that cannot run non-interactively, 56 tests in
+    the modules below errored at `git commit` (measured 2026-11-28). tests/_git_isolation.py
+    turns signing off for the run; every module that commits must import it.
+    """
+
+    def test_every_committing_test_module_imports_the_isolation(self):
+        tests_dir = ROOT / "tests"
+        committing = []
+        for path in sorted(tests_dir.glob("test_*.py")):
+            text = path.read_text(encoding="utf-8")
+            if re.search(r"[\"']commit[\"']|git commit", text):
+                committing.append(path.name)
+                with self.subTest(module=path.name):
+                    self.assertIn("_git_isolation", text,
+                                  "{} commits in a throwaway repository but does not import "
+                                  "tests/_git_isolation.py".format(path.name))
+        self.assertGreaterEqual(len(committing), 10, committing)
+
+    def test_the_isolation_sets_the_override_only_when_absent(self):
+        import importlib
+        sys.path.insert(0, str(ROOT))
+        from tests import _git_isolation
+        with mock.patch.dict(os.environ, {}, clear=True):
+            importlib.reload(_git_isolation)
+            self.assertEqual(os.environ["GIT_CONFIG_KEY_0"], "commit.gpgsign")
+            self.assertEqual(os.environ["GIT_CONFIG_VALUE_0"], "false")
+        with mock.patch.dict(os.environ, {"GIT_CONFIG_COUNT": "1",
+                                          "GIT_CONFIG_KEY_0": "user.name",
+                                          "GIT_CONFIG_VALUE_0": "x"}, clear=True):
+            importlib.reload(_git_isolation)
+            self.assertEqual(os.environ["GIT_CONFIG_KEY_0"], "user.name",
+                             "a caller's own GIT_CONFIG_COUNT override must be left alone")
+
+
 if __name__ == "__main__":
     unittest.main()

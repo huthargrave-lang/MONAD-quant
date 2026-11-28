@@ -540,6 +540,11 @@ class ProductionWebTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "refusing to write"):
             LAB._write_json_atomic(ROOT / "should_not_exist.json", {"a": 1})
 
+try:  # commit signing off for throwaway test repositories (tests/_git_isolation.py)
+    from tests import _git_isolation  # noqa: F401,E402
+except ImportError:  # run as a script from tests/
+    import _git_isolation  # noqa: F401,E402
+
 
 if __name__ == "__main__":
     unittest.main()

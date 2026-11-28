@@ -236,6 +236,11 @@ class History(unittest.TestCase):
         self.path.unlink()
         self.assertTrue(any("deleted" in p for p in prereg.verify_history("base", repo=self.repo)))
 
+try:  # commit signing off for throwaway test repositories (tests/_git_isolation.py)
+    from tests import _git_isolation  # noqa: F401,E402
+except ImportError:  # run as a script from tests/
+    import _git_isolation  # noqa: F401,E402
+
 
 if __name__ == "__main__":
     unittest.main()
