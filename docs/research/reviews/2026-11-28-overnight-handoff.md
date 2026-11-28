@@ -30,7 +30,7 @@
 
 ## Checkpoints
 
-### C0 — 2026-11-28 02:15 UTC (21:15 ET)
+### C0 — 2026-11-28 ~02:15 UTC (21:15 ET)
 
 - Branch created at the base; no commits yet.
 - Verified offline from a clean clone: `tools/research_event_ledger.py build/as-of` (12 events
@@ -40,7 +40,7 @@
   offline, with a private `/tmp`.
 - Next: write the first tutorial.
 
-### C1 — 2026-11-28 02:25 UTC (21:25 ET) — tutorial 1 committed (`21cfcd6`)
+### C1 — 2026-11-28 ~02:25 UTC (21:25 ET) — tutorial 1 committed (`21cfcd6`)
 
 - Added `docs/tutorials/01-index-revision-to-corporate-action.md`, `docs/tutorials/README.md`,
   `tests/tutorial_check.py` (runs a tutorial's bash blocks, compares marked expected output,
@@ -61,7 +61,7 @@
   `$HOME/MONAD-quant` checkout; `.github/workflows/test.yml` "Create deployment-compatible CI
   runtime layout"). Environmental, pre-existing, not touched by this work.
 
-### C2 — 2026-11-28 03:05 UTC (22:05 ET) — reproducibility fix `a74ad36`; index and checkers next commit
+### C2 — 2026-11-28 ~03:05 UTC (22:05 ET) — reproducibility fix `a74ad36`; index and checkers next commit
 
 - **Audit** (workflow, 20 agents, each in its own fresh clone, `unshare -n` + private `/tmp`):
   ran the documented reproduce command of 20 representative studies. Results feed
@@ -91,7 +91,7 @@
   links 12 files, 0 broken; tutorial 1 and the index pass `tests/tutorial_check.py`.
 - Next: correct the blanket reproduction claims in README, compendium, METHODS, LESSONS.
 
-### C3 — 2026-11-28 03:25 UTC (22:25 ET) — index `5c5015d`, claims `a3f6bbf`, framing next commit
+### C3 — 2026-11-28 ~03:25 UTC (22:25 ET) — index `5c5015d`, claims `a3f6bbf`, framing next commit
 
 - `5c5015d`: `docs/REPRODUCE.md` (20 entries + start step), checkers under `tests/`, offline
   self-check fixes. `a3f6bbf`: blanket reproduction claims corrected in README, compendium,
@@ -110,7 +110,7 @@
   doc-topology, context-map, edit-policy, route-vocabulary guards OK.
 - Next: item 4 — fresh-checkout quickstart, full suite in a CI-like layout, tutorial 2.
 
-### C4 — 2026-11-28 03:30 UTC (22:30 ET) — framing `99dc779`, tutorial 2 `b0cce92`; verification under way
+### C4 — 2026-11-28 ~03:30 UTC (22:30 ET) — framing `99dc779`, tutorial 2 `b0cce92`; verification under way
 
 - **Tutorial 2** (`docs/tutorials/02-count-every-trial.md`): verify and deflate the committed
   ledger, then twenty SYNTHETIC noise strategies (stdlib `random`, seed 2026) recorded into a
@@ -140,3 +140,23 @@
   (`$HOME/MONAD-quant` → the test clone) could be built.
 - Running: the full suite in that CI-like clone, and an independent four-lens review of
   `8c49117..HEAD` with a skeptic per finding.
+
+### C5 — 2026-11-28 03:32 UTC (22:32 ET) — tutorial 3, review fixes, full suite green
+
+- **Full suite in a CI-like fresh clone of `b0cce92`** (venv per README, `$HOME/MONAD-quant` →
+  the clone, `local_logs/`, `ops/git_drift.sh`, full history): **3,743 tests, OK, 85 skipped**,
+  629 s. The 16 environmental failures of the baseline do not occur in that layout.
+- `efa457c` **Tutorial 3** (`docs/tutorials/03-execution-assumptions.md`, stdlib): break-even
+  win rates of three configured 2:1 brackets (33.3% each at zero cost; 34.4/41.7/47.2% at 5 bp),
+  the sweep's median-price cost against the archived paper run (11.1% under over the 65 trades,
+  40 under-charged), and the stop-versus-gap caveat read from `F50`/`F47`. Every figure matches
+  the record; run offline on Python 3.11.18 and 3.13.
+- **Independent review** (workflow: four lenses — facts, code, policy, reader — each finding
+  re-checked by a skeptic). The facts lens's ten findings were each confirmed by hand and fixed
+  in `867ca02` (README setup tiers; index R5, R6, R9, R15; tutorial 1 wording; LESSONS §6 note;
+  REPRO-00 counts; CONTRIBUTING count). Other lenses still running at this checkpoint.
+- Also: `1e103b3` (skipped index blocks must label their input, with a test), `cc0a9af`
+  (compendium names all three tutorials), `7a0b004` (reference-engine page: `ctx web --live` is
+  the verdict on a clone). All twelve commit subjects route (`h38` OK).
+- Census for the next task: only 54 of 194 study writeups carry a machine-readable
+  `**Reproduce:**` header line.
