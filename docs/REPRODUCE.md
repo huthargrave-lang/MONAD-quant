@@ -613,8 +613,8 @@ For each finding, the benchmark trial, the members and the declared prior were c
 the recorded run did: the frozen grid's points on the same snapshot and window at cost 1.0 (as
 `tools/domain_search.py report()` picks them), with the prior from the run's own context or the
 domain (`src/research/daily_domains.py`). One agent per three findings worked these out from
-the node, the writeup and the domain code; every command below was then re-run by hand, offline,
-and its output is what the table shows. Two of the commands, checked on every test run:
+the node, the writeup and the domain code; every command below was then re-run offline, and its
+output is what the table shows. Two of the commands, with the output they print:
 
 ```bash
 venv/bin/python tools/trial_ledger.py relative 'TR-20261006T041257Z-543c1d3b#0' \
@@ -693,7 +693,9 @@ the private snapshots). **One observation, recorded for the owner, not changed:*
 members form a single cluster (every single-member product and ratio test, and `F404714`,
 `F404729`, `F404730`), the cross-trial Sharpe variance is zero, so SR0 is 0 whatever prior is
 declared and the declared prior never moves those DSRs; the recorded DSRs were computed the
-same way. **Verified here:** every command re-run offline on 2026-11-28; output as tabled.
+same way. **Verified here:** on every test run,
+[`tests/test_reproduce_recomputations.py`](../tests/test_reproduce_recomputations.py) runs all 25
+commands and holds each to its row of the table, and the `F404737` recipe below to its figures.
 
 The vol-matched recomputation for `F404738`: the cash leg is read from the ETF-timing search's
 turn-of-month rule, which holds only cash on most sessions, carried to the family's own
