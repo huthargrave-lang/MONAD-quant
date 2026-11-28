@@ -77,6 +77,34 @@ class TheReproductionIndexRunsTests(unittest.TestCase):
         self.assertGreaterEqual(sum(1 for b in index.runnable if b.expected is not None), 6)
         self.assertGreaterEqual(sum(1 for b in index.blocks if b.skip), 3)
 
+    def test_every_writeup_with_a_reproduce_line_is_classified(self):
+        """A writeup that tells readers how to reproduce it must say, in the index, with what.
+
+        The appendix of docs/REPRODUCE.md lists each writeup whose header carries a
+        `**Reproduce...:**` command, by tool, with its input tier. A new one must be added
+        there (CONTRIBUTING step 5 asks every Reproduce line to name its inputs).
+        """
+        import re
+        index = self.INDEX.read_text(encoding="utf-8")
+        missing_docs, missing_tools = [], set()
+        for doc in sorted((ROOT / "docs" / "research").glob("*.md")):
+            head = "\n".join(doc.read_text(encoding="utf-8", errors="ignore").splitlines()[:15])
+            commands = re.findall(r"\*\*Reproduce[^*]*:\*\*\s*`([^`]+)`", head)
+            if not commands:
+                continue
+            if "research/{}".format(doc.name) not in index:
+                missing_docs.append(doc.name)
+            for command in commands:
+                tool = re.search(r"tools/[\w]+\.py", command)
+                if tool and "`{}`".format(tool.group(0)) not in index:
+                    missing_tools.add(tool.group(0))
+        self.assertGreaterEqual(len(re.findall(r"\(research/[\w]+\.md\)", index)), 50)
+        self.assertEqual(missing_docs, [],
+                         "writeups with a Reproduce line that docs/REPRODUCE.md's appendix "
+                         "does not classify: {}".format(missing_docs))
+        self.assertEqual(sorted(missing_tools), [],
+                         "tools named by a Reproduce line but absent from the appendix")
+
     def test_every_skipped_block_says_what_it_needs(self):
         """A block the check does not run must tell the reader why, in the visible text."""
         for block in tutorial_check.parse(self.INDEX).blocks:

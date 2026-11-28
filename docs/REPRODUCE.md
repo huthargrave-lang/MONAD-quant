@@ -6,7 +6,9 @@ actually show?*
 The compendium lists 200+ studies and the research web 600+ nodes. Not all of them can be
 re-run from a clone, and "it ran" means different things for different studies. This index
 answers three questions for a representative set of entries — what each one's command needs,
-what it prints, and what that proves — and records what was verified, when, and how.
+what it prints, and what that proves — and records what was verified, when, and how. The
+[appendix](#appendix-every-study-writeup-with-a-reproduce-line) classifies every one of the 54
+writeups whose header carries a Reproduce command.
 
 **Verified for this edition:** 2026-11-28, from a fresh clone, with networking disabled
 (`unshare -n`) and an empty private `/tmp`, on Python 3.13.18 (stdlib-only entries also on
@@ -661,6 +663,43 @@ on a shallow 275-commit clone gave 6.1% and ranked F17 first; the lab stamps a S
 warning in its report for this reason (`git fetch --unshallow` fixes it). NUM-00's census, which
 reads only the committed tree, covers 5,918 figures across 597 nodes, of which 238 nodes (40%)
 quote figures that reach no study document.
+
+---
+
+## Appendix: every study writeup with a Reproduce line
+
+Of the 194 writeups under `docs/research/`, 54 open with a machine-readable `**Reproduce:**`
+line. Each is listed here by the tool it names, with what that tool needs and what it did
+offline from a clean clone on 2026-11-28 ("exits 2" means it printed "no usable price data" and
+the reason, wrote no cache, and needs the named source to run). `tests/test_tutorials.py`
+fails if a writeup gains a Reproduce line that this table does not cover. Writeups without such
+a line — protocols, decision records, memos, and studies that give their command in the body —
+are not classified here.
+
+| Tool | Writeup(s) | Inputs | Offline, 2026-11-28 | Entry |
+|---|---|---|---|---|
+| `tools/research_event_ledger.py` | [`IX01_nasdaq_2023_revision_ledger`](research/IX01_nasdaq_2023_revision_ledger.md) | Committed | runs | [R1](#r1-what-did-an-index-announcement-say-on-each-day) |
+| `tools/corporate_action_outcome_lab.py` | [`CA00_corporate_action_outcome_lab`](research/CA00_corporate_action_outcome_lab.md) | Committed; `coverage` needs Yahoo | runs; `coverage` exits 2 | [R2](#r2-what-did-holders-of-a-vanished-stock-receive) |
+| `tools/sec_corporate_action_state_lab.py` | [`CA01_sec_form25_state_machine`](research/CA01_sec_form25_state_machine.md) | Committed | runs | [R3](#r3-when-did-each-corporate-action-fact-become-knowable) |
+| `tools/index_membership_event_pilot.py` | [`IX00_index_membership_event_lab`](research/IX00_index_membership_event_lab.md) | Public network: Yahoo | exits 2 | [R4](#r4-do-index-additions-and-deletions-move-prices-predictably) |
+| `tools/power_study.py` | [`D6_power_equivalence_study`](research/D6_power_equivalence_study.md) | Public network: Yahoo | exits 2 | — |
+| `tools/power_study_6040.py` | [`D6_active_vs_6040_study`](research/D6_active_vs_6040_study.md) | Public network: Yahoo | exits 2 | [R9](#r9-does-an-active-daily-mean-reversion-engine-beat-a-static-6040) |
+| `tools/static_product_study.py` | [`D6_static_product_study`](research/D6_static_product_study.md) | Public network: Yahoo | exits 2 | — |
+| `tools/gold_oos_study.py` | [`D6_gold_oos_study`](research/D6_gold_oos_study.md) | Public network: Yahoo | exits 2 | — |
+| `tools/vol_target_study.py` | [`D6_voltarget_riskparity_study`](research/D6_voltarget_riskparity_study.md) | Public network: Yahoo | exits 2 | — |
+| `tools/weight_optimization_study.py` | [`D6_weight_optimization_study`](research/D6_weight_optimization_study.md) | Public network: Yahoo | exits 2 | — |
+| `tools/forward_expectation_study.py` | [`D6_forward_expectation_study`](research/D6_forward_expectation_study.md) | Public network: Yahoo | exits 2 | — |
+| `tools/crisis_overlay_study.py` | [`D6_crisis_overlay_study`](research/D6_crisis_overlay_study.md) | Public network: Yahoo | exits 2 | — |
+| `tools/overlay_build_study.py` | [`D6_overlay_build_study`](research/D6_overlay_build_study.md) | Public network: Yahoo | exits 2 | — |
+| `tools/income_universe_study.py` | [`D6_product_universe_study`](research/D6_product_universe_study.md) | Public network: Yahoo | exits 2 | — |
+| `tools/bond_ladder_study.py` | [`D6_bond_ladder_study`](research/D6_bond_ladder_study.md) | Public network: Yahoo, FRED; `--selfcheck` committed | exits 2; `--selfcheck` runs | [R10](#r10-does-a-held-to-maturity-bond-ladder-really-have-no-drawdown) |
+| `tools/correlation_regime_study.py` | [`D6_correlation_regime_study`](research/D6_correlation_regime_study.md) | Public network: Yahoo, FRED, GitHub raw (Shiller) | exits 2 | [R11](#r11-do-the-static-mix-conclusions-survive-the-other-stockbond-correlation-regime) |
+| `tools/tips_sleeve_study.py` | [`D6_tips_sleeve_study`](research/D6_tips_sleeve_study.md) | Public network: Yahoo, FRED | exits 2 | — |
+| `tools/ballast_blend_study.py` | [`D6_ballast_blend_study`](research/D6_ballast_blend_study.md) | Public network: Yahoo, FRED | exits 2 | — |
+| `tools/live_backtest_reconciliation_study.py` | [`D6_live_backtest_reconciliation`](research/D6_live_backtest_reconciliation.md) | Private: the Pi's trade export (never committed) and two hourly caches — an archived result | exits 2 naming the inputs | — |
+| `tools/overnight_gap_risk_study.py` | the 35 execution-risk writeups listed below | Private: four derived CSVs never committed and six sha-pinned `/tmp` vendor panels — an archived result | `--selfcheck`: exit 1 at its input check; otherwise exits 2 | [R6](#r6-how-much-overnight-loss-does-an-exact-stop-backtest-hide) |
+
+**The execution-risk writeups that run `tools/overnight_gap_risk_study.py`:** [`D6_archived_incomplete_bar_materiality`](research/D6_archived_incomplete_bar_materiality.md), [`D6_calendar_gap_mitigation_study`](research/D6_calendar_gap_mitigation_study.md), [`D6_close_proxy_policy_sensitivity`](research/D6_close_proxy_policy_sensitivity.md), [`D6_closing_auction_benchmark_identity`](research/D6_closing_auction_benchmark_identity.md), [`D6_closing_auction_evidence_protocol`](research/D6_closing_auction_evidence_protocol.md), [`D6_closing_auction_runtime_readiness`](research/D6_closing_auction_runtime_readiness.md), [`D6_corporate_action_gap_audit`](research/D6_corporate_action_gap_audit.md), [`D6_corrected_execution_ledger`](research/D6_corrected_execution_ledger.md), [`D6_cross_instrument_gap_history`](research/D6_cross_instrument_gap_history.md), [`D6_entry_bar_calibration_study`](research/D6_entry_bar_calibration_study.md), [`D6_exchange_calendar_closed_cycle_audit`](research/D6_exchange_calendar_closed_cycle_audit.md), [`D6_execution_semantics_study`](research/D6_execution_semantics_study.md), [`D6_fixed_cohort_dependence_stress`](research/D6_fixed_cohort_dependence_stress.md), [`D6_flatten_intervention_outcomes`](research/D6_flatten_intervention_outcomes.md), [`D6_forward_shadow_validation_design`](research/D6_forward_shadow_validation_design.md), [`D6_gap_cluster_volatility_study`](research/D6_gap_cluster_volatility_study.md), [`D6_gap_mitigation_frontier_study`](research/D6_gap_mitigation_frontier_study.md), [`D6_historical_duplicate_writer_forensics`](research/D6_historical_duplicate_writer_forensics.md), [`D6_input_provenance_audit`](research/D6_input_provenance_audit.md), [`D6_live_bar_completion_timezone_audit`](research/D6_live_bar_completion_timezone_audit.md), [`D6_local_volatility_threshold_robustness`](research/D6_local_volatility_threshold_robustness.md), [`D6_mitigation_benefit_concentration`](research/D6_mitigation_benefit_concentration.md), [`D6_mitigation_path_decomposition`](research/D6_mitigation_path_decomposition.md), [`D6_mitigation_uncertainty_cost_study`](research/D6_mitigation_uncertainty_cost_study.md), [`D6_one_minute_entry_resolution_study`](research/D6_one_minute_entry_resolution_study.md), [`D6_overnight_gap_risk_study`](research/D6_overnight_gap_risk_study.md), [`D6_pinned_calendar_misfire_materiality`](research/D6_pinned_calendar_misfire_materiality.md), [`D6_sanitized_holiday_runtime_evidence`](research/D6_sanitized_holiday_runtime_evidence.md), [`D6_session_open_source_audit`](research/D6_session_open_source_audit.md), [`D6_simple_risk_classifier_benchmarks`](research/D6_simple_risk_classifier_benchmarks.md), [`D6_volatility_decision_time_audit`](research/D6_volatility_decision_time_audit.md), [`D6_volatility_distribution_audit`](research/D6_volatility_distribution_audit.md), [`D6_volatility_gap_severity_calibration`](research/D6_volatility_gap_severity_calibration.md), [`D6_volatility_lookback_oos_study`](research/D6_volatility_lookback_oos_study.md), [`D6_volatility_regime_stability`](research/D6_volatility_regime_stability.md).
 
 ---
 
