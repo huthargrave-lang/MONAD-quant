@@ -251,3 +251,28 @@
   - Refuted by hand: "the isolation docstring says twelve modules, thirteen do" — twelve test
     modules import it; the thirteenth file is its own test.
 - Running: an adversarial re-check of all 127 classification rows (8 agents); then Appendix B.
+
+### C9 — 2026-11-28 05:55 UTC (00:55 ET) — every writeup classified; a ledger-only re-judging command
+
+- **Full suite at `1880eec`** in a fresh CI-like clone: **3,765 tests OK, 85 skipped**, 731 s; the
+  two clean-tree behavioural cases ran (not skipped).
+- `5b2be8c` **Appendix B** of the reproduction index: the 127 writeups that had neither a
+  Reproduce line nor an entry, by kind, each with its own status, tool, inputs, offline result
+  and a note. One agent per batch classified and ran each row; a second, told to overturn it,
+  re-ran it and corrected 35. Twenty rows whose tools changed in `c3c76a2` were re-run at the new
+  HEAD by hand. Totals: inputs committed 48, private snapshot 21, not obtainable 25, public
+  network 7, nothing to run 26; offline 44 run, 53 stop at an input check, 1 exits 0 having done
+  nothing (`screener_lab refresh`, recorded, not changed: its snapshot feeds the public site), 2
+  servers not started; 36 printed figures match their writeup, 8 have moved. A test now fails if
+  a writeup under `docs/research/` appears nowhere in the index (`afba0c3`: CONTRIBUTING step 5).
+- `af7257b` **What each private data set unlocks**: all 31 private data sets with source, size,
+  window, the counted trials and families citing each, the nodes and writeups naming it, and how
+  many citing trials have a committed return series that loads (260 of 267). Tested against the
+  inventory.
+- `7398512` F241's writeup gains a dated note that `F404720` superseded it (the web already said so).
+- `e884e6d` **`tools/trial_ledger.py relative`**: judges recorded search trials against a recorded
+  benchmark trial from the committed ledger alone (active series, familywise SPA, active DSR).
+  On F404704's grid it prints the recorded figures; R21 now runs it. Tests pin the verdict, an
+  unknown benchmark and a misaligned member.
+- Running: a third independent review (code, facts, reader) of `c3c76a2^..HEAD`, and a workflow
+  that runs `relative` on ~24 more daily-family findings against their recorded figures.
