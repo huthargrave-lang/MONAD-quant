@@ -304,3 +304,28 @@
     eighteen D6 audit rows are labelled by what reproduces them; labels and counts made consistent;
     README and LESSONS count 194 writeups.
 - Running: full suite at `00ecca3` in a fresh CI-like clone.
+
+### C11 — 2026-11-28 07:35 UTC (02:35 ET) — fourth review round closed
+
+- **Full suite at `00ecca3`** in a fresh CI-like clone: **3,778 tests OK, 85 skipped**, 814 s.
+- A focused code review of `relative`, the unavailable-data narrowing and the ATM guard (one
+  agent, eight defects, each reproduced) and a repeat of the third review (9 agents, 15 findings:
+  5 confirmed, 1 refuted, 9 checked by hand) were fixed in `9a57052`, `ddb252d`, `fbe2972`:
+  - `relative` refuses members at another cost multiple or on other data (a 2x benchmark against
+    a 1x member had put F366204's SPA under 0.05), keeps the latest run per spec, never lets the
+    benchmark join as a member, refuses another family's benchmark and a zero-variance best. All
+    25 R22 commands print exactly what they printed before.
+  - A truncated or garbled store file, an altered or absent CEF-ETF inputs file and an empty
+    vendor reply are unavailable data (exit 2); the ATM run also refuses a refetch that observes
+    fewer sessions at any horizon.
+  - **R22 now recomputes 24 of 25 verdicts**: the two vol-matched ones (`F404737`, `F404738`)
+    reproduce exactly once the cash leg is recovered from the ETF-timing search's turn-of-month
+    rule and carried to their sessions (a checked block); `F404729`'s gate statistic is not printed.
+  - Index: six of the gap program's audits (studies #44–#50) are labelled committed (functions
+    called offline; 543/297 and 76 checked against their writeups); the data-set table finds
+    writeups through `TR-<timestamp>` citations and appendix B rows; labels, sources and totals
+    corrected (Sovereign Ledger handoff is public network; CEFConnect closes only corroborate).
+  - Guards: the classification test ignores the data-set table; the behavioural harness snapshots
+    every file in the checkout and routes temporary files into the case directory (a mutation that
+    writes into an ignored directory now fails it).
+- Running: a fifth review round on `9a57052^..HEAD`. Then final verification and the handoff.
