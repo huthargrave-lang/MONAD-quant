@@ -658,7 +658,7 @@ active DSR  1.0000  (SR0 0.23; N 8.0 = 4.0 effective + 4 declared prior + 0 unkn
 | `F404705` | `daily_alloc` | best +0.13; SPA 0.88 / 0.86 / 0.86; DSR 0.0009 (SR0 0.83) | "Best: FOMC announcement-day tilt, active Sharpe +0.13 over the 60/40"; "Familywise SPA_c over all 31 daily trials: p 0.86-0.88 at mean blocks 20/63/126."; "Active DSR 0.0009 (N 48 = 12 effective + 36 declared prior)."; "Sell-in-May: +0.07/+0.08" | yes |
 | `F404707` | `daily_alloc` | best +0.13; SPA 0.93 / 0.89 / 0.91; DSR 0.0021 (SR0 0.77) | "Long tenors (10/20/30y): active Sharpe -0.17"; "All coupons: -0.44."; "Familywise SPA over all 35 ETF trials: p 0.89-0.93. Null." | yes |
 | `F404711` | `daily_alloc` | best +0.13; SPA 0.96 / 0.94 / 0.95; DSR 0.0038 (SR0 0.73) | "4-week: active Sharpe +0.07 (vol-matched -0.18; eras +0.14 / +0.36 / -0.56)."; "13-week: -0.16 (vol-matched -0.48)."; "SPA over all 37 ETF trials: p 0.94-0.96." | yes |
-| `F404712` | `daily_alloc` | best +0.13; SPA 0.98 / 0.97 / 0.98; DSR 0.0094 (SR0 0.65) | "lunar 3d: -0.07 (-0.14)." "lunar 7d: -0.13 (-0.23)." "geomagnetic Ap>=30: -0.16 (+0.01)." "geomagnetic Ap>=50: -0.46 (-0.40)." "Familywise SPA over all 41 ETF trials: p 0.98." (the node gives no best-member active Sharpe and no DSR) | yes |
+| `F404712` | `daily_alloc` | best +0.13; SPA 0.98 / 0.97 / 0.98; DSR 0.0094 (SR0 0.65) | "lunar 3d: -0.07 (-0.14)." "lunar 7d: -0.13 (-0.23)." "geomagnetic Ap>=30: -0.16 (+0.01)." "geomagnetic Ap>=50: -0.46 (-0.40)." "Familywise SPA over all 41 ETF trials: p 0.98." (the node gives no best-member active Sharpe and no DSR) | yes (block 20 is 0.9784 and block 126 is 0.9766, the recorded 0.98; block 63 is 0.9678, printed 0.97) |
 | `F404709` | `crypto_trend` | best +0.83; SPA 0.00 / 0.01 / 0.01; DSR 0.9989 (SR0 0.07) | "active Sharpe +0.72 to +0.83; SPA family p 0.003-0.010; active DSR 0.999." | yes (to 4 decimals the family p is 0.0026 / 0.0058 / 0.0088; the recorded upper end, 0.010, is block 126's candidate p, 0.0098) |
 | `F404710` | `country_select` | best +0.20; SPA 0.44 / 0.46 / 0.50; DSR 0.1919 (SR0 0.36) | "momentum 6m: +0.20 (+0.17)"; "momentum 12m: +0.07."; "1-month reversal: -0.18."; "low volatility: -0.25."; "SPA family p 0.44-0.50. Active DSR 0.19 (N 13)." | yes |
 | `F404706` | `cef_discount` | candidate +1.05; SPA 0.00 / 0.00 / 0.00 (candidate 0.0000 / 0.0000 / 0.0000); DSR 1.0000 (SR0 0.23) | "active DSR 1.0000 (active Sharpe +1.05 vs SR0 0.23, N 8)"; "Hansen SPA_c adjusted p < 0.0001 at mean blocks 20/63/126"; "beat the equal-weight CEF universe by +4.7%/yr net" | yes, with `--candidate` (the registered H404701 point; the family's top member is another) |
@@ -669,7 +669,7 @@ active DSR  1.0000  (SR0 0.23; N 8.0 = 4.0 effective + 4 declared prior + 0 unkn
 | `F404730` | `index_deletion` | best +0.31; SPA 0.20 / 0.23 / 0.22; DSR 0.8571 (SR0 0.00) | "an active Sharpe of +0.31 (k = 21) and +0.18 (k = 1) against IJH over 2014-2026, but vol-matched only +0.14 and +0.01, SPA p 0.20-0.22, active DSR 0.857" | yes, to rounding (block 63 is 0.2254: printed 0.23, recorded 0.22) |
 | `F404731` | `credit_sleeve` | best +0.30; SPA 0.03 / 0.02 / 0.02; DSR 0.8719 (SR0 0.00) | Node: "active Sharpe +0.30 (vol-matched +0.20), SPA p 0.022-0.026"; FALLEN_ANGEL_PROTOCOL.md: "SPA p 0.026, 0.022 and 0.024 at blocks 20/63/126". No active DSR recorded. Amendment: "FALN ... active Sharpe +0.31 vs HYG over 2016-2026, and ANGL +0.24 on the same window; SPA p 0.13-0.17". | yes |
 | `F404732` | `cef_product` | best +0.59; SPA 0.00 / 0.00 / 0.00; DSR 0.9654 (SR0 0.00) | Node: "active Sharpe +0.59, vol-matched +0.52 ... SPA p 0.0012 / <0.0002 / 0.0002 (B = 5000), active DSR 0.965"; amendment (MDCEX): "active Sharpe +0.58 (vol-matched +0.45) ... SPA p 0.017-0.022", protocol "active DSR 0.98". | yes |
-| `F404733` | `spinoff_product` | best +0.04; SPA 0.41 / 0.42 / 0.42; DSR 0.5719 (SR0 0.00) | Node: "active Sharpe +0.04 (vol-matched -0.02) ... SPA p 0.42"; SPINOFF_PRODUCT_PROTOCOL.md: "SPA p 0.42 at every block; active DSR 0.57; t ≈ 0.18". | yes |
+| `F404733` | `spinoff_product` | best +0.04; SPA 0.41 / 0.42 / 0.42; DSR 0.5719 (SR0 0.00) | Node: "active Sharpe +0.04 (vol-matched -0.02) ... SPA p 0.42"; SPINOFF_PRODUCT_PROTOCOL.md: "SPA p 0.42 at every block; active DSR 0.57; t ≈ 0.18". | yes, to rounding (block 20 is 0.4150: printed 0.41, recorded 0.42) |
 | `F404734` | `merger_arb_product` | best +0.05; SPA 0.41 / 0.40 / 0.41; DSR 0.5742 (SR0 0.00) | Node: "active Sharpe +0.05 (vol-matched +0.03), SPA p 0.40-0.41". Protocol (MERGER_ARB_PRODUCT_PROTOCOL.md): "SPA p 0.40-0.41; active DSR 0.57." | yes |
 | `F404735` | `buyback_product` | best -0.04; SPA 1.00 / 1.00 / 1.00; DSR 0.4216 (SR0 0.00) | Node: "active Sharpe -0.04 (vol-matched -0.06) ... SPA p 1.00". Protocol (BUYBACK_PRODUCT_PROTOCOL.md): "SPA p 1.00 at every block; active DSR 0.42." | yes |
 | `F404736` | `microcap_product` | best -0.14; SPA 1.00 / 1.00 / 1.00; DSR 0.2678 (SR0 0.00) | Node: "active Sharpe -0.14 (vol-matched -0.17) ... SPA p 1.00". Protocol (MICROCAP_PRODUCT_PROTOCOL.md): "SPA p 1.00 at every block; active DSR 0.27." | yes |
@@ -687,8 +687,8 @@ the **vol-matched** series (`F404737` levered trend, `F404738` risky picks, the 
 sign reversed) once the cash leg is recovered from the ledger as in tutorial 4 step 5 (the
 block below). For `F404729` the statistics recompute but the v2 gate's `p_gate` (0.0216 × 4) is
 not printed. Where a node records a DSR, the printed DSR equals it to the precision recorded;
-where it records a range of p-values, the printed values agree to rounding (the two edge cases,
-`F404709` and `F404730`, are spelled out in the table). **Does not show:** era Sharpes and the
+where it records a range of p-values, the printed values agree to rounding (the four edge cases,
+`F404709`, `F404712`, `F404730` and `F404733`, are spelled out in the table). **Does not show:** era Sharpes and the
 vol-matched columns of the other rows, or that the series are right (re-running the rules needs
 the private snapshots). **One observation, recorded for the owner, not changed:** in the
 13 rows whose SR0 is 0.00 (`F404714`, `F404729`, `F404730`, `F404731`, `F404732`, `F404733`, `F404734`, `F404735`, `F404736`, `F366200`, `F366201`, `F366202`, `F366204`), the family's
@@ -696,10 +696,11 @@ members form a single cluster, so the cross-trial Sharpe variance is zero, SR0 i
 prior is declared and the declared prior never moves those DSRs; the recorded DSRs were computed
 the same way. **Verified here:** on every test run,
 [`tests/test_reproduce_recomputations.py`](../tests/test_reproduce_recomputations.py) runs all 25
-commands and holds each to its row of the table (the printed figures, the family, and every
-four-decimal p-value the last column cites), holds the counts and lists in this paragraph and the
-priors below to the table and the ledger, and holds the vol-matched figures in the table and the
-prose to the checked output of the recipe below.
+commands and holds each to its row of the table (the printed figures, the family, and each
+four-decimal p-value the last column cites, at the block and of the kind it names); holds this
+paragraph's counts and the findings it names, the SR0 list and the priors below to the table and
+the ledger; and runs the recipe below, holding its output to the expected block and the
+vol-matched figures in the table and the prose to that output.
 
 The vol-matched recomputations for `F404737` and `F404738`: the cash leg is read from the
 ETF-timing search's turn-of-month rule, which holds only cash on most sessions, and carried to
@@ -1066,8 +1067,8 @@ Offline, 62 commands or audits run, 35 stop at an input check with the reason, o
 (`screener_lab refresh`) exits 0 having screened nothing, and two are servers that were not
 started. **The nineteen `D6_*` audit rows:** eighteen are labelled by what reproduces their
 figures, since each audit reads committed source and the `data/live_runs` archive and runs
-offline (sixteen through `--audits`, two by a direct call, because `--audits` calls only the
-functions that take no arguments), while the writeup's own `--selfcheck` command stops at its
+offline (sixteen through `--audits`, two by a direct call, because `--audits` calls only
+functions whose names end in `_audit` and that take no arguments), while the writeup's own `--selfcheck` command stops at its
 input check because it also needs four never-committed CSVs; the nineteenth,
 `D6_software_risk_fallback_freshness_audit`, needs bytes no clone holds. **Figures:** for each run
 that prints a figure its writeup records, the classifier compared one: 36 match and 8 do not (`F185_narrative_traversal_rederived`, `F186_staleness_detector_revalidated`, `F241_opposing_exit_gap_accounting`, `LIVE_backtest_parity_census`, `PT01_substrate_readiness`, `SCREENER_value_growth_sentiment`, `UI_surface_unification`, `WEB_HYGIENE_QUESTION`). The

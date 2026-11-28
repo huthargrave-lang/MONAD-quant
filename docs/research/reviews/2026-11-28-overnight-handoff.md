@@ -367,7 +367,7 @@
     out of every statistic, not only when best (one had driven SR0 to ~1e13); "flat" is now
     relative to the benchmark's volatility, so float-noise members are caught too.
   - R22's recipe prints both vol-matched families under their labels; its test now also holds the
-    Family column, cited four-decimal p-values, both vol-matched cells, the grid-order prose, the
+    Family column, cited four-decimal p-values, both vol-matched cells, the prose's labelled figures, the
     Shows breakdown, the SR0 list and each command's prior. Twelve mutations each fail it.
   - README (F81 and F102 do not run offline), R6 (`--audits` runs 17 of the 24 offline audits),
     appendix B (nineteen `D6_*` rows; 219 trials, 267 citations), `data_inventory` (an iterator

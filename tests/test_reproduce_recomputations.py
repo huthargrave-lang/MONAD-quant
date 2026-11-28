@@ -6,9 +6,9 @@ carry expected output that tests/tutorial_check.py holds; the other 23 sat in an
 block whose figures were checked once, by hand. This runs every command and holds its output
 to the table, so the table is a tested claim rather than a dated one.
 
-It also holds the section's prose to the table and the ledger (the counts in "Shows", the SR0
-list, the priors), and the vol-matched figures in the table and prose to the recipe's expected
-output, which tests/tutorial_check.py runs and compares on every test run.
+It also holds the section's prose to the table and the ledger (the counts and findings named in
+"Shows", the SR0 list, the priors), runs the vol-matched recipe against its expected block, and
+holds the vol-matched figures in the table and prose to that block.
 """
 
 from __future__ import annotations
@@ -54,7 +54,8 @@ def _commands(section: str) -> dict[str, list[str]]:
         if line.startswith("# "):
             finding = line[2:].strip()
         elif line.strip():
-            assert finding and finding not in commands, f"one command per finding: {line}"
+            if not finding or finding in commands:   # not `assert`: it must hold under -O
+                raise ValueError(f"one command per finding: {line}")
             commands[finding] = shlex.split(line)
     return commands
 
@@ -65,7 +66,8 @@ def _table(section: str) -> dict[str, tuple[str, str, str]]:
     for line in section.splitlines():
         m = re.match(r"\| `(F\d+)` \| `([^`]+)` \| ([^|]+) \|", line)
         if m:
-            assert m.group(1) not in rows, f"two table rows for {m.group(1)}"
+            if m.group(1) in rows:
+                raise ValueError(f"two table rows for {m.group(1)}")
             rows[m.group(1)] = (m.group(2), m.group(3).strip(),
                                 line.rstrip().rstrip("|").rsplit("|", 1)[1].strip())
     return rows
@@ -133,6 +135,23 @@ class TheIndexAgreesWithItselfTests(unittest.TestCase):
         self.assertEqual(said, [len(yes) - candidate - cash, candidate, cash])
         self.assertEqual(len(verdicts) - len(yes), sum(1 for r in verdicts if r.startswith("partly")))
 
+    def test_the_findings_the_shows_paragraph_names_are_the_tables(self):
+        section = _section()
+        rows, prose = _table(section), _prose(section)
+        shows = prose[prose.index("**Shows:**"):prose.index("**Does not show:**")]
+        kind = lambda *starts: sorted(f for f, (_, _, r) in rows.items() if r.startswith(starts))
+        vol = re.search(r"\*\*vol-matched\*\* series \(`(F\d+)` [^,]+, `(F\d+)` ", shows)
+        self.assertIsNotNone(vol)
+        self.assertEqual(sorted(vol.groups()), kind("yes, from a recovered cash leg"))
+        partly = re.search(r"For `(F\d+)` the statistics recompute but", shows)
+        self.assertIsNotNone(partly)
+        self.assertEqual([partly[1]], kind("partly"))
+        edge = re.search(r"\(the (\w+) edge cases, ([^)]*), are spelled out in the table\)", shows)
+        self.assertIsNotNone(edge)
+        named = re.findall(r"`(F\d+)`", edge[2])
+        self.assertEqual(named, kind("yes (", "yes, to rounding"))
+        self.assertEqual(NUMBER_WORDS.get(edge[1], edge[1]), len(named))
+
     def test_the_sr0_observation_names_exactly_the_rows_whose_sr0_is_zero(self):
         section = _section()
         zero = [f for f, (_, printed, _) in _table(section).items() if "(SR0 0.00)" in printed]
@@ -194,6 +213,26 @@ class TheIndexAgreesWithItselfTests(unittest.TestCase):
         self.assertIn("SPA on the negated series " + " / ".join(recipe["F404738"]["spa"]), cell)
 
 
+@unittest.skipUnless(HAVE_STACK, "needs numpy and pandas")
+class TheVolMatchedRecipeRunsTests(unittest.TestCase):
+    """tests/tutorial_check.py also runs it, but only where origin/development exists; this
+    holds the recipe to its expected block in any clone."""
+
+    def test_the_recipe_prints_its_expected_output(self):
+        import subprocess
+        section = _section()
+        fence = "venv/bin/python - <<'EOF'\n"
+        start = section.index(fence, section.index("The vol-matched recomputations for"))
+        recipe = section[start + len(fence):section.index("\nEOF\n", start)]
+        marker = "<!-- tutorial: expected -->\n```text\n"
+        begin = section.index(marker + "F404737\n") + len(marker)
+        expected = section[begin:section.index("```", begin)]
+        run = subprocess.run([sys.executable, "-c", recipe], cwd=ROOT, capture_output=True,
+                             text=True, timeout=600)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertEqual(run.stdout, expected)
+
+
 _WORKER: dict = {}
 
 
@@ -208,25 +247,26 @@ def _worker_init() -> None:
     _WORKER["records"] = list(trial_ledger.trials.iter_trials())
 
 
-def _run(argv: list[str]) -> tuple[int, str, list[float]]:
-    """Run one command in-process; also return every SPA p-value it computed, unrounded."""
+def _run(argv: list[str]) -> tuple[int, str, list[dict]]:
+    """Run one command in-process; also return its SPA blocks, unrounded:
+    [{'mean_block': 20, 'spa_pvalue': ..., 'candidate_pvalue': ...}, ...]."""
     if not _WORKER:
         _worker_init()
     tool, records = _WORKER["tool"], _WORKER["records"]
     from src.research import allocation_stats
-    familywise, pvalues = allocation_stats.familywise, []
+    familywise, spa = allocation_stats.familywise, []
 
     def spy(*args, **kwargs):
         blocks = familywise(*args, **kwargs)
-        pvalues.extend(p for b in blocks for p in (b["spa_pvalue"], b.get("candidate_pvalue"))
-                       if p is not None)
+        spa[:] = [{k: b.get(k) for k in ("mean_block", "spa_pvalue", "candidate_pvalue")}
+                  for b in blocks]
         return blocks
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf), \
             mock.patch.object(tool.trials, "iter_trials", side_effect=lambda *a, **k: iter(records)), \
             mock.patch.object(allocation_stats, "familywise", side_effect=spy):
         code = tool.main(argv[2:])   # from "relative" on
-    return code, buf.getvalue(), pvalues
+    return code, buf.getvalue(), spa
 
 
 @unittest.skipUnless(HAVE_STACK, "needs numpy and pandas")
@@ -245,7 +285,7 @@ class EveryR22CommandPrintsWhatTheTableSaysTests(unittest.TestCase):
                                  initializer=_worker_init) as pool:
             results = dict(zip(order, pool.map(_run, [commands[f] for f in order])))
         for finding in commands:
-            code, out, pvalues = results[finding]
+            code, out, spa = results[finding]
             family, printed, reproduces = table[finding]
             with self.subTest(finding=finding):
                 self.assertEqual(code, 0, out)
@@ -254,13 +294,29 @@ class EveryR22CommandPrintsWhatTheTableSaysTests(unittest.TestCase):
                 benchmark = rf"^benchmark +\S+ +\({re.escape(family)}_reference\.v\d+\)$"
                 self.assertIsNotNone(re.search(benchmark, out, re.M),
                                      f"the Family column, {family}, is not the benchmark's:\n{out}")
-                # A row that reproduces cites four-decimal p-values only as SPA computed them
-                # (F404729's "partly" cites the gate's p_gate precisely as not printed).
-                computed = {f"{p:.4f}" for p in pvalues}
-                for cited in re.findall(r"\b\d\.\d{4}\b", reproduces if reproduces.startswith("yes") else ""):
-                    self.assertIn(cited, computed,
-                                  f"{finding} cites p {cited}; SPA gave {sorted(computed)}")
+                self._hold_cited_pvalues(finding, reproduces, spa)
 
+    def _hold_cited_pvalues(self, finding, cell, spa):
+        """Each four-decimal p-value a reproducing row cites must be the one it names: 'the
+        family p is a / b / c' (blocks 20 / 63 / 126), 'block N is x' (that block's family p) or
+        'block N's candidate p, x'. F404729's "partly" cites the gate's p_gate precisely as not
+        printed, so only rows that reproduce are held."""
+        if not cell.startswith("yes"):
+            return
+        at = {b["mean_block"]: b for b in spa}
+        fmt = lambda p: f"{p:.4f}"
+        attributed = []
+        for m in re.finditer(r"the family p is (\d\.\d{4}) / (\d\.\d{4}) / (\d\.\d{4})", cell):
+            self.assertEqual(list(m.groups()), [fmt(b["spa_pvalue"]) for b in spa], finding)
+            attributed += m.groups()
+        for m in re.finditer(r"block (\d+)'s candidate p, (\d\.\d{4})", cell):
+            self.assertEqual(m[2], fmt(at[int(m[1])]["candidate_pvalue"]), finding)
+            attributed.append(m[2])
+        for m in re.finditer(r"block (\d+) is (\d\.\d{4})", cell):
+            self.assertEqual(m[2], fmt(at[int(m[1])]["spa_pvalue"]), finding)
+            attributed.append(m[2])
+        self.assertEqual(sorted(re.findall(r"\b\d\.\d{4}\b", cell)), sorted(attributed),
+                         f"{finding} cites a p-value without saying which block it is")
 
 if __name__ == "__main__":
     unittest.main()
