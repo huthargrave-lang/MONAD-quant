@@ -84,33 +84,35 @@ committed manifest (its sources, the series it holds and, where fewer, how many 
 and its window), the trial ledger (the counted trials that cite its sha, their families, and how
 many of those trials have a return series committed that loads and verifies), and a search of
 this page's entries, the research web and the writeups for its sha prefix **and** for the ledger
-runs that cite it. A node or writeup that cites the data only through a protocol name is missed;
-"—" means nothing names the sha or a citing run.
+runs that cite it (by full id or by `TR-<timestamp>`), plus the writeups whose appendix B row
+names the data set. A node or writeup that cites the data only through a protocol name is
+missed; "—" means nothing names the sha or a citing run.
 
 **Without the data set**, the families' return series are still committed with the ledger, so
 their relative statistics (the active series, the familywise SPA test, the active DSR) can be
 recomputed from them alone; a verdict on the vol-matched series also needs the cash leg, which
-a family yields only if one of its rules sits in cash (tutorial 4 step 5). [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone)
-does this for 25 recorded daily-search findings with `tools/trial_ledger.py relative`: 23
-reproduce from the ledger alone.
+the ETF-timing search's turn-of-month rule yields and which carries to other families' sessions
+(tutorial 4 step 5; R22). [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone)
+does this for 25 recorded daily-search findings with `tools/trial_ledger.py relative` and that
+cash leg: 24 reproduce from the ledger alone.
 
 | Data set | Sources | Series held, window | Trials (series committed) | Counted families | Index entries | Research-web nodes | Writeups |
 |---|---|---|---|---|---|---|---|
 | `DS-32c992fb` | Yahoo prices; FRED DTB3 cash | 13 series, 2003–2026 | 44 (44) | `daily_alloc`, `daily_alloc_reference` | [R21](#r21-does-any-daily-timing-rule-beat-a-static-6040), [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | `D297801`, `F404704`, `F404705`, `F404707`, `F404711`, `F404712`, `F404716` | [`CREDIT_SLEEVE_MIX_PROTOCOL`](research/CREDIT_SLEEVE_MIX_PROTOCOL.md), [`FORWARD_ROUTE_PROPOSAL`](research/FORWARD_ROUTE_PROPOSAL.md), [`MINER_TILT_PREPERIOD`](research/MINER_TILT_PREPERIOD.md), [`SLEEVE_BREAK_EVEN_PROTOCOL`](research/SLEEVE_BREAK_EVEN_PROTOCOL.md) |
-| `CEFNAV-fd7099e2` | CEFConnect weekly price and NAV | 331 funds (360 listed), — | 43 (42) | `cef_discount`, `cef_discount_reference`, `forward_watch.H366201`, `metal_trust_discount`, `metal_trust_discount_reference` | [R15](#r15-what-is-a-recorded-result-worth-after-deflating-by-its-familys-search), [R17](#r17-does-the-cef-discount-search-report-replay), [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | `F404706`, `F404708`, `F404713`, `F404715`, `H366201`, `H404701`, `H404702` | [`BETA_TIMING_CONTROL_PROTOCOL`](research/BETA_TIMING_CONTROL_PROTOCOL.md), [`CEF_ETF_TILT_PROTOCOL`](research/CEF_ETF_TILT_PROTOCOL.md), [`DATA_REDISTRIBUTION_AUDIT`](research/DATA_REDISTRIBUTION_AUDIT.md), [`H404702_PREPERIOD_TEST`](research/H404702_PREPERIOD_TEST.md), [`METAL_TRUST_DISCOUNT_PROTOCOL`](research/METAL_TRUST_DISCOUNT_PROTOCOL.md), [`METAL_TRUST_FORWARD_WATCH`](research/METAL_TRUST_FORWARD_WATCH.md), [`SLEEVE_BREAK_EVEN_PROTOCOL`](research/SLEEVE_BREAK_EVEN_PROTOCOL.md) |
-| `DS-c6ac870a` | CEFConnect NAVs; Yahoo prices; FRED DTB3 cash | 182 series (184 requested), 2006–2026 | 38 (37) | `cef_etf_tilt`, `cef_etf_tilt_lag`, `cef_etf_tilt_lag_reference`, `cef_etf_tilt_reference`, `cef_etf_tilt_staged`, `cef_etf_tilt_staged_reference` | [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | — | [`BETA_TIMING_CONTROL_PROTOCOL`](research/BETA_TIMING_CONTROL_PROTOCOL.md), [`CEF_ETF_TILT_PROTOCOL`](research/CEF_ETF_TILT_PROTOCOL.md), [`CREDIT_SLEEVE_MIX_PROTOCOL`](research/CREDIT_SLEEVE_MIX_PROTOCOL.md) |
-| `DS-18cef162` | CEFConnect NAVs; Yahoo prices; FRED DTB3 cash | 331 series (333 requested), 2003–2026 | 31 (31) | `cef_discount`, `cef_discount_reference` | [R15](#r15-what-is-a-recorded-result-worth-after-deflating-by-its-familys-search), [R17](#r17-does-the-cef-discount-search-report-replay), [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | `F404706`, `F404708`, `F404713`, `F404715`, `H404701`, `H404702` | [`BETA_TIMING_CONTROL_PROTOCOL`](research/BETA_TIMING_CONTROL_PROTOCOL.md), [`DATA_REDISTRIBUTION_AUDIT`](research/DATA_REDISTRIBUTION_AUDIT.md), [`H404702_CAPACITY`](research/H404702_CAPACITY.md), [`MINER_TILT_PREPERIOD`](research/MINER_TILT_PREPERIOD.md), [`SLEEVE_BREAK_EVEN_PROTOCOL`](research/SLEEVE_BREAK_EVEN_PROTOCOL.md) |
+| `CEFNAV-fd7099e2` | CEFConnect weekly price and NAV | 331 funds (360 listed), — | 43 (42) | `cef_discount`, `cef_discount_reference`, `forward_watch.H366201`, `metal_trust_discount`, `metal_trust_discount_reference` | [R15](#r15-what-is-a-recorded-result-worth-after-deflating-by-its-familys-search), [R17](#r17-does-the-cef-discount-search-report-replay), [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | `F404706`, `F404708`, `F404713`, `F404715`, `H366201`, `H404701`, `H404702` | [`BETA_TIMING_CONTROL_PROTOCOL`](research/BETA_TIMING_CONTROL_PROTOCOL.md), [`CEF_ETF_TILT_PROTOCOL`](research/CEF_ETF_TILT_PROTOCOL.md), [`CONVEXITY_CONTROL_PROTOCOL`](research/CONVEXITY_CONTROL_PROTOCOL.md), [`DATA_REDISTRIBUTION_AUDIT`](research/DATA_REDISTRIBUTION_AUDIT.md), [`H404702_CAPACITY`](research/H404702_CAPACITY.md), [`H404702_PREPERIOD_TEST`](research/H404702_PREPERIOD_TEST.md), [`METAL_TRUST_DISCOUNT_PROTOCOL`](research/METAL_TRUST_DISCOUNT_PROTOCOL.md), [`METAL_TRUST_FORWARD_WATCH`](research/METAL_TRUST_FORWARD_WATCH.md), [`SLEEVE_BREAK_EVEN_PROTOCOL`](research/SLEEVE_BREAK_EVEN_PROTOCOL.md) |
+| `DS-c6ac870a` | Yahoo prices; FRED DTB3 cash; CEFConnect weekly closes (extreme-session check only) | 182 series (184 requested), 2006–2026 | 38 (37) | `cef_etf_tilt`, `cef_etf_tilt_lag`, `cef_etf_tilt_lag_reference`, `cef_etf_tilt_reference`, `cef_etf_tilt_staged`, `cef_etf_tilt_staged_reference` | [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | — | [`BETA_TIMING_CONTROL_PROTOCOL`](research/BETA_TIMING_CONTROL_PROTOCOL.md), [`CEF_ETF_TILT_PROTOCOL`](research/CEF_ETF_TILT_PROTOCOL.md), [`CONVEXITY_CONTROL_PROTOCOL`](research/CONVEXITY_CONTROL_PROTOCOL.md), [`CREDIT_SLEEVE_MIX_PROTOCOL`](research/CREDIT_SLEEVE_MIX_PROTOCOL.md) |
+| `DS-18cef162` | Yahoo prices; FRED DTB3 cash; CEFConnect weekly closes (extreme-session check only) | 331 series (333 requested), 2003–2026 | 31 (31) | `cef_discount`, `cef_discount_reference` | [R15](#r15-what-is-a-recorded-result-worth-after-deflating-by-its-familys-search), [R17](#r17-does-the-cef-discount-search-report-replay), [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | `F404706`, `F404708`, `F404713`, `F404715`, `H404701`, `H404702` | [`BETA_TIMING_CONTROL_PROTOCOL`](research/BETA_TIMING_CONTROL_PROTOCOL.md), [`CONVEXITY_CONTROL_PROTOCOL`](research/CONVEXITY_CONTROL_PROTOCOL.md), [`DATA_REDISTRIBUTION_AUDIT`](research/DATA_REDISTRIBUTION_AUDIT.md), [`H404702_CAPACITY`](research/H404702_CAPACITY.md), [`MINER_TILT_PREPERIOD`](research/MINER_TILT_PREPERIOD.md), [`SLEEVE_BREAK_EVEN_PROTOCOL`](research/SLEEVE_BREAK_EVEN_PROTOCOL.md) |
 | `DS-27a25f68` | Yahoo prices; FRED DTB3 cash | 12 series, 2006–2026 | 18 (18) | `beta_pair_product`, `beta_pair_product_reference`, `lottery_product_long`, `lottery_product_long_reference`, `lottery_product_recent`, `lottery_product_recent_reference`, `momentum_product_long`, `momentum_product_long_reference`, `momentum_product_recent`, `momentum_product_recent_reference` | [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | — | [`RISKY_PICKS_PROTOCOL`](research/RISKY_PICKS_PROTOCOL.md) |
 | `DS-d038fe35` | Yahoo prices; FRED DTB3 cash | 126 series (160 requested), 2011–2026 | 11 (11) | `spinoff_drift`, `spinoff_drift_reference` | [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | — | [`DATA_REDISTRIBUTION_AUDIT`](research/DATA_REDISTRIBUTION_AUDIT.md), [`SPINOFF_PROTOCOL`](research/SPINOFF_PROTOCOL.md) |
-| `DS-0205b226` | Yahoo prices; FRED DTB3 cash | 1260 series (1793 requested), 2020–2026 | 8 (8) | `earnings_premium`, `earnings_premium_reference`, `insider_cluster`, `insider_cluster_reference` | [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | `F404719` | [`DATA_REDISTRIBUTION_AUDIT`](research/DATA_REDISTRIBUTION_AUDIT.md), [`EARNINGS_PREMIUM_PROTOCOL`](research/EARNINGS_PREMIUM_PROTOCOL.md) |
+| `DS-0205b226` | Yahoo prices; FRED DTB3 cash | 1260 series (1793 requested), 2020–2026 | 8 (8) | `earnings_premium`, `earnings_premium_reference`, `insider_cluster`, `insider_cluster_reference` | [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | `F404719` | [`DATA_REDISTRIBUTION_AUDIT`](research/DATA_REDISTRIBUTION_AUDIT.md), [`EARNINGS_PREMIUM_PROTOCOL`](research/EARNINGS_PREMIUM_PROTOCOL.md), [`INSIDER_CLUSTERS_PROTOCOL`](research/INSIDER_CLUSTERS_PROTOCOL.md) |
 | `DS-33bafcfd` | Yahoo prices; FRED DTB3 cash | 6 series, 2015–2026 | 8 (8) | `gold_silver_ratio`, `gold_silver_ratio_reference`, `junior_miner_ratio`, `junior_miner_ratio_reference`, `placebo_ratio`, `placebo_ratio_reference`, `silver_miner_ratio`, `silver_miner_ratio_reference` | [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | — | [`MINER_TILT_REPLICATION`](research/MINER_TILT_REPLICATION.md) |
 | `DS-6edd69e3` | Yahoo prices; FRED DTB3 cash | 5 series, 2009–2026 | 7 (6) | `forward_watch.H366201`, `metal_trust_discount`, `metal_trust_discount_reference` | [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | `H366201` | [`BETA_TIMING_CONTROL_PROTOCOL`](research/BETA_TIMING_CONTROL_PROTOCOL.md), [`METAL_TRUST_DISCOUNT_PROTOCOL`](research/METAL_TRUST_DISCOUNT_PROTOCOL.md), [`METAL_TRUST_FORWARD_WATCH`](research/METAL_TRUST_FORWARD_WATCH.md) |
 | `DS-52eda901` | Yahoo prices; FRED DTB3 cash | 41 series, 1996–2026 | 5 (5) | `country_select`, `country_select_reference` | [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | `F404710` | [`DATA_REDISTRIBUTION_AUDIT`](research/DATA_REDISTRIBUTION_AUDIT.md) |
 | `DS-9aeb5e6d` | Yahoo prices; FRED DTB3 cash | 2 series, 2005–2026 | 5 (5) | `levered_trend`, `levered_trend_reference` | [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | — | [`LEVERED_TREND_PROTOCOL`](research/LEVERED_TREND_PROTOCOL.md) |
 | `DS-d063980c` | Yahoo prices; FRED DTB3 cash | 1 series, 2014–2026 | 5 (5) | `crypto_trend`, `crypto_trend_reference` | [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | `F404709` | — |
-| `DS-f818af66` | Yahoo prices; FRED DTB3 cash | 5 series, 2009–2026 | 5 (4) | `forward_watch.H366201` | — | — | — |
-| `DS-6f18a1b7` | Yahoo prices; FRED DTB3 cash | 4 series, 2015–2026 | 4 (4) | `miner_metal_ratio`, `miner_metal_ratio_reference`, `oil_trend_equities`, `oil_trend_equities_reference` | [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | — | [`COMMODITY_LINKAGE_CONFIRMATION`](research/COMMODITY_LINKAGE_CONFIRMATION.md) |
-| `CEFNAV-2e74690e` | CEFConnect weekly price and NAV | 2 funds, — | 3 (2) | `forward_watch.H366201` | — | — | — |
+| `DS-f818af66` | Yahoo prices; FRED DTB3 cash | 5 series, 2009–2026 | 5 (4) | `forward_watch.H366201` | — | — | [`METAL_TRUST_FORWARD_WATCH`](research/METAL_TRUST_FORWARD_WATCH.md) |
+| `DS-6f18a1b7` | Yahoo prices; FRED DTB3 cash | 4 series, 2015–2026 | 4 (4) | `miner_metal_ratio`, `miner_metal_ratio_reference`, `oil_trend_equities`, `oil_trend_equities_reference` | [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | — | [`COMMODITY_LINKAGE_CONFIRMATION`](research/COMMODITY_LINKAGE_CONFIRMATION.md), [`MINER_TILT_REPLICATION`](research/MINER_TILT_REPLICATION.md) |
+| `CEFNAV-2e74690e` | CEFConnect weekly price and NAV | 2 funds, — | 3 (2) | `forward_watch.H366201` | — | — | [`METAL_TRUST_FORWARD_WATCH`](research/METAL_TRUST_FORWARD_WATCH.md) |
 | `DS-17251cec` | Yahoo prices; FRED DTB3 cash | 49 series, 2021–2026 | 3 (3) | `bdc_discount`, `bdc_discount_reference` | [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | `F404714` | — |
 | `DS-1fc68b55` | Yahoo prices; FRED DTB3 cash | 5 series, 2012–2026 | 3 (3) | `credit_sleeve`, `credit_sleeve_reference` | — | — | [`CREDIT_SLEEVE_MIX_PROTOCOL`](research/CREDIT_SLEEVE_MIX_PROTOCOL.md), [`FALLEN_ANGEL_PROTOCOL`](research/FALLEN_ANGEL_PROTOCOL.md) |
 | `DS-62945d51` | Yahoo prices; FRED DTB3 cash | 4 series, 2012–2026 | 3 (3) | `credit_sleeve`, `credit_sleeve_reference` | [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | — | [`CREDIT_SLEEVE_MIX_PROTOCOL`](research/CREDIT_SLEEVE_MIX_PROTOCOL.md), [`FALLEN_ANGEL_PROTOCOL`](research/FALLEN_ANGEL_PROTOCOL.md) |
@@ -119,12 +121,12 @@ reproduce from the ledger alone.
 | `DS-0853b44e` | Yahoo prices; FRED DTB3 cash | 3 series, 2005–2026 | 2 (2) | `microcap_product`, `microcap_product_reference` | [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | — | [`MICROCAP_PRODUCT_PROTOCOL`](research/MICROCAP_PRODUCT_PROTOCOL.md) |
 | `DS-6e2f0f62` | Yahoo prices; FRED DTB3 cash | 3 series, 2017–2026 | 2 (2) | `cef_product`, `cef_product_reference` | [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | — | [`BETA_TIMING_CONTROL_PROTOCOL`](research/BETA_TIMING_CONTROL_PROTOCOL.md), [`CEF_PRODUCT_PROTOCOL`](research/CEF_PRODUCT_PROTOCOL.md) |
 | `DS-7b7b5eba` | Yahoo prices; FRED DTB3 cash | 3 series, 2006–2026 | 2 (2) | `buyback_product`, `buyback_product_reference` | [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | — | [`BUYBACK_PRODUCT_PROTOCOL`](research/BUYBACK_PRODUCT_PROTOCOL.md) |
-| `DS-bae9cfd9` | CEFConnect NAVs; Yahoo prices; FRED DTB3 cash | 172 series (332 requested), 1996–2003 | 2 (2) | `cef_discount`, `cef_discount_reference` | — | `F404717` | [`DATA_REDISTRIBUTION_AUDIT`](research/DATA_REDISTRIBUTION_AUDIT.md), [`H404702_PREPERIOD_TEST`](research/H404702_PREPERIOD_TEST.md), [`MINER_TILT_PREPERIOD`](research/MINER_TILT_PREPERIOD.md) |
+| `DS-bae9cfd9` | Yahoo prices; FRED DTB3 cash; CEFConnect weekly closes (extreme-session check only) | 172 series (332 requested), 1996–2003 | 2 (2) | `cef_discount`, `cef_discount_reference` | — | `F404717` | [`DATA_REDISTRIBUTION_AUDIT`](research/DATA_REDISTRIBUTION_AUDIT.md), [`H404702_PREPERIOD_TEST`](research/H404702_PREPERIOD_TEST.md), [`MINER_TILT_PREPERIOD`](research/MINER_TILT_PREPERIOD.md) |
 | `DS-f247566b` | Yahoo prices; FRED DTB3 cash | 4 series, 2006–2026 | 2 (2) | `spinoff_product`, `spinoff_product_reference` | [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | — | [`SPINOFF_PRODUCT_PROTOCOL`](research/SPINOFF_PRODUCT_PROTOCOL.md) |
 | `DS-fd08de9e` | Yahoo prices; FRED DTB3 cash | 4 series, 2009–2026 | 2 (2) | `merger_arb_product`, `merger_arb_product_reference` | [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | — | [`MERGER_ARB_PRODUCT_PROTOCOL`](research/MERGER_ARB_PRODUCT_PROTOCOL.md) |
 | `FUT-ff5e7e3d` | Yahoo front-month futures | 1 series (CL=F), 2014–2026 | 2 (2) | `oil_trend_equities`, `oil_trend_equities_reference` | — | — | [`COMMODITY_LINKAGE_CONFIRMATION`](research/COMMODITY_LINKAGE_CONFIRMATION.md), [`DATA_REDISTRIBUTION_AUDIT`](research/DATA_REDISTRIBUTION_AUDIT.md) |
 | `DS-44a8c3b7` | Yahoo prices; FRED DTB3 cash | 5 series, 2015–2026 | 1 (0) | `forward_watch.H366200` | — | — | — |
-| `DS-6b9a09c2` | Yahoo prices; FRED DTB3 cash | 5 series, 2009–2026 | 1 (1) | `forward_watch.H366201` | — | — | — |
+| `DS-6b9a09c2` | Yahoo prices; FRED DTB3 cash | 5 series, 2009–2026 | 1 (1) | `forward_watch.H366201` | — | — | [`FORWARD_ROUTE_PROPOSAL`](research/FORWARD_ROUTE_PROPOSAL.md), [`METAL_TRUST_FORWARD_WATCH`](research/METAL_TRUST_FORWARD_WATCH.md) |
 | `DS-c7c04790` | Yahoo prices; FRED DTB3 cash | 5 series, 2015–2026 | 1 (1) | `forward_watch.H366200` | — | — | — |
 | `DS-89c27562` | Bundesbank (Frankfurt) prices; Yahoo prices; FRED DTB3 cash | 3 series, 1983–1998 | 0 (0) | — | — | — | [`MINER_TILT_PREPERIOD`](research/MINER_TILT_PREPERIOD.md) |
 
@@ -144,12 +146,12 @@ and is filed under its topic.
 | [R7](#r7-what-win-rate-does-a-bracket-need-to-break-even-after-costs) | What win rate does a bracket need to break even after costs? | F179 | Recomputation | Committed (stdlib) | ran, matches |
 | [R8](#r8-does-one-fixed-cost-per-backtest-get-a-dip-buyers-trading-costs-right) | Does one fixed cost per backtest get a dip-buyer's costs right? | F242 / F245 | Recomputation | Committed (stdlib) | ran; matches F245's corrected figures, not F242's |
 | [R9](#r9-does-an-active-daily-mean-reversion-engine-beat-a-static-6040) | Does an active daily mean-reversion engine beat a static 60/40? | Study #2 (D6) | Archived result; a re-run is a fresh replay | Public network | not replayable here; exits 2 cleanly |
-| [R10](#r10-does-a-held-to-maturity-bond-ladder-really-have-no-drawdown) | Does a held-to-maturity bond ladder really have no drawdown? | Study #12 | Archived result, a re-run a fresh replay; `--selfcheck` is a fixture demonstration | Public network; self-check committed | self-check ran; study not replayable |
+| [R10](#r10-does-a-held-to-maturity-bond-ladder-really-have-no-drawdown) | Does a held-to-maturity bond ladder really have no drawdown? | Study #12 | Archived result, a re-run a fresh replay; `--selfcheck` is a synthetic demonstration | Public network; self-check committed | self-check ran; study not replayable |
 | [R11](#r11-do-the-static-mix-conclusions-survive-the-other-stockbond-correlation-regime) | Do the static-mix conclusions survive the other stock–bond correlation regime? | Study #13 | Archived result; a re-run is a fresh replay | Public network | not replayable here; exits 2 cleanly |
 | [R12](#r12-how-wide-is-the-uncertainty-around-a-backtests-headline-numbers) | How wide is the uncertainty around a backtest's headline numbers? | `src/backtest/uncertainty.py` | Synthetic demonstration | Committed | ran, deterministic |
 | [R13](#r13-do-log--and-simple-return-sharpe-ratios-differ-enough-to-matter) | Do log- and simple-return Sharpe ratios differ enough to matter? | F147 / F153 | Recomputation | Committed (stdlib) | ran; one count differs from the node |
 | [R21](#r21-does-any-daily-timing-rule-beat-a-static-6040) | Does any daily timing rule beat a static 60/40? | F404704 | Recomputation, including the post-hoc vol-matched diagnostic from a recovered cash leg | Committed (derived return series; prices private) | ran, matches |
-| [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | Which recorded daily-search verdicts recompute from the ledger alone? | 25 daily findings | Recomputation | Committed (derived return series; prices private) | 23 of 25 reproduce; 2 vol-matched verdicts cannot |
+| [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | Which recorded daily-search verdicts recompute from the ledger alone? | 25 daily findings | Recomputation | Committed (derived return series; prices private) | 24 of 25 reproduce (2 need the cash leg recovered as in tutorial 4); F404729's gate statistic is not printed |
 | [R14](#r14-is-the-record-of-every-trial-intact) | Is the record of every trial intact? | Trial ledger | Integrity check | Committed (stdlib) | ran, 0 invalid |
 | [R15](#r15-what-is-a-recorded-result-worth-after-deflating-by-its-familys-search) | What is a recorded result worth after deflating by its family's search? | Trial ledger | Recomputation | Committed | ran |
 | [R16](#r16-what-is-registered-objected-to-and-admitted) | What is registered, objected to and admitted? | Governance records | Integrity check | Committed | ran, matches |
@@ -415,7 +417,7 @@ rather than reading `sweep.py`.
 **Study:** [study #2, active vs 60/40](research/D6_active_vs_6040_study.md), building on
 [study #1](research/D6_power_equivalence_study.md) · nodes `E26`, `F35`, `E25`, `F34`, `D6`;
 [`docs/LESSONS.md` §2](LESSONS.md#2-a-real-signal-is-not-a-tradable-edge-the-benchmark-that-kills-most-timing-is-a-trivial-static-blend).
-**Kind / inputs:** fresh replay · public network. Two Yahoo adjusted-close panels
+**Kind / inputs:** archived result; a re-run is a fresh replay · public network. Two Yahoo adjusted-close panels
 (17 tickers from 2014; five from 2000) are fetched into `/tmp` caches; neither is committed and
 no sha manifest pins them, so a run today re-measures rather than replays (`F139` makes the same
 point for the whole daily-MR arc).
@@ -439,10 +441,10 @@ guard); `power_study_6040.py` itself stopped with a raw `EmptyFetchError` traceb
 
 **Study:** [study #12, bond ladder](research/D6_bond_ladder_study.md) · nodes `E36`, `F45`;
 [`docs/LESSONS.md` §11](LESSONS.md#11-high-yield-is-not-low-drawdown-and-a-held-to-maturity-ladders-0-drawdown-is-definitional).
-**Kind / inputs:** the study is a **fresh replay** · public network (Yahoo constant-maturity
+**Kind / inputs:** the study is an **archived result**, a re-run a **fresh replay** · public network (Yahoo constant-maturity
 yields `^IRX`/`^FVX`/`^TNX`/`^TYX` fetched with `period="max"`, 19 ETFs, and FRED `CPIAUCSL`;
-none of the three caches is committed or pinned). `--selfcheck` is a fixture demonstration of
-the zero-coupon identities the ladder math rests on, and needs no data.
+none of the three caches is committed or pinned). `--selfcheck` is a synthetic demonstration
+of the zero-coupon identities the ladder math rests on (hard-coded yields), and needs no data.
 
 ```bash
 venv/bin/python tools/bond_ladder_study.py --selfcheck
@@ -469,7 +471,7 @@ run and can differ.
 
 **Study:** [study #13, correlation regime](research/D6_correlation_regime_study.md) · node `F46`;
 [`docs/LESSONS.md` §10](LESSONS.md#10-historical-6040-statistics-are-a-regime-forward-they-are-weaker-and-the-ballast-is-an-irreducible-regime-bet).
-**Kind / inputs:** fresh replay · public network: Yahoo (`^GSPC`, `SPY`, `IEF`, yield indices,
+**Kind / inputs:** archived result; a re-run is a fresh replay · public network: Yahoo (`^GSPC`, `SPY`, `IEF`, yield indices,
 `TIP`), FRED (`CPIAUCSL`, `DFII10`) and the Shiller data set from `raw.githubusercontent.com`.
 
 <!-- tutorial: skip -->
@@ -642,45 +644,95 @@ active DSR  1.0000  (SR0 0.23; N 8.0 = 4.0 effective + 4 declared prior + 0 unkn
 
 | Finding | Family | Printed: active Sharpe; SPA family p (blocks 20 / 63 / 126); active DSR | Recorded | Reproduces? |
 |---|---|---|---|---|
-| `F404705` | `daily_alloc` | best +0.13; SPA 0.88 / 0.86 / 0.86; DSR 0.0009 (SR0 0.83) | "Best: FOMC announcement-day tilt, active Sharpe +0.13 over the 60/40"; "Familywise SPA_c over all 31 daily trials: p 0.86-0.88 at mean blocks 20/63/126."; "Active DSR 0.0009 (N 48 = 12 effective + 36 declared prior)."; … | yes |
+| `F404705` | `daily_alloc` | best +0.13; SPA 0.88 / 0.86 / 0.86; DSR 0.0009 (SR0 0.83) | "Best: FOMC announcement-day tilt, active Sharpe +0.13 over the 60/40"; "Familywise SPA_c over all 31 daily trials: p 0.86-0.88 at mean blocks 20/63/126."; "Active DSR 0.0009 (N 48 = 12 effective + 36 declared prior)."; "Sell-in-May: +0.07/+0.08" | yes |
 | `F404707` | `daily_alloc` | best +0.13; SPA 0.93 / 0.89 / 0.91; DSR 0.0021 (SR0 0.77) | "Long tenors (10/20/30y): active Sharpe -0.17"; "All coupons: -0.44."; "Familywise SPA over all 35 ETF trials: p 0.89-0.93. Null." | yes |
 | `F404711` | `daily_alloc` | best +0.13; SPA 0.96 / 0.94 / 0.95; DSR 0.0038 (SR0 0.73) | "4-week: active Sharpe +0.07 (vol-matched -0.18; eras +0.14 / +0.36 / -0.56)."; "13-week: -0.16 (vol-matched -0.48)."; "SPA over all 37 ETF trials: p 0.94-0.96." | yes |
-| `F404712` | `daily_alloc` | best +0.13; SPA 0.98 / 0.97 / 0.98; DSR 0.0094 (SR0 0.65) | "lunar 3d: -0.07 (-0.14)." "lunar 7d: -0.13 (-0.23)." "geomagnetic Ap>=30: -0.16 (+0.01)." "geomagnetic Ap>=50: -0.46 (-0.40)." "Familywise SPA over all 41 ETF trials: p 0.98." (the node gives no best-member active Sharpe and … | yes |
+| `F404712` | `daily_alloc` | best +0.13; SPA 0.98 / 0.97 / 0.98; DSR 0.0094 (SR0 0.65) | "lunar 3d: -0.07 (-0.14)." "lunar 7d: -0.13 (-0.23)." "geomagnetic Ap>=30: -0.16 (+0.01)." "geomagnetic Ap>=50: -0.46 (-0.40)." "Familywise SPA over all 41 ETF trials: p 0.98." (the node gives no best-member active Sharpe and no DSR) | yes |
 | `F404709` | `crypto_trend` | best +0.83; SPA 0.00 / 0.01 / 0.01; DSR 0.9989 (SR0 0.07) | "active Sharpe +0.72 to +0.83; SPA family p 0.003-0.010; active DSR 0.999." | yes (to 4 decimals the family p is 0.0026 / 0.0058 / 0.0088; the recorded upper end, 0.010, is block 126's candidate p, 0.0098) |
 | `F404710` | `country_select` | best +0.20; SPA 0.44 / 0.46 / 0.50; DSR 0.1919 (SR0 0.36) | "momentum 6m: +0.20 (+0.17)"; "momentum 12m: +0.07."; "1-month reversal: -0.18."; "low volatility: -0.25."; "SPA family p 0.44-0.50. Active DSR 0.19 (N 13)." | yes |
 | `F404706` | `cef_discount` | candidate +1.05; SPA 0.00 / 0.00 / 0.00 (candidate 0.0000 / 0.0000 / 0.0000); DSR 1.0000 (SR0 0.23) | "active DSR 1.0000 (active Sharpe +1.05 vs SR0 0.23, N 8)"; "Hansen SPA_c adjusted p < 0.0001 at mean blocks 20/63/126"; "beat the equal-weight CEF universe by +4.7%/yr net" | yes, with `--candidate` (the registered H404701 point; the family's top member is another) |
 | `F404708` | `cef_discount` | candidate +1.05; SPA 0.00 / 0.00 / 0.00 (candidate 0.0002 / 0.0000 / 0.0000); DSR 0.9367 (SR0 0.73) | "Result: active Sharpe +0.08 for both"; "SR0 rose from 0.23 to 0.73, and H404701's active DSR fell from 1.0000 to 0.9367, below its registered 0.95"; "familywise SPA still passes (adjusted p 0.0002)" | yes, with `--candidate` (H404701's point, after the tax-loss trials joined) |
-| `F404713` | `cef_discount` | best +1.44; SPA 0.00 / 0.00 / 0.00; DSR 0.9899 (SR0 0.94) | "active Sharpe +1.44, DSR 0.99" (title); "active DSR 0.9899 against the CEF family's whole search, including the null tax-loss trials that sank H404701 (N 16, SR0 0.94)"; "Hansen SPA_c adjusted p < 0.0001 at mean blocks … | yes |
+| `F404713` | `cef_discount` | best +1.44; SPA 0.00 / 0.00 / 0.00; DSR 0.9899 (SR0 0.94) | "active Sharpe +1.44, DSR 0.99" (title); "active DSR 0.9899 against the CEF family's whole search, including the null tax-loss trials that sank H404701 (N 16, SR0 0.94)"; "Hansen SPA_c adjusted p < 0.0001 at mean blocks 20/63/126 (K=12)" | yes |
 | `F404714` | `bdc_discount` | best +0.54; SPA 0.15 / 0.13 / 0.14; DSR 0.8560 (SR0 0.00) | "cheapest 1/5: active Sharpe +0.54 (vol-matched +0.51)"; "cheapest 1/3: +0.43"; "SPA p 0.13-0.15 (K=2). Active DSR 0.86." | yes |
-| `F404729` | `spinoff_drift` | best +0.80; SPA 0.01 / 0.02 / 0.02; DSR 0.9970 (SR0 0.00) | "familywise p_gate 0.086 = 0.0216 x (1+3) > 0.05, though its DSR diagnostic is 0.997"; "+8.85%/yr active at 2x cost" | the active Sharpe, SPA and DSR diagnostic, yes; the v2 gate statistic (p_gate 0.0216 × 4) is not printed |
+| `F404729` | `spinoff_drift` | best +0.80; SPA 0.01 / 0.02 / 0.02; DSR 0.9970 (SR0 0.00) | "familywise p_gate 0.086 = 0.0216 x (1+3) > 0.05, though its DSR diagnostic is 0.997"; "+8.85%/yr active at 2x cost" | partly: the active Sharpe, SPA and DSR diagnostic, yes; the v2 gate statistic (p_gate 0.0216 × 4) is not printed |
 | `F404730` | `index_deletion` | best +0.31; SPA 0.20 / 0.23 / 0.22; DSR 0.8571 (SR0 0.00) | "an active Sharpe of +0.31 (k = 21) and +0.18 (k = 1) against IJH over 2014-2026, but vol-matched only +0.14 and +0.01, SPA p 0.20-0.22, active DSR 0.857" | yes, to rounding (block 63 is 0.2254: printed 0.23, recorded 0.22) |
-| `F404731` | `credit_sleeve` | best +0.30; SPA 0.03 / 0.02 / 0.02; DSR 0.8719 (SR0 0.00) | Node: "active Sharpe +0.30 (vol-matched +0.20), SPA p 0.022-0.026"; FALLEN_ANGEL_PROTOCOL.md: "SPA p 0.026, 0.022 and 0.024 at blocks 20/63/126". No active DSR recorded. Amendment: "FALN ... active Sharpe +0.31 vs HYG over … | yes |
+| `F404731` | `credit_sleeve` | best +0.30; SPA 0.03 / 0.02 / 0.02; DSR 0.8719 (SR0 0.00) | Node: "active Sharpe +0.30 (vol-matched +0.20), SPA p 0.022-0.026"; FALLEN_ANGEL_PROTOCOL.md: "SPA p 0.026, 0.022 and 0.024 at blocks 20/63/126". No active DSR recorded. Amendment: "FALN ... active Sharpe +0.31 vs HYG over 2016-2026, and ANGL +0.24 on the same window; SPA p 0.13-0.17". | yes |
 | `F404732` | `cef_product` | best +0.59; SPA 0.00 / 0.00 / 0.00; DSR 0.9654 (SR0 0.00) | Node: "active Sharpe +0.59, vol-matched +0.52 ... SPA p 0.0012 / <0.0002 / 0.0002 (B = 5000), active DSR 0.965"; amendment (MDCEX): "active Sharpe +0.58 (vol-matched +0.45) ... SPA p 0.017-0.022", protocol "active DSR 0.98". | yes |
 | `F404733` | `spinoff_product` | best +0.04; SPA 0.41 / 0.42 / 0.42; DSR 0.5719 (SR0 0.00) | Node: "active Sharpe +0.04 (vol-matched -0.02) ... SPA p 0.42"; SPINOFF_PRODUCT_PROTOCOL.md: "SPA p 0.42 at every block; active DSR 0.57; t ≈ 0.18". | yes |
 | `F404734` | `merger_arb_product` | best +0.05; SPA 0.41 / 0.40 / 0.41; DSR 0.5742 (SR0 0.00) | Node: "active Sharpe +0.05 (vol-matched +0.03), SPA p 0.40-0.41". Protocol (MERGER_ARB_PRODUCT_PROTOCOL.md): "SPA p 0.40-0.41; active DSR 0.57." | yes |
 | `F404735` | `buyback_product` | best -0.04; SPA 1.00 / 1.00 / 1.00; DSR 0.4216 (SR0 0.00) | Node: "active Sharpe -0.04 (vol-matched -0.06) ... SPA p 1.00". Protocol (BUYBACK_PRODUCT_PROTOCOL.md): "SPA p 1.00 at every block; active DSR 0.42." | yes |
 | `F404736` | `microcap_product` | best -0.14; SPA 1.00 / 1.00 / 1.00; DSR 0.2678 (SR0 0.00) | Node: "active Sharpe -0.14 (vol-matched -0.17) ... SPA p 1.00". Protocol (MICROCAP_PRODUCT_PROTOCOL.md): "SPA p 1.00 at every block; active DSR 0.27." | yes |
 | `F404727` | `earnings_premium` | best -1.62; SPA 1.00 / 1.00 / 1.00; DSR 0.0000 (SR0 0.90) | Node: "active Sharpe -1.62 (30-day window) and -2.69 (7-day)"; "SPA p = 1.00, active DSR 0.00". Writeup (EARNINGS_PREMIUM_PROTOCOL.md): "SPA p = 1.00 at every block; active DSR 0.00." | yes |
-| `F404737` | `levered_trend` | best +0.50; SPA 0.01 / 0.02 / 0.01; DSR 0.5484 (SR0 0.47) | Node: "vol-matched active Sharpe +0.02 (t 0.09), -0.06 without 2008, familywise SPA 0.40-0.42". Writeup: "Active DSR 0.04". Writeup plain-active column vs SPY: timed SSO daily "+0.14", tranched "+0.25", timed SPY 1x "-0.23", … | plain-active column only; the verdict is on the vol-matched series, which needs the cash leg |
-| `F404738` | `lottery_product_recent` | best +0.23; SPA 0.49 / 0.45 / 0.42; DSR 0.4352 (SR0 0.28) | Node: "Lottery, 2015-26: FFTY -0.74, IPO -0.53, FPX -0.38, ARKK -0.28, SPHB -0.28, familywise SPA on the negated series 0.004/0.001/0.002". No plain-active or DSR figures are recorded in the node or in RISKY_PICKS_PROTOCOL.md. | no: a vol-matched, sign −1 domain (do the funds lose to SPY?); the tool tests plain active at +1 |
-| `F366200` | `miner_metal_ratio` | best +0.27; SPA 0.13 / 0.11 / 0.09; DSR 0.8133 (SR0 0.00) | Node: "active Sharpe +0.27, eras +0.01/+0.22/+0.67, worst-block SPA p 0.131 -> uninformative"; title: "not significant (SPA p 0.09-0.13)". Writeup: "(SPA t +1.12 to +1.35)". No active DSR recorded (the writeup promised "the … | yes |
-| `F366201` | `silver_miner_ratio` | best +0.34; SPA 0.09 / 0.10 / 0.09; DSR 0.8698 (SR0 0.00) | Node: "SIL/SLV: CAGR 19.05% vs 16.15%, active +2.46%/yr, Sharpe +0.34, eras +0.02/+0.90/+0.24, drop-one-era all positive, worst-block SPA p 0.096 -> uninformative"; title: "(SIL/SLV +0.34, GDXJ/GLD +0.32, GDX/GLD +0.27 active … | yes |
+| `F404737` | `levered_trend` | best +0.50; SPA 0.01 / 0.02 / 0.01; DSR 0.5484 (SR0 0.47) | Node: "vol-matched active Sharpe +0.02 (t 0.09), -0.06 without 2008, familywise SPA 0.40-0.42". Writeup: "Active DSR 0.04". Writeup plain-active column vs SPY: timed SSO daily "+0.14", tranched "+0.25", timed SPY 1x "-0.23", held SSO "+0.50". | yes, from a recovered cash leg (below): vol-matched +0.02 / +0.08 / +0.07 / −0.37, SPA 0.42 / 0.42 / 0.40; the tool's plain-active line is not the verdict |
+| `F404738` | `lottery_product_recent` | best +0.23; SPA 0.49 / 0.45 / 0.42; DSR 0.4352 (SR0 0.28) | Node: "Lottery, 2015-26: FFTY -0.74, IPO -0.53, FPX -0.38, ARKK -0.28, SPHB -0.28, familywise SPA on the negated series 0.004/0.001/0.002". No plain-active or DSR figures are recorded in the node or in RISKY_PICKS_PROTOCOL.md. | yes, from a recovered cash leg (below): on the negated vol-matched series FFTY −0.74, IPO −0.53, FPX −0.38, ARKK −0.28, SPHB −0.28, SPA 0.004 / 0.001 / 0.002; the tool's plain-active line is not the verdict |
+| `F366200` | `miner_metal_ratio` | best +0.27; SPA 0.13 / 0.11 / 0.09; DSR 0.8133 (SR0 0.00) | Node: "active Sharpe +0.27, eras +0.01/+0.22/+0.67, worst-block SPA p 0.131 -> uninformative"; title: "not significant (SPA p 0.09-0.13)". Writeup: "(SPA t +1.12 to +1.35)". No active DSR recorded (the writeup promised "the active DSR at N = 1401" as a diagnostic but never reports it). | yes |
+| `F366201` | `silver_miner_ratio` | best +0.34; SPA 0.09 / 0.10 / 0.09; DSR 0.8698 (SR0 0.00) | Node: "SIL/SLV: CAGR 19.05% vs 16.15%, active +2.46%/yr, Sharpe +0.34, eras +0.02/+0.90/+0.24, drop-one-era all positive, worst-block SPA p 0.096 -> uninformative"; title: "(SIL/SLV +0.34, GDXJ/GLD +0.32, GDX/GLD +0.27 active Sharpe) ... controls (GLD/SLV -0.20, IWM/SPY +0.10)". No DSR recorded. | yes |
 | `F366202` | `metal_trust_discount` | best +0.43; SPA 0.02 / 0.01 / 0.01; DSR 0.9545 (SR0 0.00) | Node: "active +0.74%/yr, active Sharpe +0.43 (vol-matched +0.41), eras +0.59/+0.26/+0.42, SPA p 0.022/0.014/0.010, 2x cost +0.19"; "Not admissible under gate rules v2 (0.022 x 23 ~ 0.51)". No DSR recorded. | yes |
-| `F366204` | `cef_etf_tilt` | best +0.57; SPA 0.05 / 0.06 / 0.05; DSR 0.9674 (SR0 0.00) | Node: "Total: CAGR 6.42% vs 5.63%, active Sharpe +0.57 (t 1.82), worst-block SPA p 0.056, 2x cost +0.19"; title: "the tilt earns +1.26%/yr (active Sharpe +0.57, SPA p 0.056)". Writeup: "p 0.056 (blocks 0.054 / 0.056 / 0.051)". … | yes |
+| `F366204` | `cef_etf_tilt` | best +0.57; SPA 0.05 / 0.06 / 0.05; DSR 0.9674 (SR0 0.00) | Node: "Total: CAGR 6.42% vs 5.63%, active Sharpe +0.57 (t 1.82), worst-block SPA p 0.056, 2x cost +0.19"; title: "the tilt earns +1.26%/yr (active Sharpe +0.57, SPA p 0.056)". Writeup: "p 0.056 (blocks 0.054 / 0.056 / 0.051)". No DSR recorded. | yes |
 
-**Shows:** 21 of the 25 verdicts recompute from committed data alone, and two more (H404701's)
-do once `--candidate` names the registered point: 23 of 25. Where a node records a DSR, the
-printed DSR equals it to the precision recorded; where it records a range of p-values, the
-printed values agree to rounding (the two edge cases, `F404709` and `F404730`, are spelled out
-in the table). **Does not
-show:** the two product domains judged on the **vol-matched** series (`F404737` levered trend,
-`F404738` risky picks), which need a cash leg the tool does not use; era Sharpes and
-vol-matched columns elsewhere; the v2 gate's `p_gate` (`F404729`); or that the series are right
-(re-running the rules needs the private snapshots). **One observation, recorded for the
-owner, not changed:** with a single member (most product and ratio tests) the effective-N
-term is zero, so SR0 is 0 whatever prior is declared, and the declared prior never moves those
-DSRs; the recorded DSRs were computed the same way. **Verified here:** every command re-run
-offline on 2026-11-28; output as tabled.
+**Shows:** 24 of the 25 verdicts recompute from committed data alone: 20 with `relative` as
+it stands, two (H404701's) once `--candidate` names the registered point, and the two judged on
+the **vol-matched** series (`F404737` levered trend, `F404738` risky picks, the latter with its
+sign reversed) once the cash leg is recovered from the ledger as in tutorial 4 step 5 (the
+block below). For `F404729` the statistics recompute but the v2 gate's `p_gate` (0.0216 × 4) is
+not printed. Where a node records a DSR, the printed DSR equals it to the precision recorded;
+where it records a range of p-values, the printed values agree to rounding (the two edge cases,
+`F404709` and `F404730`, are spelled out in the table). **Does not show:** era Sharpes and the
+vol-matched columns of the other rows, or that the series are right (re-running the rules needs
+the private snapshots). **One observation, recorded for the owner, not changed:** with a single
+member (most product and ratio tests) the effective-N term is zero, so SR0 is 0 whatever prior
+is declared, and the declared prior never moves those DSRs; the recorded DSRs were computed the
+same way. **Verified here:** every command re-run offline on 2026-11-28; output as tabled.
+
+The vol-matched recomputation for `F404738`: the cash leg is read from the ETF-timing search's
+turn-of-month rule, which holds only cash on most sessions, carried to the family's own
+sessions, and the verdict series is negated because the domain asks whether the funds *lose* to
+SPY (`sign=-1` in `src/research/daily_domains.py`). For `F404737` the same recipe with sign +1
+on `TR-20261008T152822Z-80310298#0` / `TR-20261008T152830Z-b81f40c2` prints +0.02 / +0.08 /
++0.07 / −0.37 and SPA 0.42 / 0.42 / 0.40 (its first 221 sessions precede the first cash-only
+session, 2007-06-13, so their rate is carried back).
+
+```bash
+venv/bin/python - <<'EOF'
+import sys
+sys.path.insert(0, ".")
+import pandas as pd
+from src.research import trials, allocation_stats as stats
+from src.research.daily_trials import stored_returns
+
+recs = list(trials.iter_trials())
+key = {r.key: r for r in recs}
+tom = next(r for r in recs if r.run_id == "TR-20261006T005054Z-9e4bbccf"
+           and r.spec["params"]["params"] == {"first": -1, "last": 3, "off": "cash"})
+benchmark, search, sign = "TR-20261008T153109Z-f7cca740#0", "TR-20261008T153110Z-b4f08d24", -1
+members = [r.key for r in recs if r.run_id == search and r.status == "ok"]
+series = {k: stored_returns(s) for k, s in trials.load_returns([tom] + [key[k] for k in members + [benchmark]]).items()}
+
+t = series[tom.key]
+month = pd.Series(t.index.to_period("M"), index=t.index)
+cash_only = (month.groupby(month).cumcount(ascending=False) + 1 > 2) & (month.groupby(month).cumcount() + 1 > 3)
+rate = (t / t.index.to_series().diff().dt.days).where(cash_only).dropna()   # per calendar day
+bench = series[benchmark]
+cash = rate.reindex(rate.index.union(bench.index)).ffill().bfill().reindex(bench.index) \
+       * bench.index.to_series().diff().dt.days.fillna(1)
+
+matched = {k: sign * stats.vol_matched_active(series[k], bench, cash) for k in members}
+for k in sorted(members, key=lambda k: stats.annualized_sharpe(sign * matched[k])):
+    print(f"{key[k].spec['params']['params']['asset']:<5} vol-matched Sharpe {stats.annualized_sharpe(sign * matched[k]):+.2f}")
+best = max(matched, key=lambda k: stats.annualized_sharpe(matched[k]))
+print("SPA on the negated series:", " / ".join(f"{t['spa_pvalue']:.3f}" for t in stats.familywise(matched, best)))
+EOF
+```
+
+<!-- tutorial: expected -->
+```text
+FFTY  vol-matched Sharpe -0.74
+IPO   vol-matched Sharpe -0.53
+FPX   vol-matched Sharpe -0.38
+ARKK  vol-matched Sharpe -0.28
+SPHB  vol-matched Sharpe -0.28
+SPA on the negated series: 0.004 / 0.001 / 0.002
+```
 
 The 25 commands (run any of them). Each passes its prior explicitly. Omitting `--prior` reads the
 latest run's recorded value instead, which agrees for 24 of the 25 (checked 2026-11-28); for `F404708`
@@ -790,8 +842,8 @@ effective N 3.00, annualized Sharpe +0.731 over 5,938 days against an SR0 of +0.
 best of three zero-edge tries is expected to show — so **DSR 0.9769**. It changes whenever the
 family records another trial; that is the point. **Note:** this is the raw-return DSR over the
 family. The admission gate's figure for the same search trial (`F404713`, active DSR 0.9899)
-is a different statistic computed by `tools/admit.py`, which replays the candidate on private
-data.
+is the active-series DSR, a different statistic; it too recomputes offline from the ledger, with
+`tools/trial_ledger.py relative` ([R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone)).
 
 ### R16. What is registered, objected to and admitted?
 
@@ -837,7 +889,8 @@ venv/bin/python tools/domain_search.py cef_discount --report-only \
 set 18cef1625c3c … restore the store with tools/data_inventory.py import <archive> or rebuild
 them` (until 2026-11-28, inside a `SnapshotError` traceback). With the store imported it reads
 the recorded search trial; the web records active Sharpe +1.44 and an active DSR of 0.9899 for
-it. The tool needs the full 64-character shas; the 8-character prefixes in the web are not
+it, both of which [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone)
+recomputes offline from the ledger's committed series without the store. The tool needs the full 64-character shas; the 8-character prefixes in the web are not
 accepted.
 
 ---
@@ -976,7 +1029,7 @@ data-loading code and ran the command in its own clone; a second, told to overtu
 re-ran it. The second corrected 35 of 127. Twenty rows whose tools changed later that night (the
 second-tier fix in [REPRO-00](research/REPRO00_market_data_reproducibility.md)) were re-run at the
 new HEAD, and eighteen execution-risk audit rows were relabelled after a third review (below). **Totals:**
-inputs committed 64, private snapshot 21, not obtainable 9, public network 7, nothing to run 26.
+inputs committed 63, private snapshot 21, not obtainable 9, public network 8, nothing to run 26.
 Offline, 62 commands or audits run, 35 stop at an input check with the reason, one
 (`screener_lab refresh`) exits 0 having screened nothing, and two are servers that were not
 started. **The eighteen `D6_*` audit rows** are labelled by what reproduces their figures: each
@@ -1149,7 +1202,7 @@ before relying on a writeup's numbers. `tests/test_tutorials.py` fails if a writ
 | [`HANDOFF_2026-07-25`](research/HANDOFF_2026-07-25.md) | Handoff 2026-07-25: epistemic audit, nodes F142-F159; supersedes 07-24 handoff | — | — | — | Dated history. Some facts are stale now: the 'no venv in a fresh container' note, and the data-dir count of 26 files, all JSON (the directory now also holds snapshot csv.gz files). |
 | [`IDEAS_FRONTIER`](research/IDEAS_FRONTIER.md) | ideas frontier; favorites promoted only with lab + JSON + writeup; not a trading mandate | — | — | — | All four promoted artifacts and EVENT_INTELLIGENCE_FRONTIER_2026 json/md are committed. Source links are session-agent UUIDs that cannot be resolved from the repo. |
 | [`README`](research/README.md) | Research compendium: index of every study; D6 answered no, a static mix | `tools/ctx.py` | Committed: RESEARCH_WEB.md (committed); uncertainty demo uses a synthetic trade stream | runs; prints D6 verdict (active 0.69 vs 60/40 0.86) | Index. Its figures belong to each study, and most study tools (power_study.py, mr_daily_lab.py) need Yahoo. `python -m src.backtest.uncertainty` also runs offline (synthetic smoke demo, Sharpe 0.967 on n=83). |
-| [`SOVEREIGN_LEDGER_HANDOFF_2026`](research/SOVEREIGN_LEDGER_HANDOFF_2026.md) | research docs + interactive HTML mock only — no live-trader / config changes | — | Committed: docs/research/SOVEREIGN_LEDGER_OPTIONS_MOCK.html (no CDN), but no longer self-contained: the demo walks were removed and the page now expects window.LEDGER and real closes injected by tools/research_ui.py at /screener/buckets (closes from git-ignored data/screener/prices.json, fetched from Yahoo by tools/stock_screener.py prices) | not run: long-running server (python3 -m http.server) | A handoff for PR #56 that lists Books I–III and the watchlist docs. The only command serves a static page and produces no research figures. The page has drifted from the handoff: opened with no injection (headless Chromium, offline) it throws 'LEDGER is not defined' and renders no bucket cards. The price cache the handoff calls 'not built yet' now exists (stock_screener.py prices). The working view is research_ui serve, then /screener/buckets. |
+| [`SOVEREIGN_LEDGER_HANDOFF_2026`](research/SOVEREIGN_LEDGER_HANDOFF_2026.md) | research docs + interactive HTML mock only — no live-trader / config changes | — | Public network: only the static mock docs/research/SOVEREIGN_LEDGER_OPTIONS_MOCK.html (no CDN) is committed, and it is no longer self-contained: the demo walks were removed and the page now expects window.LEDGER and real closes injected by tools/research_ui.py at /screener/buckets (closes from git-ignored data/screener/prices.json, fetched from Yahoo by tools/stock_screener.py prices) | not run: long-running server (python3 -m http.server) | A handoff for PR #56 that lists Books I–III and the watchlist docs. The only command serves a static page and produces no research figures. The page has drifted from the handoff: opened with no injection (headless Chromium, offline) it throws 'LEDGER is not defined' and renders no bucket cards. The price cache the handoff calls 'not built yet' now exists (stock_screener.py prices). The working view is research_ui serve, then /screener/buckets. |
 
 ## Clean up
 

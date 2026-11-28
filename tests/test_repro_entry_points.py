@@ -376,8 +376,20 @@ class EntryPointsExitCleanlyWhenOfflineTests(unittest.TestCase):
 
     @staticmethod
     def _status():
-        return subprocess.run(["git", "status", "--porcelain", "--ignored"], cwd=ROOT, capture_output=True,
-                              text=True).stdout
+        """Every file under the checkout with its size and mtime. `git status --ignored` cannot
+        see a new file inside an ignored directory or an overwrite of an ignored file (fourth
+        review); this can. .git, venv and bytecode caches are left out."""
+        snap = {}
+        for dirpath, dirnames, filenames in os.walk(ROOT):
+            dirnames[:] = [d for d in dirnames if d not in (".git", "venv", "__pycache__")]
+            for name in filenames:
+                path = os.path.join(dirpath, name)
+                try:
+                    st = os.stat(path)
+                except OSError:
+                    continue
+                snap[os.path.relpath(path, ROOT)] = (st.st_size, st.st_mtime_ns)
+        return snap
 
     def test_each_exits_2_without_a_traceback(self):
         names = sorted(set(_entry_points()) - BEHAVIORAL_EXCLUDED)
@@ -395,7 +407,8 @@ class EntryPointsExitCleanlyWhenOfflineTests(unittest.TestCase):
                             [sys.executable, "-c", _OFFLINE_BOOTSTRAP, str(TOOLS), str(TOOLS / name)]
                             + [a.replace("{tmp}", tmp) for a in argv],
                             cwd=ROOT, capture_output=True, text=True, timeout=180,
-                            env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1", REPRO_CASE_DIR=tmp))
+                            env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1", REPRO_CASE_DIR=tmp,
+                                     TMPDIR=tmp))   # temporary files land in the case dir, where they are seen
                         written = sorted(os.listdir(tmp))   # loader caches land here too
                     self.assertEqual(proc.returncode, 2, proc.stderr[-2000:])
                     self.assertIn(expected, proc.stderr)
@@ -403,7 +416,9 @@ class EntryPointsExitCleanlyWhenOfflineTests(unittest.TestCase):
                         self.assertIn("tools/data_inventory.py import", proc.stderr)
                     self.assertNotIn("Traceback", proc.stderr, proc.stderr[-2000:])
                     self.assertEqual(written, [], "a run that could not get its data wrote output")
-                    self.assertEqual(self._status(), before, "the run changed the checkout")
+                    after = self._status()
+                    changed = sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k))
+                    self.assertEqual(changed, [], "the run changed the checkout")
 
     def test_each_guarded_entry_point_imports_data_cache_under_python_P(self):
         """`python -P` (and -I) drop the script's own directory from sys.path; a bare

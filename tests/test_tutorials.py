@@ -126,6 +126,10 @@ class TheReproductionIndexRunsTests(unittest.TestCase):
         in the index: an entry, appendix A (writeups with a Reproduce line) or appendix B (the
         rest). A new writeup under docs/research/ must be added to one of them."""
         index = self.INDEX.read_text(encoding="utf-8")
+        # The data-set table also links writeups, but naming a data set is not classifying a
+        # writeup: search only the entries and the two appendices.
+        table = index.index("### What each private data set unlocks")
+        index = index[:table] + index[index.index("## Summary", table):]
         missing = [doc.name for doc in sorted((ROOT / "docs" / "research").glob("*.md"))
                    if "research/{}".format(doc.name) not in index]
         self.assertEqual(missing, [], "writeups docs/REPRODUCE.md does not classify: {}".format(missing))
