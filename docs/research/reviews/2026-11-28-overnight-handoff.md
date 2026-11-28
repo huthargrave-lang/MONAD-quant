@@ -160,3 +160,27 @@
   the verdict on a clone). All twelve commit subjects route (`h38` OK).
 - Census for the next task: only 54 of 194 study writeups carry a machine-readable
   `**Reproduce:**` header line.
+
+### C6 — 2026-11-28 04:00 UTC (23:00 ET) — reproduction appendix, review fixes, cites re-pointed
+
+- `6690f28`: an appendix in `docs/REPRODUCE.md` classifies all 54 writeups that carry a
+  `**Reproduce:**` line by tool (20 tools) and input tier, with a test that fails when a new
+  Reproduce line is not classified. `9f74c05`: CA-00, the research event ledger and the SEC
+  state lab exit 2 with the build command when read before `build` (was a sqlite traceback).
+- `86a863c`: `tests/_git_isolation.py`, imported by the twelve test modules that commit in
+  throwaway repositories, turns commit signing off for their git processes only. With a global
+  `commit.gpgsign = true` and a signer that cannot run: 56 errors before, 0 after.
+- `9b3f703` (code-lens review fixes): `call_fetch` now reports only unreachable-data failures
+  (`OSError` or an exception raised from the `yfinance` package) as "could not be reached";
+  a code or schema defect inside a fetch propagates as a traceback again. `mr_daily_lab` (every
+  subcommand) and `gold_oos` are guarded at their entry. The CA-00 coverage guard probes a
+  control symbol (SPY) before calling 0 rows "provider unreachable". The tutorial checker runs
+  each script under `set -euo pipefail`, which surfaced a `| head` BrokenPipe race (now `sed -n`).
+- `6388db3` (policy-lens finding): nine line citations in `docs/METHODS.md` and
+  `docs/GLOSSARY.md` pointed at README/VISION/compendium lines that the new openings moved;
+  each re-pointed number was checked to hold the same text its old number held at `8c49117`.
+  Dated records and research-web node text keep their original cites (listed in the handoff).
+- Review status: facts (10 findings, fixed, all ten skeptic-confirmed as fixed at HEAD), code
+  (7, fixed), policy (fixed); the reader lens is still running.
+- Next: tutorial 4, benchmark choice — the only one of the four practices (point-in-time data,
+  benchmark design, execution assumptions, counting trials) with no tutorial.
