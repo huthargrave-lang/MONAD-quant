@@ -447,10 +447,10 @@ def main():
     ap.add_argument("--json", metavar="PATH")
     ap.add_argument("--selfcheck", action="store_true")
     a = ap.parse_args()
-    yields = load_yields()
-    if a.selfcheck:
-        selfcheck(yields)
+    if a.selfcheck:  # pure bond math: needs no data, so check it before any fetch
+        selfcheck(None)
         return
+    yields = load_yields()
     mtm, real, cm, cm5 = synthetic_ladder(yields)
     synth = synth_metrics(mtm, real, cm, cm5, cpi=load_cpi())
     emp = empirical(load_etfs())

@@ -4083,4 +4083,10 @@ SEAMS = ("REDACT", "BANNER", "_RUNTIME_ARTIFACTS")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except BrokenPipeError:
+        # `ctx web F1 | head -3` closes the pipe early; that is the reader's choice, not an
+        # error. Point stdout at /dev/null so the interpreter's final flush stays quiet.
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        sys.exit(0)

@@ -2,7 +2,7 @@
 
 `docs/tutorials/` is the first thing an outside researcher is pointed at, so a tutorial whose
 commands have drifted from the tools is worse than none — it fails on the reader's first visit.
-`tools/tutorial_check.py` runs each tutorial's ```bash blocks in order in one shell at the
+`tests/tutorial_check.py` runs each tutorial's ```bash blocks in order in one shell at the
 repository root and compares them with the ```text blocks marked `<!-- tutorial: expected -->`.
 
 The tests below run every tutorial, then show the checker is not vacuous: wrong output, a
@@ -20,9 +20,9 @@ from contextlib import redirect_stdout
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT))
 
-import tutorial_check  # noqa: E402
+from tests import tutorial_check  # noqa: E402
 
 TUTORIALS = sorted((ROOT / "docs" / "tutorials").glob(tutorial_check.TUTORIAL_GLOB))
 
@@ -57,6 +57,25 @@ class EveryTutorialRunsTests(unittest.TestCase):
                 compared = [b for b in tutorial.runnable if b.expected is not None]
                 self.assertGreaterEqual(len(compared), 3,
                                         "a tutorial should pin at least three outputs")
+
+
+class TheReproductionIndexRunsTests(unittest.TestCase):
+    """docs/REPRODUCE.md's offline entries carry expected output; keep them true.
+
+    Entries that need a live public fetch or a private snapshot are marked skip, so this
+    asserts only what a clean checkout can verify — which is exactly the index's claim.
+    """
+
+    INDEX = ROOT / "docs" / "REPRODUCE.md"
+
+    def test_its_offline_blocks_run_and_match(self):
+        ok, report = _quiet_check(self.INDEX)
+        self.assertTrue(ok, report)
+
+    def test_it_pins_real_outputs_and_skips_what_needs_outside_data(self):
+        index = tutorial_check.parse(self.INDEX)
+        self.assertGreaterEqual(sum(1 for b in index.runnable if b.expected is not None), 6)
+        self.assertGreaterEqual(sum(1 for b in index.blocks if b.skip), 3)
 
 
 class TheCheckerIsNotVacuousTests(unittest.TestCase):

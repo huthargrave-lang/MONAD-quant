@@ -9,16 +9,17 @@ and ends with what you can reuse elsewhere and what the study does *not* establi
 | 1 | [A revised index announcement, and the stock that stopped trading](01-index-revision-to-corporate-action.md) | Point-in-time event data: keep a backtest from knowing an index change before it was published, and label a deleted stock by what holders actually received (cash, successor shares, nothing) instead of dropping it | Python 3.11+, no packages, offline | ~10 min |
 
 **Each tutorial is a test.** `tests/test_tutorials.py` runs every command block with
-[`tools/tutorial_check.py`](../../tools/tutorial_check.py) and fails if a command errors, an
+[`tests/tutorial_check.py`](../../tests/tutorial_check.py) and fails if a command errors, an
 output differs from the expected block printed beneath it, or the run leaves the checkout
 modified. Check one yourself:
 
 ```bash
-python3 tools/tutorial_check.py docs/tutorials/01-index-revision-to-corporate-action.md
+python3 tests/tutorial_check.py docs/tutorials/01-index-revision-to-corporate-action.md
 ```
 
 **What "reproduce" means here.** A tutorial demonstrates a method on committed fixtures; it is
-not a fresh replay of an empirical result.
+not a fresh replay of an empirical result. For which results you can re-run, and with what
+data, see the [reproduction index](../REPRODUCE.md).
 
 ## Writing a tutorial
 

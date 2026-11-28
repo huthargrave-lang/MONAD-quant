@@ -11,7 +11,24 @@
 This document states the public direction. For the graph model see
 [`SCHEMA.md`](SCHEMA.md); for the engine see [`CONTEXT_KIT.md`](CONTEXT_KIT.md); for the
 Graphify ingestion design see [`docs/graphify_integration.md`](docs/graphify_integration.md);
-for the reference bot see [`README.md`](README.md).
+for the reference bot see [`docs/REFERENCE_ENGINE.md`](docs/REFERENCE_ENGINE.md).
+
+---
+
+## What an outside researcher can use today
+
+Before the direction, the inventory. None of these requires the bot, a broker, or an API key.
+
+| You want to… | Start with |
+|---|---|
+| See the method work on a real case, offline, in ten minutes | [Tutorial 1](docs/tutorials/01-index-revision-to-corporate-action.md): point-in-time index revisions and corporate-action outcomes from committed fixtures |
+| Know which results you can re-run, and with what data | The [reproduction index](docs/REPRODUCE.md): each entry says whether it needs committed fixtures only, a live public fetch, or an exact private snapshot |
+| Borrow a method: leak-free construction, execution modelling, block-bootstrap uncertainty, multiple-testing deflation, pre-registration and admission | [`docs/METHODS.md`](docs/METHODS.md), every formula and constant cited to code |
+| Avoid re-learning an expensive lesson | [`docs/LESSONS.md`](docs/LESSONS.md): fourteen transferable results, each with its episode, mechanism and reproduce note |
+| Count every trial and deflate a result by the search that produced it | the trial ledger ([`docs/research/trials/`](docs/research/trials/README.md), `tools/trial_ledger.py`) |
+| Keep a research record that survives its own corrections | the Context Kit lifted into your repository: [`examples/minimal-research-web/`](examples/minimal-research-web/README.md) |
+
+The rest of this document is the thesis behind that inventory and the roadmap for it.
 
 ---
 
@@ -150,16 +167,18 @@ evidence edge still passes every lint — a human has to be right.
 ## Staged roadmap
 
 Every stage is **offline-first and touches no live trading.** Stages 0 and 0.5 are done;
-Stage 1+ is **not started** (and not part of this pass).
+Stage 1 is largely landed (seam slices 1a and 1b, ratified in the 2026-10-29 seam debate,
+[`docs/DIRECTIONS.md`](docs/DIRECTIONS.md) D-6); parts of Stage 4 exist. *(Status rows updated
+2026-11-28 from the commits cited; the plan text of each stage is unchanged.)*
 
 | Stage | Goal | Status |
 |---|---|---|
 | **0 — Schema / docs foundation** | `SCHEMA.md` (node kinds, edge vocab, invariants) + a `schema_version`. | ✅ done (`8cdc356`) |
 | **0.5 — Public positioning + domain-tag plan** | This `VISION.md`; `SCHEMA.md` §9.1 domain-tag backfill plan + example tags; README positioning banner; the Graphify bridge **design** (`tools/graphify_bridge.py`, `docs/graphify_integration.md`, `.graphifyignore`) — design only, Graphify not run. | ✅ done (`3d585f3`, `4abcdef`, `e349e70`) |
-| **1 — Generic evidence-graph engine seam** | Draw an engine/adapter seam *inside* `ctx.py` (no file move): isolate the generic graph engine (parser, edges, lint, propagation, `why`/`frontier`/`related`, renderer, `note.py`) from the MONAD/IBKR/ops rim; externalize `KINDS`/`EDGE_TYPES` to config; add a `--repo` arg; ship engine unit tests; freeze `graph --json` as the public contract. | ▫ planned |
+| **1 — Generic evidence-graph engine seam** | Draw an engine/adapter seam *inside* `ctx.py` (no file move): isolate the generic graph engine (parser, edges, lint, propagation, `why`/`frontier`/`related`, renderer, `note.py`) from the MONAD/IBKR/ops rim; externalize `KINDS`/`EDGE_TYPES` to config; add a `--repo` arg; ship engine unit tests; freeze `graph --json` as the public contract. | ◐ largely landed — slice 1a (`b7df2a2`): deterministic `graph --json` with a frozen `ctx.graph/1` contract and a fresh-repo probe test; slice 1b (`b9554c3`): CORE/ENGINE/RIM API layers pinned by tests, one `SCHEMA` dict (kinds and edge types still live in code, not external config), `--repo PATH` |
 | **2 — Plugin seam for integrations** | A manifest `integrations` block; MONAD's IBKR / `state.db` / ops coupling becomes the *reference plugin* that no-ops on a fresh repo; parameterize the CI guards; `ctx init` seeds a working empty web. | ▫ planned |
 | **3 — Quant-domain ontology expansion** | Add the proposed node kinds (Dataset, Run, Signal, Strategy, Benchmark, Execution model, Risk model) + the proposed edges (`tests`, `implements`, `validated_by`, `uses_data`, `benchmarked_against`, `assumes`, `blocked_by`); widen the id guard; update `note.py`/`ctx.py` + guards; re-validate. | ▫ planned |
-| **4 — Public docs / static graph / OSS onboarding** | A hosted static graph (GitHub Pages) with node detail panels; a Concepts / authoring / "lift it into your repo" tutorial + a **non-quant** worked example; "what this is NOT"; publish MONAD as a separate **reference-content** repo (optionally a *scrubbed* `graphify-out/` as the "show me the architecture" entry point). | ▫ planned |
+| **4 — Public docs / static graph / OSS onboarding** | A hosted static graph (GitHub Pages) with node detail panels; a Concepts / authoring / "lift it into your repo" tutorial + a **non-quant** worked example; "what this is NOT"; publish MONAD as a separate **reference-content** repo (optionally a *scrubbed* `graphify-out/` as the "show me the architecture" entry point). | ◐ partly — the static site is built by `.github/workflows/pages.yml` with the research web as its front door (`f4a57da`); the non-quant example and its "lift the kit" walkthrough (`b9554c3`); runnable, test-checked tutorials (`docs/tutorials/`). Not done: a separate reference-content repo |
 
 The per-schema migration detail lives in [`SCHEMA.md` §9](SCHEMA.md#9-versioning--staged-migration).
 

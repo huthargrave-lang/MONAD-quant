@@ -285,5 +285,61 @@ class LedgerVerifySaysWhenThereIsNothingToVerifyTests(unittest.TestCase):
         self.assertIn("shards: 0 problem(s)", proc.stdout)
 
 
+
+class SearchEntryPointsReportAnUnloadableSnapshotTests(unittest.TestCase):
+    """domain_search / cef_search / daily_search: a data set the checkout lacks exits 2.
+
+    The store's message already names the missing private data set and the restore
+    command; before 2026-11-28 it arrived wrapped in a SnapshotError traceback.
+    """
+
+    @unittest.skipUnless(HAVE_PANDAS, "the search entry points need pandas")
+    def test_an_absent_snapshot_exits_2_with_the_store_message(self):
+        absent = "0" * 64
+        for script, args in (("domain_search.py", ["cef_discount"]),
+                             ("cef_search.py", []), ("daily_search.py", [])):
+            with self.subTest(script=script):
+                proc = subprocess.run(
+                    [sys.executable, str(TOOLS / script)] + args
+                    + ["--snapshot", absent, "--report-only"],
+                    cwd=ROOT, capture_output=True, text=True, timeout=120,
+                    env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
+                self.assertEqual(proc.returncode, 2, proc.stderr[-1500:])
+                self.assertIn("this run could not load its data", proc.stderr)
+                self.assertIn("no DS data set", proc.stderr)
+                self.assertNotIn("Traceback", proc.stderr)
+
+    def test_the_three_entry_points_share_the_wrapper(self):
+        for script in ("domain_search.py", "cef_search.py", "daily_search.py"):
+            with self.subTest(script=script):
+                tail = (TOOLS / script).read_text(encoding="utf-8").rstrip().splitlines()[-1]
+                self.assertIn("cli(", tail)
+
+
+@unittest.skipUnless(HAVE_PANDAS, "bond_ladder_study imports pandas")
+class BondLadderSelfcheckNeedsNoDataTests(unittest.TestCase):
+    """`--selfcheck` checks two zero-coupon identities; it used to fetch Yahoo yields first."""
+
+    def test_selfcheck_passes_with_every_fetch_disabled(self):
+        proc = subprocess.run(
+            [sys.executable, "-c", _OFFLINE_BOOTSTRAP, str(TOOLS),
+             str(TOOLS / "bond_ladder_study.py"), "--selfcheck"],
+            cwd=ROOT, capture_output=True, text=True, timeout=120)
+        self.assertEqual(proc.returncode, 0, proc.stderr[-1500:])
+        self.assertIn("[selfcheck OK]", proc.stdout)
+
+
+class CtxQuietOnAClosedPipeTests(unittest.TestCase):
+    """`ctx web <ID> | head` is how the docs show a node; it must not print a traceback."""
+
+    def test_a_closed_pipe_is_not_an_error(self):
+        proc = subprocess.run(
+            "{} {} web F112 | head -1".format(sys.executable, TOOLS / "ctx.py"),
+            shell=True, cwd=ROOT, capture_output=True, text=True, timeout=60)
+        self.assertIn("F112", proc.stdout)
+        self.assertNotIn("BrokenPipeError", proc.stderr)
+        self.assertNotIn("Traceback", proc.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -184,8 +184,8 @@ class CliTests(unittest.TestCase):
         self.assertIn("2.00%", buf.getvalue())
 
 
-if __name__ == "__main__":
-    unittest.main()
+# (the __main__ block is at the end of the file, so running this file directly
+#  also runs the F153 guard class below it; it used to skip those 4 tests)
 
 
 class TwoDisjointMetricStacksTests(unittest.TestCase):
@@ -264,3 +264,7 @@ class TwoDisjointMetricStacksTests(unittest.TestCase):
             "while the two stacks above remain disjoint — and the disjointness tests "
             "in this class are passing, so it is still false."
         )
+
+
+if __name__ == "__main__":
+    unittest.main()

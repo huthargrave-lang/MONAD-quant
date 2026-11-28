@@ -17,7 +17,8 @@ re-run a settled question).
 |---|---|
 | **A study** | A new question against a frozen protocol, run through a counted evaluator, written up under `docs/research/`, captured as nodes in `RESEARCH_WEB.md`. |
 | **A refutation or correction** | An objection filed against a registered hypothesis (`tools/refute.py`), or a reproduction that disagrees with a recorded number. Corrections are folded into the tool and the old claim is superseded, never edited away. |
-| **A replication** | Re-running a study tool and confirming (or not) its figures; `docs/research/REPRO00_market_data_reproducibility.md` records what is and is not reproducible from the repository alone. |
+| **A replication** | Re-running a study tool and confirming (or not) its figures. Start from the [reproduction index](docs/REPRODUCE.md), which says for each entry whether it needs committed fixtures only, a live public fetch, or an exact private snapshot, and what was last verified; `docs/research/REPRO00_market_data_reproducibility.md` records the original measurement. A replication that fails because an input is missing is still a result: report which input. |
+| **A tutorial** | A runnable walkthrough under [`docs/tutorials/`](docs/tutorials/README.md) built on committed fixtures, with its expected output marked so `tests/test_tutorials.py` runs it. The index's "Writing a tutorial" section lists the conventions. |
 | **Tooling** | The Context Kit (`tools/ctx.py`, `tools/note.py`), the research UI, guards, exporters. Keep the runtime stdlib-only. |
 | **Data contracts** | Point-in-time source audits and content-addressed fixtures (`docs/research/data/README.md`). Never commit vendor observations whose terms grant no redistribution right. |
 
@@ -47,8 +48,12 @@ hypothesis ──> frozen protocol ──> pre-registration ──> counted tria
    computed against everything the family tried. `tools/domain_search.py` and
    `tools/daily_search.py` are the counted entry points for daily strategies.
 5. **Write it up** under `docs/research/` with the standard header: **Status**, **Tool**,
-   **Research-web nodes**, **Reproduce** (the exact command), and the surviving caveats. Fold
-   forced corrections into the tool, not into a caveat paragraph.
+   **Research-web nodes**, **Reproduce** (the exact command), and the surviving caveats. Say
+   what the Reproduce command needs — committed fixtures only, a live public fetch (name the
+   host), or an exact private snapshot (name the `DS-`/`CEFNAV-` sha) — and what it prints when
+   that input is missing. A command that only works with data a reader cannot get is a record
+   of the run, not a reproduction recipe; say so. Fold forced corrections into the tool, not
+   into a caveat paragraph.
 6. **Capture the finding**: `tools/note.py add --kind F ... --link <H>:supports --commit`. If it
    overturns an existing node, `tools/note.py supersede <OLD> --by <NEW> --reason <code>`;
    `ctx web --lint` must stay clean.
@@ -87,10 +92,22 @@ hypothesis ──> frozen protocol ──> pre-registration ──> counted tria
 
 ## Tests and CI
 
+The tests need the development extras as well as the runtime set (`httpx` for the dashboard
+client, `hypothesis` for the property tests; without them those modules error or skip):
+
 ```bash
-python -m unittest discover -s tests          # unittest, not pytest
-python -m unittest tests.test_research_web -v # one guard family
+python3 -m venv venv
+venv/bin/pip install -r requirements.txt -r requirements-dev.txt
+venv/bin/python -m unittest discover -s tests          # unittest, not pytest
+venv/bin/python -m unittest tests.test_research_web -v # one guard family
+venv/bin/python -m unittest tests.test_tutorials -v    # the tutorials, run end to end
 ```
+
+A clean checkout outside CI reports failures and errors in `test_drift_arming_surfaces` and
+`test_brief_drift_surface` (16 of 3,699 tests on 2026-11-28): they read the deployment's
+health-check and git-drift JSON artifacts, which CI writes under a local logs directory in its
+"deployment-compatible runtime layout" step (`.github/workflows/test.yml`). That is the
+environment, not your change.
 
 CI runs on `development`, `claude/**`, and `fix-**` branches with full git history (two guard
 families read it). Guards fail on graph-integrity breaks, manifest drift, stale citations,

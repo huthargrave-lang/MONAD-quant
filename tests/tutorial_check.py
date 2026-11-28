@@ -18,9 +18,9 @@ The markers are HTML comments, so they are invisible when the Markdown is render
 
 Usage::
 
-    python3 tools/tutorial_check.py                      # every docs/tutorials/NN-*.md
-    python3 tools/tutorial_check.py docs/tutorials/01-index-revision-to-corporate-action.md
-    python3 tools/tutorial_check.py --list FILE          # show the parsed blocks, run nothing
+    python3 tests/tutorial_check.py                      # every docs/tutorials/NN-*.md
+    python3 tests/tutorial_check.py docs/tutorials/01-index-revision-to-corporate-action.md
+    python3 tests/tutorial_check.py --list FILE          # show the parsed blocks, run nothing
 
 Stdlib only. The blocks are run with ``bash -eu`` (no ``pipefail``), which is stricter than a
 reader's interactive shell only in stopping at the first failing command.

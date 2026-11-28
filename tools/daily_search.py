@@ -17,4 +17,4 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import domain_search  # noqa: E402
 
 if __name__ == "__main__":
-    sys.exit(domain_search.main(domain_name="etf_alloc"))
+    sys.exit(domain_search.cli(domain_name="etf_alloc"))

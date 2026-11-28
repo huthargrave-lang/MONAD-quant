@@ -459,3 +459,5 @@ permission to redistribute Nasdaq constituent history or vendor prices.
 - [CA-01](../research/CA01_sec_form25_state_machine.md) — the SEC completion/delisting state
   machine that grew out of CA-00's open child `H62`.
 - [`docs/LESSONS.md`](../LESSONS.md) — what else the base learned that transfers.
+- [Reproduction index](../REPRODUCE.md) — which other results you can re-run, with the data you
+  have, and what each run actually shows.

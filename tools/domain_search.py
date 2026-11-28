@@ -279,5 +279,20 @@ def main(argv=None, *, domain_name: str | None = None) -> int:
     return 0
 
 
+def cli(*, domain_name: str | None = None) -> int:
+    """`main()` for a shell: a data set this checkout cannot load exits 2 with its message.
+
+    The store's own message already says what is wrong and how to restore it (a private
+    snapshot absent from local_research_data/, or bytes that do not hash to their name);
+    a traceback around it only hides that (2026-11-28 reproduction audit).
+    """
+    from src.research.data_store import SnapshotError
+    try:
+        return main(domain_name=domain_name)
+    except SnapshotError as exc:
+        print("this run could not load its data:\n\n{}".format(exc), file=sys.stderr)
+        return 2
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(cli())
