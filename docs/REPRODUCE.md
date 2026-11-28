@@ -549,11 +549,13 @@ of the static 60/40 reference, net of costs, are committed with the trial ledger
 
 `tools/trial_ledger.py relative` judges recorded search trials against a recorded benchmark
 trial from the ledger alone: each member's active series, Hansen's SPA over all of them, and
-the active DSR of the best, with the prior search declared for the run:
+the active DSR of the best, charged for the prior search the run declared when its grid was
+frozen (read from its `run_open` row; `--prior N` overrides). For a family judged on another
+series (vol-matched, or with the sign reversed) it says so first:
 
 ```bash
 venv/bin/python tools/trial_ledger.py relative 'TR-20261006T005053Z-9336581d#0' \
-  TR-20261006T005054Z-9e4bbccf --prior 30
+  TR-20261006T005054Z-9e4bbccf
 ```
 
 <!-- tutorial: expected -->
@@ -562,6 +564,7 @@ benchmark   TR-20261006T005053Z-9336581d#0  (daily_alloc_reference.v1)
 members     27 trial(s) from 1 run(s), 4861 sessions 2007-06-08..2026-10-02
 best        TR-20261006T005054Z-9e4bbccf#13  active Sharpe +0.02  (dualmom {"lookback_months":6,"safe":"IEF"})
 SPA         family p 0.90 / 0.90 / 0.90 at mean blocks 20 / 63 / 126 sessions
+prior       30 (recorded in TR-20261006T005054Z-9e4bbccf's run_open)
 active DSR  0.0003  (SR0 0.81; N 39.0 = 9.0 effective + 30 declared prior + 0 unknown-result)
 ```
 
@@ -600,7 +603,7 @@ and its output is what the table shows. Two of the commands, checked on every te
 
 ```bash
 venv/bin/python tools/trial_ledger.py relative 'TR-20261006T041257Z-543c1d3b#0' \
-  TR-20261006T041259Z-586c5c02 --prior 3
+  TR-20261006T041259Z-586c5c02
 ```
 
 <!-- tutorial: expected -->
@@ -609,6 +612,7 @@ benchmark   TR-20261006T041257Z-543c1d3b#0  (crypto_trend_reference.v1)
 members     4 trial(s) from 1 run(s), 4035 sessions 2015-09-18..2026-10-04
 best        TR-20261006T041259Z-586c5c02#3  active Sharpe +0.83  (crypto_trend {"ma_days":365})
 SPA         family p 0.00 / 0.01 / 0.01 at mean blocks 20 / 63 / 126 sessions
+prior       3 (recorded in TR-20261006T041259Z-586c5c02's run_open)
 active DSR  0.9989  (SR0 0.07; N 6.0 = 3.0 effective + 3 declared prior + 0 unknown-result)
 ```
 
@@ -617,7 +621,7 @@ A registered hypothesis is judged on its registered point, not the family's best
 
 ```bash
 venv/bin/python tools/trial_ledger.py relative 'TR-20261006T012341Z-86834435#0' \
-  TR-20261006T012346Z-0af751b2 --prior 4 --candidate 'TR-20261006T012346Z-0af751b2#0'
+  TR-20261006T012346Z-0af751b2 --candidate 'TR-20261006T012346Z-0af751b2#0'
 ```
 
 <!-- tutorial: expected -->
@@ -626,6 +630,7 @@ benchmark   TR-20261006T012341Z-86834435#0  (cef_discount_reference.v1)
 members     6 trial(s) from 1 run(s), 5725 sessions 2003-12-31..2026-10-02
 candidate   TR-20261006T012346Z-0af751b2#0  active Sharpe +1.05  (cef_discount {"fraction":0.2,"signal":"level"})
 SPA         family p 0.00 / 0.00 / 0.00 at mean blocks 20 / 63 / 126 sessions; candidate p 0.0000 / 0.0000 / 0.0000
+prior       4 (recorded in TR-20261006T012346Z-0af751b2's run_open)
 active DSR  1.0000  (SR0 0.23; N 8.0 = 4.0 effective + 4 declared prior + 0 unknown-result)
 ```
 
@@ -671,7 +676,9 @@ term is zero, so SR0 is 0 whatever prior is declared, and the declared prior nev
 DSRs; the recorded DSRs were computed the same way. **Verified here:** every command re-run
 offline on 2026-11-28; output as tabled.
 
-The 25 commands (run any of them; each prints the four lines above):
+The 25 commands (run any of them). Each passes its prior explicitly. Omitting `--prior` reads the
+latest run's recorded value instead, which agrees for 24 of the 25 (checked 2026-11-28); for `F404708`
+the recorded verdict charged H404701's registered 4, while the tax-loss run itself declared 7:
 
 ```text
 # F404705

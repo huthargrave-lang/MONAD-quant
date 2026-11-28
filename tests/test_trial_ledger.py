@@ -542,6 +542,18 @@ class RelativeAgainstABenchmarkTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("not a member", out)
 
+    def test_the_prior_each_run_declared_is_read_from_the_ledger(self):
+        code, out = self._run(self.BENCHMARK, self.SEARCH)
+        self.assertEqual(code, 0, out)
+        self.assertIn("prior       30 (recorded in TR-20261006T005054Z-9e4bbccf's run_open)", out)
+        self.assertIn("N 39.0 = 9.0 effective + 30 declared prior", out)
+
+    def test_a_family_judged_on_another_series_is_flagged(self):
+        """levered_trend is judged on the vol-matched series: plain active figures are not its verdict."""
+        code, out = self._run("TR-20261008T152822Z-80310298#0", "TR-20261008T152830Z-b81f40c2")
+        self.assertEqual(code, 0, out)
+        self.assertIn("judged on the vol_matched series", out)
+
     def test_an_unknown_benchmark_is_refused(self):
         code, out = self._run("TR-nothing#0", self.SEARCH)
         self.assertEqual(code, 1)

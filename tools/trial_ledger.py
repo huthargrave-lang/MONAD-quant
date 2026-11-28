@@ -120,6 +120,25 @@ def _member_label(rec) -> str:
     return json.dumps(p, sort_keys=True, separators=(",", ":"))[:80]
 
 
+def _verdict_series(reference_family: str) -> str:
+    """'' when the benchmark's domain is judged on the plain active series (the default),
+    else what it is judged on, e.g. '-vol_matched' (src/research/daily_domains.py)."""
+    try:
+        from src.research.daily_domains import DOMAINS
+        from src.research.daily_trials import family_name
+    except ImportError:
+        return ""
+    for name, domain in DOMAINS.items():
+        try:
+            if family_name(name, reference=True) != reference_family:
+                continue
+        except KeyError:
+            continue
+        if (domain.primary, domain.sign) != ("active", 1):
+            return ("-" if domain.sign < 0 else "") + domain.primary
+    return ""
+
+
 def cmd_relative(args) -> int:
     """Judge recorded search trials against a recorded benchmark trial from the ledger alone.
 
@@ -174,6 +193,21 @@ def cmd_relative(args) -> int:
     if not active:
         print("REFUSED: no member has a committed return series")
         return 1
+    prior, prior_note = args.prior, "given"
+    if prior is None:
+        # The prior search each run declared when its grid was frozen, from its run_open row.
+        declared = {}
+        for run_id in sorted({by_key[k].run_id for k in active}):
+            with open(trials.LEDGER_DIR / f"{run_id}.jsonl", encoding="utf-8") as fh:
+                ctx = (json.loads(fh.readline()).get("context") or {})
+            if isinstance(ctx.get("prior_search_trials"), int):
+                declared[run_id] = ctx["prior_search_trials"]
+        if declared:
+            latest = max(declared)
+            prior, prior_note = declared[latest], f"recorded in {latest}'s run_open"
+        else:
+            prior, prior_note = 0, "none recorded in these runs and none given (--prior)"
+    verdict_series = _verdict_series(ref.family)
     sharpe = {k: stats.annualized_sharpe(a) for k, a in active.items()}
     best = max(sharpe, key=sharpe.get)
     if args.candidate:
@@ -183,6 +217,10 @@ def cmd_relative(args) -> int:
         best = args.candidate
     runs = sorted({by_key[k].run_id for k in active})
     print(f"benchmark   {ref.key}  ({ref.family})")
+    if verdict_series:
+        print(f"NOTE        this family is judged on the {verdict_series} series "
+              f"(src/research/daily_domains.py); the figures below are the plain active series, "
+              f"not its verdict")
     print(f"members     {len(active)} trial(s) from {len(runs)} run(s), {len(bench)} sessions "
           f"{bench.index[0]:%Y-%m-%d}..{bench.index[-1]:%Y-%m-%d}"
           + (f"; {len(missing)} without a committed series left out" if missing else ""))
@@ -197,7 +235,8 @@ def cmd_relative(args) -> int:
           + " at mean blocks " + " / ".join(str(t["mean_block"]) for t in spa) + " sessions"
           + ("; candidate p " + " / ".join(f"{t['candidate_pvalue']:.4f}" for t in spa)
              if args.candidate else ""))
-    d = stats.deflate_active(active, best, calendar=bench.index, prior_trials=args.prior,
+    print(f"prior       {prior} ({prior_note})")
+    d = stats.deflate_active(active, best, calendar=bench.index, prior_trials=prior,
                              unknown_specs=len(unknown))
     print(f"active DSR  {d.dsr:.4f}  (SR0 {d.sr0_ann:.2f}; N {d.n_trials:.1f} = {d.n_effective:.1f} "
           f"effective + {d.prior_trials} declared prior + {d.unknown_specs} unknown-result)")
@@ -229,8 +268,9 @@ def main(argv=None) -> int:
                          "benchmark trial: active Sharpe, familywise SPA, active DSR")
     re_.add_argument("reference", help="the benchmark trial, <run_id>#<trial>")
     re_.add_argument("members", nargs="+", help="search runs (every ok trial) or single trials")
-    re_.add_argument("--prior", type=int, default=0,
-                     help="prior search declared for this family (added to the DSR's N)")
+    re_.add_argument("--prior", type=int, default=None,
+                     help="prior search to add to the DSR's N (default: what the runs' run_open "
+                          "rows declared, prior_search_trials)")
     re_.add_argument("--all", action="store_true", help="also list every member's active Sharpe")
     re_.add_argument("--candidate", metavar="RUN#TRIAL",
                      help="judge this member (a registered hypothesis) instead of the best one")
