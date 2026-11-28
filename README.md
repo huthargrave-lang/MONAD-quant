@@ -62,7 +62,7 @@ says what each command needs and what a run shows.
 | Layer | What it is | Where |
 |---|---|---|
 | **Evidence graph** | 600+ typed nodes — Findings, Hypotheses, Experiments, Decisions — linked by `evidenced_by` / `supersedes` / `contradicts` edges. Claims are never deleted, only superseded with a tombstone, and CI forbids a current decision from resting on a retracted finding. | [`RESEARCH_WEB.md`](RESEARCH_WEB.md), [`SCHEMA.md`](SCHEMA.md) |
-| **Research compendium** | 200+ study writeups, each a standalone document with its status, nodes, and reproduce command, most backed by a committed deterministic tool. What each command needs — committed fixtures, a live public fetch, or a private snapshot — and what a run shows is in the [reproduction index](docs/REPRODUCE.md). | [`docs/research/`](docs/research/README.md) |
+| **Research compendium** | 194 study writeups, each a standalone document with its status and nodes, most backed by a committed tool; 54 carry an inline reproduce command, and the reproduction index classifies all of them. What each command needs — committed fixtures, a live public fetch, or a private snapshot — and what a run shows is in the [reproduction index](docs/REPRODUCE.md). | [`docs/research/`](docs/research/README.md) |
 | **Research governance** | Pre-registration (`tools/prereg.py`), a hash-chained trial ledger that records every backtest attempted — losers included — and deflates results by it (`tools/trial_ledger.py`), objections (`tools/refute.py`), an admission gate that is the only way a hypothesis becomes an edge (`tools/admit.py`), and frozen forward watches with a multiplicity charge. | [`docs/research/prereg/`](docs/research/prereg/README.md), [`trials/`](docs/research/trials/README.md), [`forward_watch/`](docs/research/forward_watch/policy/route.json), [`DAILY_STRATEGIES.md`](docs/research/DAILY_STRATEGIES.md) |
 | **Context Kit** | A stdlib-only, portable knowledge layer over code ∪ ideas: routing, provenance (`why`), blast radius (`impact`), edit fences, drift and staleness detectors, and an interactive 3D map served read-only. | [`CONTEXT_KIT.md`](CONTEXT_KIT.md), [`tools/ctx.py`](tools/ctx.py) |
 | **Public research surfaces** | A static site (research-web browser, 500+ node views, context map, stock screener with authored lenses, daily news-tone ledger) that publishes only what the repository owns. | [site](https://huthargrave-lang.github.io/MONAD-quant/), [`tools/export_pages.py`](tools/export_pages.py), [`docs/TONE_LEDGER.md`](docs/TONE_LEDGER.md) |
@@ -392,7 +392,7 @@ MONAD-quant/
 │   ├── LESSONS.md           <- What the base learned that transfers (14 lessons, fact-checked)
 │   ├── METHODS.md           <- Paper-style methods: data contracts, execution model, bootstrap, DSR/SPA, gates, forward route
 │   ├── GLOSSARY.md          <- The vocabulary, each term pointing at its defining file
-│   ├── research/            <- 200+ study writeups, the compendium index, and governance:
+│   ├── research/            <- 194 study writeups, the compendium index, and governance:
 │   │   ├── README.md        <-   program map + the active-vs-static / execution-risk record
 │   │   ├── data/            <-   content-addressed frozen datasets (rights-aware)
 │   │   ├── prereg/          <-   frozen pre-registrations, one per hypothesis

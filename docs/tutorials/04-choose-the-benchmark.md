@@ -7,8 +7,10 @@ return series committed with this base's trial ledger.*
 drawdown is less than half the 60/40's, and judge it three ways: against zero, against the 60/40
 session by session, and against the whole search it came from. You will also find out which
 episodes its drawdown advantage rests on. Step 1 reads the metrics recorded with each trial;
-steps 3 to 5 recompute from the committed return series, every figure `F404704` states comes
-back as recorded, and step 3 adds statistics the record does not give.
+steps 3 to 5 recompute from the committed return series, and every verdict statistic `F404704`
+states (the best active Sharpe, the SPA p-values, the active DSR and the vol-matched diagnostic)
+comes back as recorded. Step 3 adds statistics the record does not give; the look-ahead check
+the record also reports needs the private snapshot.
 **You need:** the research environment (`python3 -m venv venv && venv/bin/pip install -r
 requirements.txt -r requirements-dev.txt`; the statistics use numpy and pandas). No network after
 that install, no keys. Everything you write goes to a scratch directory.
@@ -279,8 +281,10 @@ filter's volatility**, with the rest in cash, would have done as well. That is t
 **vol-matched active series**, `allocation_stats.vol_matched_active(strategy, reference, cash)`,
 whose mean is positive exactly when the strategy's Sharpe beats the reference's. `F404704`
 reports it as a disclosed diagnostic, chosen after seeing the results, not as one of the tests
-frozen with the grid. Later protocols declare it before they run
-([`DAILY_STRATEGIES.md`](../research/DAILY_STRATEGIES.md), "Guards added along the way").
+frozen with the grid. Later protocols declare it before they run, for example
+[the levered-trend protocol](../research/LEVERED_TREND_PROTOCOL.md) ("Verdict, stated in advance")
+and the `primary="vol_matched"` domains in
+[`src/research/daily_domains.py`](../../src/research/daily_domains.py).
 
 It needs the cash leg, which is not committed on its own: the full report
 (`tools/daily_search.py --report-only --snapshot <sha>`) stops at its input check, exit 2, because

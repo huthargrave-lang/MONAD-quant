@@ -191,5 +191,6 @@ entry points: fifteen more ended in a raw traceback, and one reported success on
   its committed artifact by default. It now refuses an empty panel before writing (exit 2).
 
 `fail_cleanly` no longer calls a missing input "no usable price data". The guard test now runs
-each of these with every path it could read or write under a fresh temporary directory, and
+each of these with every path it could write, and the caches it could read, under a fresh
+temporary directory (cases that read the private store are skipped where it holds data), and
 checks that nothing was written and the checkout is unchanged.

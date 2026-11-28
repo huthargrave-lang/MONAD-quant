@@ -53,7 +53,7 @@ hypothesis ──> frozen protocol ──> pre-registration ──> counted tria
    host), or an exact private snapshot (name the `DS-`/`CEFNAV-` sha) — and what it prints when
    that input is missing. A command that only works with data a reader cannot get is a record
    of the run, not a reproduction recipe; say so. Fold forced corrections into the tool, not
-   into a caveat paragraph. Then classify the writeup in [`docs/REPRODUCE.md`](docs/REPRODUCE.md): appendix A if it has a Reproduce line, appendix B otherwise (`tests/test_tutorials.py` fails on a writeup it does not find).
+   into a caveat paragraph. Then classify the writeup in [`docs/REPRODUCE.md`](docs/REPRODUCE.md): in an entry, in appendix A if its header has an inline Reproduce command, or in appendix B (`tests/test_tutorials.py` fails on a writeup it does not find).
 6. **Capture the finding**: `tools/note.py add --kind F ... --link <H>:supports --commit`. If it
    overturns an existing node, `tools/note.py supersede <OLD> --by <NEW> --reason <code>`;
    `ctx web --lint` must stay clean.
