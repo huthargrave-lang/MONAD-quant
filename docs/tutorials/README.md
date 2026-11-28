@@ -1,0 +1,36 @@
+# Tutorials
+
+Runnable walkthroughs for an outside researcher's first visit. Each one starts from a clean
+checkout, uses only inputs committed to the repository, writes only to a disposable directory,
+and ends with what you can reuse elsewhere and what the study does *not* establish.
+
+| # | Tutorial | Problem it solves | Needs | Time |
+|---|---|---|---|---|
+| 1 | [A revised index announcement, and the stock that stopped trading](01-index-revision-to-corporate-action.md) | Point-in-time event data: keep a backtest from knowing an index change before it was published, and label a deleted stock by what holders actually received (cash, successor shares, nothing) instead of dropping it | Python 3.11+, no packages, offline | ~10 min |
+
+**Each tutorial is a test.** `tests/test_tutorials.py` runs every command block with
+[`tools/tutorial_check.py`](../../tools/tutorial_check.py) and fails if a command errors, an
+output differs from the expected block printed beneath it, or the run leaves the checkout
+modified. Check one yourself:
+
+```bash
+python3 tools/tutorial_check.py docs/tutorials/01-index-revision-to-corporate-action.md
+```
+
+**What "reproduce" means here.** A tutorial demonstrates a method on committed fixtures; it is
+not a fresh replay of an empirical result.
+
+## Writing a tutorial
+
+- Name it `NN-short-slug.md` so the checker and the test find it.
+- Put every command in a ```` ```bash ```` block, run from the repository root. Blocks run in
+  order in one shell, so a variable set early (`WORK="$(mktemp -d)"`) is visible later.
+- Put the expected stdout in a ```` ```text ```` block directly after, preceded by the HTML
+  comment `<!-- tutorial: expected -->`. A line that is exactly `...` matches any number of
+  lines; `...` inside a line matches any text on that line. Pin at least three outputs.
+- Precede a block that must not run in the check (cloning the repository, a server, anything
+  that needs the network or credentials) with `<!-- tutorial: skip -->`, and say in the prose
+  what it needs.
+- Label any synthetic or placeholder input as such where it appears. Cite every figure to a
+  committed file or a research-web node (`python3 tools/ctx.py web <ID>`).
+- Add a row to the table above.

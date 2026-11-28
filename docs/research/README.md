@@ -20,7 +20,10 @@ execution-risk sequel; the newer programs are indexed here and recorded in their
 | Screener, lenses, tone | `SCREENER_*`, `AI_SHADOW_DEBT_LENS_2026.md`, `OFF_BALANCE_SHEET_DEBT_QUANT_2026.md`, `SOVEREIGN_LEDGER_*`, [`../TONE_LEDGER.md`](../TONE_LEDGER.md) | Live on the public site; vendor data kept local |
 | Epistemics of the corpus | `EPI00_*`, `NUM00_*`, `REPRO00_*`, `CTX_*`, `CONFIG_*`/`COLUMN_*` censuses, `F*_*` provenance re-derivations, `reeval/`, `DEFLATION_RULE_QUESTION.md` | Audited and guarded; open questions marked for decision debate |
 
-**For an outside reader:** the transferable results are distilled in [`../LESSONS.md`](../LESSONS.md),
+**For an outside reader:** start with a runnable example —
+[tutorial 1](../tutorials/01-index-revision-to-corporate-action.md) rebuilds the point-in-time
+states of a revised Nasdaq-100 announcement from committed fixtures (IX-01) and resolves the
+deleted stock's cash outcome (CA-00), offline, in about ten minutes. The transferable results are distilled in [`../LESSONS.md`](../LESSONS.md),
 the methods behind every study in [`../METHODS.md`](../METHODS.md), and the vocabulary in
 [`../GLOSSARY.md`](../GLOSSARY.md); all three were written from the committed sources and
 fact-checked by an independent pass (records under [`reviews/2026-10-30-doc-factchecks/`](reviews/2026-10-30-doc-factchecks/README.md)).

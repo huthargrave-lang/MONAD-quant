@@ -15,10 +15,22 @@
 > long-only mean-reversion trading engine ships with it as the **reference test bench** the
 > methodology was built on and proven against.
 >
-> **Start here:** [`docs/LESSONS.md`](docs/LESSONS.md) (what transfers, fact-checked) · [`docs/METHODS.md`](docs/METHODS.md) (how results are made) · [`docs/GLOSSARY.md`](docs/GLOSSARY.md) · [`VISION.md`](VISION.md) (direction) · [`docs/DIRECTIONS.md`](docs/DIRECTIONS.md) (ranked next steps and program focus) · [research compendium](docs/research/README.md) ·
+> **Start here:** [tutorial 1](docs/tutorials/01-index-revision-to-corporate-action.md) (runnable, offline, ten minutes) · [`docs/LESSONS.md`](docs/LESSONS.md) (what transfers, fact-checked) · [`docs/METHODS.md`](docs/METHODS.md) (how results are made) · [`docs/GLOSSARY.md`](docs/GLOSSARY.md) · [`VISION.md`](VISION.md) (direction) · [`docs/DIRECTIONS.md`](docs/DIRECTIONS.md) (ranked next steps and program focus) · [research compendium](docs/research/README.md) ·
 > [`SCHEMA.md`](SCHEMA.md) (graph model) · [`CONTRIBUTING.md`](CONTRIBUTING.md) (how a study gets made) ·
 > [`AGENT_INDEX.md`](AGENT_INDEX.md) (agent entry point) · [research site](https://huthargrave-lang.github.io/MONAD-quant/) ·
 > [`docs/REFERENCE_ENGINE.md`](docs/REFERENCE_ENGINE.md) (the test-bench engine)
+
+---
+
+## Try it in ten minutes
+
+**[Tutorial 1 — A revised index announcement, and the stock that stopped trading](docs/tutorials/01-index-revision-to-corporate-action.md).**
+Rebuild what was knowable on each day of the December 2023 Nasdaq-100 reconstitution — twelve
+changes as of Nasdaq's first release, fourteen after its update added TTWO and removed SGEN —
+then follow Seagen into the corporate-action outcome lab and resolve what its holders actually
+received ($229 cash per share) instead of treating the vanished ticker as a return. Python 3.11+,
+no packages, no network, no keys; every command and output is checked by
+`tests/test_tutorials.py`. More in [`docs/tutorials/`](docs/tutorials/README.md).
 
 ---
 

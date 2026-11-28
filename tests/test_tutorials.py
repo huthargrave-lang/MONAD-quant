@@ -1,0 +1,220 @@
+"""Tutorials are executable: every command block runs and prints what the prose says.
+
+`docs/tutorials/` is the first thing an outside researcher is pointed at, so a tutorial whose
+commands have drifted from the tools is worse than none — it fails on the reader's first visit.
+`tools/tutorial_check.py` runs each tutorial's ```bash blocks in order in one shell at the
+repository root and compares them with the ```text blocks marked `<!-- tutorial: expected -->`.
+
+The tests below run every tutorial, then show the checker is not vacuous: wrong output, a
+command that writes into the checkout, a skipped block, and a tutorial with nothing to compare
+are each handled the way the docstring of the tool promises. The last group keeps the tutorials
+reachable from the two front doors (README.md and the research compendium).
+"""
+import io
+import subprocess
+import sys
+import tempfile
+import textwrap
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+import tutorial_check  # noqa: E402
+
+TUTORIALS = sorted((ROOT / "docs" / "tutorials").glob(tutorial_check.TUTORIAL_GLOB))
+
+
+def _quiet_check(path, root=ROOT):
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        ok = tutorial_check.check(path, root=root)
+    return ok, buf.getvalue()
+
+
+def _write(tmp, name, text):
+    path = Path(tmp) / name
+    path.write_text(textwrap.dedent(text).lstrip("\n"), encoding="utf-8")
+    return path
+
+
+class EveryTutorialRunsTests(unittest.TestCase):
+    def test_there_is_at_least_one_tutorial(self):
+        self.assertTrue(TUTORIALS, "docs/tutorials/ holds no NN-*.md tutorial")
+
+    def test_each_tutorial_runs_and_matches_its_expected_output(self):
+        for path in TUTORIALS:
+            with self.subTest(tutorial=path.name):
+                ok, report = _quiet_check(path)
+                self.assertTrue(ok, report)
+
+    def test_each_tutorial_compares_real_output(self):
+        for path in TUTORIALS:
+            with self.subTest(tutorial=path.name):
+                tutorial = tutorial_check.parse(path)
+                compared = [b for b in tutorial.runnable if b.expected is not None]
+                self.assertGreaterEqual(len(compared), 3,
+                                        "a tutorial should pin at least three outputs")
+
+
+class TheCheckerIsNotVacuousTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        subprocess.run(["git", "init", "-q", self.tmp], check=True)
+
+    def test_wrong_expected_output_fails(self):
+        path = _write(self.tmp, "t.md", """
+            ```bash
+            echo 12
+            ```
+
+            <!-- tutorial: expected -->
+            ```text
+            14
+            ```
+        """)
+        ok, report = _quiet_check(path, root=Path(self.tmp))
+        self.assertFalse(ok)
+        self.assertIn("does not match", report)
+
+    def test_a_failing_command_fails_and_stops_the_run(self):
+        path = _write(self.tmp, "t.md", """
+            ```bash
+            echo before
+            false
+            ```
+
+            <!-- tutorial: expected -->
+            ```text
+            before
+            ```
+
+            ```bash
+            echo never
+            ```
+        """)
+        ok, report = _quiet_check(path, root=Path(self.tmp))
+        self.assertFalse(ok)
+        self.assertIn("exited 1", report)
+        self.assertIn("not reached", report)
+
+    def test_writing_into_the_checkout_fails(self):
+        path = _write(self.tmp, "t.md", """
+            ```bash
+            touch left-behind.txt && echo done
+            ```
+
+            <!-- tutorial: expected -->
+            ```text
+            done
+            ```
+        """)
+        ok, report = _quiet_check(path, root=Path(self.tmp))
+        self.assertFalse(ok)
+        self.assertIn("changed the checkout", report)
+
+    def test_skipped_blocks_are_not_run(self):
+        path = _write(self.tmp, "t.md", """
+            <!-- tutorial: skip -->
+            ```bash
+            exit 7
+            ```
+
+            ```bash
+            echo ran
+            ```
+
+            <!-- tutorial: expected -->
+            ```text
+            ran
+            ```
+        """)
+        ok, report = _quiet_check(path, root=Path(self.tmp))
+        self.assertTrue(ok, report)
+
+    def test_state_carries_from_block_to_block(self):
+        path = _write(self.tmp, "t.md", """
+            ```bash
+            VALUE=forty-two
+            ```
+
+            ```bash
+            echo "$VALUE"
+            ```
+
+            <!-- tutorial: expected -->
+            ```text
+            forty-two
+            ```
+        """)
+        ok, report = _quiet_check(path, root=Path(self.tmp))
+        self.assertTrue(ok, report)
+
+    def test_a_tutorial_with_nothing_to_compare_fails(self):
+        path = _write(self.tmp, "t.md", """
+            ```bash
+            echo hello
+            ```
+        """)
+        ok, report = _quiet_check(path, root=Path(self.tmp))
+        self.assertFalse(ok)
+        self.assertIn("vacuous", report)
+
+    def test_an_expected_block_without_a_command_is_rejected(self):
+        path = _write(self.tmp, "t.md", """
+            <!-- tutorial: expected -->
+            ```text
+            orphan
+            ```
+        """)
+        with self.assertRaises(ValueError):
+            tutorial_check.parse(path)
+
+
+class WildcardSemanticsTests(unittest.TestCase):
+    def test_the_whole_output_must_match(self):
+        self.assertTrue(tutorial_check.matches("a\nb\n", "a\nb\n"))
+        self.assertFalse(tutorial_check.matches("a\n", "a\nb\n"))
+        self.assertFalse(tutorial_check.matches("a\nb\n", "a\n"))
+
+    def test_a_dots_line_spans_any_number_of_lines(self):
+        self.assertTrue(tutorial_check.matches("a\n...\nz\n", "a\nz\n"))
+        self.assertTrue(tutorial_check.matches("a\n...\nz\n", "a\nb\nc\nz\n"))
+        self.assertFalse(tutorial_check.matches("a\n...\nz\n", "a\nb\n"))
+
+    def test_inline_dots_span_text_within_one_line(self):
+        self.assertTrue(tutorial_check.matches(".../events.sqlite3\n", "/tmp/x/events.sqlite3\n"))
+        self.assertFalse(tutorial_check.matches(".../events.sqlite3\n", "/tmp/x/other.db\n"))
+        self.assertFalse(tutorial_check.matches("a...b\n", "a\nb\n"))
+
+    def test_trailing_whitespace_is_ignored_but_content_is_not(self):
+        self.assertTrue(tutorial_check.matches("x\n", "x   \n"))
+        self.assertFalse(tutorial_check.matches("x\n", "y\n"))
+
+
+class TutorialsAreReachableTests(unittest.TestCase):
+    def test_the_index_lists_every_tutorial(self):
+        index = (ROOT / "docs" / "tutorials" / "README.md").read_text(encoding="utf-8")
+        for path in TUTORIALS:
+            with self.subTest(tutorial=path.name):
+                self.assertIn(path.name, index)
+
+    def test_readme_and_compendium_link_the_first_tutorial(self):
+        first = TUTORIALS[0].name
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        compendium = (ROOT / "docs" / "research" / "README.md").read_text(encoding="utf-8")
+        self.assertIn("docs/tutorials/" + first, readme)
+        self.assertIn("../tutorials/" + first, compendium)
+
+    def test_the_readme_links_it_near_the_top(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        position = readme.find("docs/tutorials/")
+        self.assertNotEqual(position, -1)
+        self.assertLess(position, readme.find("## What is in the base"),
+                        "the tutorial link should sit in the README's opening, not deep in it")
+
+
+if __name__ == "__main__":
+    unittest.main()
