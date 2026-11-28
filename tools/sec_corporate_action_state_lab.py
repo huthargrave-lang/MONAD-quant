@@ -777,8 +777,24 @@ def _parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _require_built(db: Path, tool: str) -> bool:
+    """A read command pointed at a database that was never built: say how to build it.
+
+    Without this, sqlite3 raised "unable to open database file" from deep inside a query,
+    which reads like a defect rather than a missing first step (2026-11-28 audit).
+    """
+    if db.exists():
+        return True
+    print("no database at {}: build it first with\n    python3 tools/{} build --db {}".format(
+        db, tool, db), file=sys.stderr)
+    return False
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     args = _parser().parse_args(argv)
+    if args.command in ("summary", "html") and args.db is not None and not _require_built(
+            args.db, "sec_corporate_action_state_lab.py"):
+        return 2
     if args.command == "build":
         path = build_database(args.db, args.fixture)
         print(json.dumps({"database": str(path), **fixture_summary(load_fixture(args.fixture))}, indent=2))

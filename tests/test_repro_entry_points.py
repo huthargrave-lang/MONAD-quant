@@ -342,5 +342,28 @@ class CtxQuietOnAClosedPipeTests(unittest.TestCase):
         self.assertNotIn("Traceback", proc.stderr)
 
 
+class ReadCommandsAskForTheBuildFirstTests(unittest.TestCase):
+    """The fixture labs' read commands, pointed at a database never built, say how to build it.
+
+    Before 2026-11-28 they died inside sqlite3 with "unable to open database file".
+    """
+
+    def test_each_read_command_exits_2_with_the_build_command(self):
+        cases = (("research_event_ledger.py", ["as-of"]),
+                 ("corporate_action_outcome_lab.py", ["summary"]),
+                 ("sec_corporate_action_state_lab.py", ["html"]))
+        with tempfile.TemporaryDirectory() as tmp:
+            absent = os.path.join(tmp, "never-built.sqlite3")
+            for script, args in cases:
+                with self.subTest(script=script):
+                    proc = subprocess.run(
+                        [sys.executable, str(TOOLS / script)] + args + ["--db", absent],
+                        cwd=ROOT, capture_output=True, text=True, timeout=60)
+                    self.assertEqual(proc.returncode, 2, proc.stderr[-800:])
+                    self.assertIn("build it first", proc.stderr)
+                    self.assertIn("tools/{} build --db".format(script), proc.stderr)
+                    self.assertNotIn("Traceback", proc.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

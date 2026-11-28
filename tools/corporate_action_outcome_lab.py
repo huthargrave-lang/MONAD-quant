@@ -999,6 +999,19 @@ def _fixture_action(
     raise KeyError(logical_action_id)
 
 
+def _require_built(db: Path, tool: str) -> bool:
+    """A read command pointed at a database that was never built: say how to build it.
+
+    Without this, sqlite3 raised "unable to open database file" from deep inside a query,
+    which reads like a defect rather than a missing first step (2026-11-28 audit).
+    """
+    if db.exists():
+        return True
+    print("no database at {}: build it first with\n    python3 tools/{} build --db {}".format(
+        db, tool, db), file=sys.stderr)
+    return False
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -1035,6 +1048,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     page.add_argument("--id")
 
     args = parser.parse_args(argv)
+    if args.command in ("summary", "html") and not _require_built(
+            args.db, "corporate_action_outcome_lab.py"):
+        return 2
     if args.command == "build":
         path = build_database(args.db, args.fixture)
         print(path)

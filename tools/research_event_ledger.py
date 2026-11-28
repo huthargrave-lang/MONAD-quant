@@ -724,6 +724,19 @@ def _json_print(value: object) -> None:
     print(json.dumps(value, indent=2, sort_keys=True))
 
 
+def _require_built(db: Path, tool: str) -> bool:
+    """A read command pointed at a database that was never built: say how to build it.
+
+    Without this, sqlite3 raised "unable to open database file" from deep inside a query,
+    which reads like a defect rather than a missing first step (2026-11-28 audit).
+    """
+    if db.exists():
+        return True
+    print("no database at {}: build it first with\n    python3 tools/{} build --db {}".format(
+        db, tool, db), file=sys.stderr)
+    return False
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -741,6 +754,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         if name in {"as-of", "html"}:
             cmd.add_argument("--revision")
     args = parser.parse_args(argv)
+    if args.command != "build" and not _require_built(args.db, "research_event_ledger.py"):
+        return 2
 
     if args.command == "build":
         fixtures = args.fixture or [DEFAULT_FIXTURE]
