@@ -130,6 +130,19 @@ class TheReproductionIndexRunsTests(unittest.TestCase):
                    if "research/{}".format(doc.name) not in index]
         self.assertEqual(missing, [], "writeups docs/REPRODUCE.md does not classify: {}".format(missing))
 
+    def test_every_private_data_set_is_mapped_to_what_it_unlocks(self):
+        """The 'What each private data set unlocks' table must list every private data set the
+        inventory knows, so a reader holding one can find what it re-runs."""
+        import re
+        out = subprocess.run([sys.executable, str(ROOT / "tools" / "data_inventory.py")],
+                             cwd=ROOT, capture_output=True, text=True).stdout
+        private = re.findall(r"^(\w+)\s+([0-9a-f]{12})\s+\S+ MB\s+private", out, re.M)
+        self.assertGreaterEqual(len(private), 25, out[-500:])
+        index = self.INDEX.read_text(encoding="utf-8")
+        missing = ["{}-{}".format(kind, sha[:8]) for kind, sha in private
+                   if "`{}-{}`".format(kind, sha[:8]) not in index]
+        self.assertEqual(missing, [], "private data sets the index does not map: {}".format(missing))
+
     def test_every_skipped_block_says_what_it_needs(self):
         """A block the check does not run must tell the reader why, in the visible text."""
         for block in tutorial_check.parse(self.INDEX).blocks:

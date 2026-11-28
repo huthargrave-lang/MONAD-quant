@@ -73,6 +73,55 @@ bytes without a redistribution right sit in the public tree (`tests/test_private
 asserts it). `python3 tools/data_inventory.py verify` checks every present file against its
 name; on a clean clone it lists each absent private file with its restore command and exits 1.
 
+### What each private data set unlocks
+
+If a collaborator gives you an export of the private store (`tools/data_inventory.py import
+<archive>`), this is what each data set lets you re-run. Each row was built from the data set's
+committed manifest (source, size, window), the trial ledger (the counted trials that cite its
+sha, the families they belong to, and how many of those trials have a return series committed
+that loads and verifies), and a search of the research web and the writeups for its sha prefix.
+
+**Without the data set**, the families' return series are still committed with the ledger, so
+their relative statistics (the active series, the familywise SPA test, the active DSR) can be
+recomputed from them alone; a verdict on the vol-matched series also needs the cash leg, which
+a family yields only if one of its rules sits in cash (tutorial 4 step 5). That is verified for
+`daily_alloc` (tutorial 4, R21); for the other families the series are present and load, but no
+one has yet recomputed their verdicts here.
+
+| Data set | Source | Size, window | Trials (series committed) | Counted families | Research-web nodes | Writeups naming it |
+|---|---|---|---|---|---|---|
+| `DS-32c992fb` | Yahoo | 13 series, 2003–2026 | 44 (44) | `daily_alloc`, `daily_alloc_reference` | `F404704`, `F404707`, `F404711`, `F404712`, `F404716` | [`CREDIT_SLEEVE_MIX_PROTOCOL`](research/CREDIT_SLEEVE_MIX_PROTOCOL.md), [`MINER_TILT_PREPERIOD`](research/MINER_TILT_PREPERIOD.md), [`SLEEVE_BREAK_EVEN_PROTOCOL`](research/SLEEVE_BREAK_EVEN_PROTOCOL.md) |
+| `CEFNAV-fd7099e2` | CEFConnect/Morningstar | 360 funds, — | 43 (42) | `cef_discount`, `cef_discount_reference`, `forward_watch.H366201`, `metal_trust_discount`, `metal_trust_discount_reference` | `F404706`, `F404708`, `F404715`, `H366201`, `H404701`, `H404702` | [`BETA_TIMING_CONTROL_PROTOCOL`](research/BETA_TIMING_CONTROL_PROTOCOL.md), [`CEF_ETF_TILT_PROTOCOL`](research/CEF_ETF_TILT_PROTOCOL.md), [`DATA_REDISTRIBUTION_AUDIT`](research/DATA_REDISTRIBUTION_AUDIT.md), [`H404702_PREPERIOD_TEST`](research/H404702_PREPERIOD_TEST.md), [`METAL_TRUST_DISCOUNT_PROTOCOL`](research/METAL_TRUST_DISCOUNT_PROTOCOL.md), [`METAL_TRUST_FORWARD_WATCH`](research/METAL_TRUST_FORWARD_WATCH.md) |
+| `DS-c6ac870a` | CEFConnect/Morningstar, Yahoo | 184 series, 2006–2026 | 38 (37) | `cef_etf_tilt`, `cef_etf_tilt_lag`, `cef_etf_tilt_lag_reference`, `cef_etf_tilt_reference`, `cef_etf_tilt_staged`, `cef_etf_tilt_staged_reference` | — | [`BETA_TIMING_CONTROL_PROTOCOL`](research/BETA_TIMING_CONTROL_PROTOCOL.md), [`CEF_ETF_TILT_PROTOCOL`](research/CEF_ETF_TILT_PROTOCOL.md), [`CREDIT_SLEEVE_MIX_PROTOCOL`](research/CREDIT_SLEEVE_MIX_PROTOCOL.md) |
+| `DS-18cef162` | CEFConnect/Morningstar, Yahoo | 333 series, 2003–2026 | 31 (31) | `cef_discount`, `cef_discount_reference` | `F404706`, `F404708`, `F404715`, `H404701`, `H404702` | [`BETA_TIMING_CONTROL_PROTOCOL`](research/BETA_TIMING_CONTROL_PROTOCOL.md), [`DATA_REDISTRIBUTION_AUDIT`](research/DATA_REDISTRIBUTION_AUDIT.md), [`H404702_CAPACITY`](research/H404702_CAPACITY.md), [`MINER_TILT_PREPERIOD`](research/MINER_TILT_PREPERIOD.md), [`SLEEVE_BREAK_EVEN_PROTOCOL`](research/SLEEVE_BREAK_EVEN_PROTOCOL.md) |
+| `DS-27a25f68` | Yahoo | 12 series, 2006–2026 | 18 (18) | `beta_pair_product`, `beta_pair_product_reference`, `lottery_product_long`, `lottery_product_long_reference`, `lottery_product_recent`, `lottery_product_recent_reference`, `momentum_product_long`, `momentum_product_long_reference`, `momentum_product_recent`, `momentum_product_recent_reference` | — | [`RISKY_PICKS_PROTOCOL`](research/RISKY_PICKS_PROTOCOL.md) |
+| `DS-d038fe35` | Yahoo | 160 series, 2011–2026 | 11 (11) | `spinoff_drift`, `spinoff_drift_reference` | — | [`DATA_REDISTRIBUTION_AUDIT`](research/DATA_REDISTRIBUTION_AUDIT.md), [`SPINOFF_PROTOCOL`](research/SPINOFF_PROTOCOL.md) |
+| `DS-0205b226` | Yahoo | 1793 series, 2020–2026 | 8 (8) | `earnings_premium`, `earnings_premium_reference`, `insider_cluster`, `insider_cluster_reference` | `F404719` | [`DATA_REDISTRIBUTION_AUDIT`](research/DATA_REDISTRIBUTION_AUDIT.md), [`EARNINGS_PREMIUM_PROTOCOL`](research/EARNINGS_PREMIUM_PROTOCOL.md) |
+| `DS-33bafcfd` | Yahoo | 6 series, 2015–2026 | 8 (8) | `gold_silver_ratio`, `gold_silver_ratio_reference`, `junior_miner_ratio`, `junior_miner_ratio_reference`, `placebo_ratio`, `placebo_ratio_reference`, `silver_miner_ratio`, `silver_miner_ratio_reference` | — | [`MINER_TILT_REPLICATION`](research/MINER_TILT_REPLICATION.md) |
+| `DS-6edd69e3` | Yahoo | 5 series, 2009–2026 | 7 (6) | `forward_watch.H366201`, `metal_trust_discount`, `metal_trust_discount_reference` | `H366201` | [`BETA_TIMING_CONTROL_PROTOCOL`](research/BETA_TIMING_CONTROL_PROTOCOL.md), [`METAL_TRUST_DISCOUNT_PROTOCOL`](research/METAL_TRUST_DISCOUNT_PROTOCOL.md), [`METAL_TRUST_FORWARD_WATCH`](research/METAL_TRUST_FORWARD_WATCH.md) |
+| `DS-52eda901` | Yahoo | 41 series, 1996–2026 | 5 (5) | `country_select`, `country_select_reference` | `F404710` | [`DATA_REDISTRIBUTION_AUDIT`](research/DATA_REDISTRIBUTION_AUDIT.md) |
+| `DS-9aeb5e6d` | Yahoo | 2 series, 2005–2026 | 5 (5) | `levered_trend`, `levered_trend_reference` | — | [`LEVERED_TREND_PROTOCOL`](research/LEVERED_TREND_PROTOCOL.md) |
+| `DS-d063980c` | Yahoo | 1 series, 2014–2026 | 5 (5) | `crypto_trend`, `crypto_trend_reference` | `F404709` | — |
+| `DS-f818af66` | Yahoo | 5 series, 2009–2026 | 5 (4) | `forward_watch.H366201` | — | — |
+| `DS-6f18a1b7` | Yahoo | 4 series, 2015–2026 | 4 (4) | `miner_metal_ratio`, `miner_metal_ratio_reference`, `oil_trend_equities`, `oil_trend_equities_reference` | — | [`COMMODITY_LINKAGE_CONFIRMATION`](research/COMMODITY_LINKAGE_CONFIRMATION.md) |
+| `CEFNAV-2e74690e` | CEFConnect/Morningstar | 2 funds, — | 3 (2) | `forward_watch.H366201` | — | — |
+| `DS-17251cec` | Yahoo | 49 series, 2021–2026 | 3 (3) | `bdc_discount`, `bdc_discount_reference` | `F404714` | — |
+| `DS-1fc68b55` | Yahoo | 5 series, 2012–2026 | 3 (3) | `credit_sleeve`, `credit_sleeve_reference` | — | [`CREDIT_SLEEVE_MIX_PROTOCOL`](research/CREDIT_SLEEVE_MIX_PROTOCOL.md), [`FALLEN_ANGEL_PROTOCOL`](research/FALLEN_ANGEL_PROTOCOL.md) |
+| `DS-62945d51` | Yahoo | 4 series, 2012–2026 | 3 (3) | `credit_sleeve`, `credit_sleeve_reference` | — | [`CREDIT_SLEEVE_MIX_PROTOCOL`](research/CREDIT_SLEEVE_MIX_PROTOCOL.md), [`FALLEN_ANGEL_PROTOCOL`](research/FALLEN_ANGEL_PROTOCOL.md) |
+| `DS-84167824` | Yahoo | 4 series, 2009–2026 | 3 (2) | `cef_product`, `cef_product_reference` | — | [`BETA_TIMING_CONTROL_PROTOCOL`](research/BETA_TIMING_CONTROL_PROTOCOL.md), [`CEF_PRODUCT_PROTOCOL`](research/CEF_PRODUCT_PROTOCOL.md), [`SLEEVE_BREAK_EVEN_PROTOCOL`](research/SLEEVE_BREAK_EVEN_PROTOCOL.md) |
+| `DS-9731bf32` | Yahoo | 113 series, 2009–2026 | 3 (3) | `index_deletion`, `index_deletion_reference` | — | [`DATA_REDISTRIBUTION_AUDIT`](research/DATA_REDISTRIBUTION_AUDIT.md), [`INDEX_DELETION_PROTOCOL`](research/INDEX_DELETION_PROTOCOL.md) |
+| `DS-0853b44e` | Yahoo | 3 series, 2005–2026 | 2 (2) | `microcap_product`, `microcap_product_reference` | — | [`MICROCAP_PRODUCT_PROTOCOL`](research/MICROCAP_PRODUCT_PROTOCOL.md) |
+| `DS-6e2f0f62` | Yahoo | 3 series, 2017–2026 | 2 (2) | `cef_product`, `cef_product_reference` | — | [`BETA_TIMING_CONTROL_PROTOCOL`](research/BETA_TIMING_CONTROL_PROTOCOL.md), [`CEF_PRODUCT_PROTOCOL`](research/CEF_PRODUCT_PROTOCOL.md) |
+| `DS-7b7b5eba` | Yahoo | 3 series, 2006–2026 | 2 (2) | `buyback_product`, `buyback_product_reference` | — | [`BUYBACK_PRODUCT_PROTOCOL`](research/BUYBACK_PRODUCT_PROTOCOL.md) |
+| `DS-bae9cfd9` | CEFConnect/Morningstar, Yahoo | 332 series, 1996–2003 | 2 (2) | `cef_discount`, `cef_discount_reference` | `F404717` | [`DATA_REDISTRIBUTION_AUDIT`](research/DATA_REDISTRIBUTION_AUDIT.md), [`H404702_PREPERIOD_TEST`](research/H404702_PREPERIOD_TEST.md), [`MINER_TILT_PREPERIOD`](research/MINER_TILT_PREPERIOD.md) |
+| `DS-f247566b` | Yahoo | 4 series, 2006–2026 | 2 (2) | `spinoff_product`, `spinoff_product_reference` | — | [`SPINOFF_PRODUCT_PROTOCOL`](research/SPINOFF_PRODUCT_PROTOCOL.md) |
+| `DS-fd08de9e` | Yahoo | 4 series, 2009–2026 | 2 (2) | `merger_arb_product`, `merger_arb_product_reference` | — | [`MERGER_ARB_PRODUCT_PROTOCOL`](research/MERGER_ARB_PRODUCT_PROTOCOL.md) |
+| `FUT-ff5e7e3d` | Yahoo | —, 2014–2026 | 2 (2) | `oil_trend_equities`, `oil_trend_equities_reference` | — | [`COMMODITY_LINKAGE_CONFIRMATION`](research/COMMODITY_LINKAGE_CONFIRMATION.md), [`DATA_REDISTRIBUTION_AUDIT`](research/DATA_REDISTRIBUTION_AUDIT.md) |
+| `DS-44a8c3b7` | Yahoo | 5 series, 2015–2026 | 1 (0) | `forward_watch.H366200` | — | — |
+| `DS-6b9a09c2` | Yahoo | 5 series, 2009–2026 | 1 (1) | `forward_watch.H366201` | — | — |
+| `DS-c7c04790` | Yahoo | 5 series, 2015–2026 | 1 (1) | `forward_watch.H366200` | — | — |
+| `DS-89c27562` | Frankfurt Stock Exchange (via Bundesbank), Yahoo | 3 series, 1983–1998 | 0 (0) | — | — | [`MINER_TILT_PREPERIOD`](research/MINER_TILT_PREPERIOD.md) |
+
 ## Summary
 
 Entry numbers are stable, so links to them keep working: a new entry takes the next number
