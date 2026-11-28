@@ -184,3 +184,34 @@
   (7, fixed), policy (fixed); the reader lens is still running.
 - Next: tutorial 4, benchmark choice — the only one of the four practices (point-in-time data,
   benchmark design, execution assumptions, counting trials) with no tutorial.
+
+### C7 — 2026-11-28 04:20 UTC (23:20 ET) — tutorial 4, index R21, review closed
+
+- `d4ac7b1` **Tutorial 4, choose the benchmark** (`docs/tutorials/04-choose-the-benchmark.md`):
+  the committed daily return series of `F404704`'s 27-rule ETF-timing grid and its static 60/40
+  reference (trial ledger, runs `…9336581d` and `…9e4bbccf`), re-judged three ways. Against
+  zero the benchmark itself deflates to DSR 0.9996 (the trend filter 0.87 after 43 trials).
+  Against the 60/40 the 200-day trend filter is −1.80%/yr, active Sharpe −0.23, −0.78
+  correlated with the benchmark; ahead in 4 of 20 years; through the 60/40's 2007–09 drawdown
+  (−32.2%) it lost 1.5%. Across the family: best active Sharpe +0.02, SPA p 0.90 at blocks
+  20/63/126, active DSR 0.0003 with N 39 = 9 + 30 prior — every figure equal to the node. The
+  vol-matched verdict needs the snapshot's cash series and is labelled archived. Index **R21**
+  added (recomputation, committed). Verified from a fresh clone under `unshare -n` with a
+  private `/tmp`: tutorial 4 PASS (6 run, 4 compared); index PASS (20 run, 18 compared);
+  `git status` clean.
+- **Review closed.** 33 agents; 29 findings, 24 refuted by their skeptics (nearly all as already
+  fixed at HEAD), 5 confirmed, all fixed:
+  - `a1dd3c2`: `tests/_git_isolation.py` skipped itself whenever `GIT_CONFIG_COUNT` was already
+    set — as it is in this container (3 entries) — so signing stayed on and
+    `tests.test_trial_ledger` alone had 14 errors with the signer hidden. **This corrects C4/C6:**
+    the "56 errors before, 0 after" measurement held only for an environment without
+    `GIT_CONFIG_COUNT`. Now the overrides are appended; with the signer hidden and the
+    environment intact, the 13 importing modules run 382 tests OK.
+  - `2a05166`: README's "each row links to a re-runnable study" replaced by a pointer to the index;
+    the offline block runs the tutorials with the venv (tutorials 2 and 4 need numpy and pandas);
+    `tutorial_check.py` no longer stops at the first failing file; the gap study's inputs get a new
+    **Not obtainable** input label (R6, README) and its own message no longer calls the
+    never-committed CSVs "committed fixtures"; tutorial 1's identity-quality sentence corrected
+    (SPLK reads `symbol_scoped_acquired_2024`).
+- Review clones were left under `/home/user/repro-audit/` (outside the checkout; disposable).
+- Next: final full suite in a CI-like clone at HEAD, then the remaining-issues list.
