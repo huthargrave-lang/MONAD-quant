@@ -615,5 +615,7 @@ def _no_rows(message: str) -> RuntimeError:
 
 
 if __name__ == "__main__":
+    import os
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # also under python -P
     import data_cache  # missing data exits 2 with the remedy, not a traceback
     raise SystemExit(data_cache.run_guarded(main))

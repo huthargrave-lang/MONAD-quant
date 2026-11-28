@@ -311,5 +311,6 @@ def main(argv=None) -> int:
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, os.path.join(str(REPO), "tools"))  # also under python -P / -I
     import data_cache  # a private data set this checkout lacks exits 2 with the restore command
     raise SystemExit(data_cache.run_guarded(main))

@@ -212,7 +212,7 @@ def load_panel(sha: str, *, data_dir: Path | None = None, private_dir: Path | No
     data = data_store.read(PREFIX, sha, data_dir=data_dir, private_dir=private_dir)
     manifest = data_store.read_manifest(PREFIX, sha, data_dir=data_dir)
     if manifest is None:
-        raise SnapshotError(f"NAV panel {sha[:12]} has no manifest in "
+        raise data_store.SnapshotUnavailableError(f"NAV panel {sha[:12]} has no manifest in "
                             f"{data_store.stores(data_dir).manifests}")
     df = pd.read_csv(io.BytesIO(data), parse_dates=["date"])
     price = df.pivot(index="date", columns="ticker", values="price").sort_index()

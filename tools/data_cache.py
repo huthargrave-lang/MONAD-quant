@@ -317,12 +317,12 @@ def require_inputs(specs, *, study: str) -> None:
 
 
 def _snapshot_error():
-    """`SnapshotError` when the research package is importable; otherwise nothing to catch."""
+    """`SnapshotUnavailableError` when the research package is importable; else nothing to catch."""
     try:
-        from src.research.data_store import SnapshotError
+        from src.research.data_store import SnapshotUnavailableError
     except ImportError:
         return ()
-    return SnapshotError
+    return SnapshotUnavailableError
 
 
 def run_guarded(main: Callable[..., object], *args, **kwargs):
@@ -335,11 +335,12 @@ def run_guarded(main: Callable[..., object], *args, **kwargs):
             raise SystemExit(data_cache.run_guarded(main))
 
     A `MarketDataError` (no usable price data, a poisoned cache, an input never committed)
-    goes through `fail_cleanly`. A `SnapshotError` (a private data set absent from
+    goes through `fail_cleanly`. A `SnapshotUnavailableError` (a private data set absent from
     local_research_data/, or bytes that do not hash to their name) prints the store's own
     message, which names the restore command, as `tools/domain_search.py` does; until
-    2026-11-28 eight study tools ended there in a raw traceback. Any other exception
-    propagates unchanged, so a real defect still shows its traceback.
+    2026-11-28 eight study tools ended there in a raw traceback. Any other exception,
+    including every other `SnapshotError` (an invalid universe, a non-finite value), is a
+    defect and propagates with its traceback.
     """
     import sys
 

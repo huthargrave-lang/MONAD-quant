@@ -1142,6 +1142,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     parser.add_argument("--discovery", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--corrected-output", type=Path, default=DEFAULT_CORRECTED_OUTPUT)
+    parser.add_argument("--allow-fewer-episodes", action="store_true",
+                        help="let a refetch that prices fewer episodes replace --corrected-output")
     parser.add_argument(
         "--build-ledger",
         action="store_true",
@@ -1210,6 +1212,21 @@ def main(argv: Sequence[str] | None = None) -> int:
         corrected = build_financing_pressure_artifact(
             args.discovery, prices, panel_hash
         )
+        priced = corrected["summary"]["priced_episodes"]
+        if not priced:
+            raise dc.EmptyFetchError(
+                "Yahoo returned closes for {} of {} symbols, but none of the {} candidate "
+                "episodes could be priced against SPY, so {} was not rewritten".format(
+                    len(prices), len(set(tickers) | {"SPY"}),
+                    corrected.get("candidate_episodes", len(events)), args.corrected_output))
+        if args.corrected_output.exists() and not args.allow_fewer_episodes:
+            # A partial or rate-limited refetch must not quietly replace the record with less.
+            before = load_json(args.corrected_output).get("summary", {}).get("priced_episodes", 0)
+            if priced < before:
+                raise dc.EmptyFetchError(
+                    "this refetch priced {} episodes; {} already records {}. It was not "
+                    "rewritten (pass --allow-fewer-episodes to replace it anyway)".format(
+                        priced, args.corrected_output, before))
         corrected["retrieved_at"] = datetime.now(timezone.utc).isoformat()
         corrected["artifact_sha256"] = sha256(
             {key: value for key, value in corrected.items() if key != "artifact_sha256"}

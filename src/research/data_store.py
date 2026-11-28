@@ -279,12 +279,12 @@ def read(prefix: str, sha: str, *, data_dir=None, private_dir=None) -> bytes:
     path = find(prefix, sha, data_dir=data_dir, private_dir=private_dir)
     if path is None:
         where = ", ".join(str(d) for d in stores(data_dir, private_dir).search)
-        raise SnapshotError(f"no {prefix} data set {sha[:12]} in {where}"
+        raise SnapshotUnavailableError(f"no {prefix} data set {sha[:12]} in {where}"
                             f"{_missing_hint(prefix, sha, data_dir)}")
     data = gzip.decompress(path.read_bytes())
     actual = hashlib.sha256(data).hexdigest()
     if actual != sha:
-        raise SnapshotError(f"{path.name} hashes to {actual[:12]}: the file was altered")
+        raise SnapshotUnavailableError(f"{path.name} hashes to {actual[:12]}: the file was altered")
     return data
 
 
@@ -366,3 +366,13 @@ def verify_private(prefix: str, sha: str, manifest: Mapping, *, private_dir=None
         if problem:
             problems.append(f"{prefix}-{sha[:12]}: {problem}")
     return problems
+
+
+class SnapshotUnavailableError(SnapshotError):
+    """The data set this checkout needs is not here, or its bytes do not hash to its name.
+
+    An environment problem, not a defect: an entry point may report it and exit 2
+    (``tools/data_cache.run_guarded``). Every other ``SnapshotError`` (an invalid universe, a
+    non-finite value, a reserved manifest field) is a defect and keeps its traceback. Defined
+    at the end of the module so that no line cited elsewhere moves.
+    """

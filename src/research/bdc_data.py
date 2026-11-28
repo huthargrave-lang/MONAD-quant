@@ -196,7 +196,7 @@ def load_panel(sha: str, *, data_dir: Path | None = None, prefix: str = "BDCNAV"
     data = data_store.read(prefix, sha, data_dir=data_dir, private_dir=private_dir)
     manifest = data_store.read_manifest(prefix, sha, data_dir=data_dir)
     if manifest is None:
-        raise SnapshotError(f"{prefix}-{sha[:12]} has no manifest in "
+        raise data_store.SnapshotUnavailableError(f"{prefix}-{sha[:12]} has no manifest in "
                             f"{data_store.stores(data_dir).manifests}")
     df = pd.read_csv(io.BytesIO(data), parse_dates=["period_end", "filed", "known"])
     return BdcPanel(sha=sha, rows=df, manifest=manifest)

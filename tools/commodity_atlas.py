@@ -76,6 +76,11 @@ def fetch(symbols, start: str, end: str, *, get: Callable = yahoo_closes) -> pd.
         # Offline the download is empty, and the atlas used to die later in an IndexError.
         raise _data_cache().EmptyFetchError(
             "price download returned no rows for {} symbols, {} to {}".format(len(list(symbols)), start, end))
+    # Every regression controls for SPY (and IEF, UUP): a download that lost a control is unusable.
+    lost = [c for c in CONTROLS if c in symbols and (c not in close or close[c].dropna().empty)]
+    if lost:
+        raise _data_cache().EmptyFetchError(
+            "price download returned no rows for control symbol(s) {}, {} to {}".format(", ".join(lost), start, end))
     if len(close) and close.index.max() >= pd.Timestamp(end):
         raise RuntimeError(f"firewall: data on {close.index.max().date()} is at or after {end}")
     return close.dropna(how="all")

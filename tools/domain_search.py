@@ -286,10 +286,10 @@ def cli(*, domain_name: str | None = None) -> int:
     snapshot absent from local_research_data/, or bytes that do not hash to their name);
     a traceback around it only hides that (2026-11-28 reproduction audit).
     """
-    from src.research.data_store import SnapshotError
+    from src.research.data_store import SnapshotUnavailableError
     try:
         return main(domain_name=domain_name)
-    except SnapshotError as exc:
+    except SnapshotUnavailableError as exc:  # any other SnapshotError is a defect: traceback
         print("this run could not load its data:\n\n{}".format(exc), file=sys.stderr)
         return 2
 

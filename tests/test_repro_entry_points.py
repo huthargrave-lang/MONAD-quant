@@ -31,6 +31,7 @@ nothing. `BEHAVIORAL_CASES` runs each with every path it could touch under a tem
 """
 import contextlib
 import io
+import json
 import os
 import re
 import shlex
@@ -116,17 +117,28 @@ class RunGuardedTests(unittest.TestCase):
 
     def test_a_missing_private_snapshot_exits_2_with_the_store_message(self):
         sys.path.insert(0, str(ROOT))
-        from src.research.data_store import SnapshotError
+        from src.research.data_store import SnapshotUnavailableError
 
         def main():
-            raise SnapshotError("no DS data set 18cef1625c3c ... restore the store with "
-                                "`tools/data_inventory.py import <archive>`")
+            raise SnapshotUnavailableError("no DS data set 18cef1625c3c ... restore the store with "
+                                           "`tools/data_inventory.py import <archive>`")
         err = io.StringIO()
         with contextlib.redirect_stderr(err), self.assertRaises(SystemExit) as ctx:
             data_cache.run_guarded(main)
         self.assertEqual(ctx.exception.code, 2)
         self.assertIn("could not load its data", err.getvalue())
         self.assertIn("tools/data_inventory.py import", err.getvalue())
+
+    def test_a_snapshot_defect_still_raises(self):
+        """Only an absent or altered data set is the environment; an invalid universe or a
+        non-finite value is a defect and must keep its traceback (third review)."""
+        sys.path.insert(0, str(ROOT))
+        from src.research.data_store import SnapshotError
+
+        def main():
+            raise SnapshotError("non-finite value inf cannot be stored")
+        with self.assertRaises(SnapshotError):
+            data_cache.run_guarded(main)
 
     def test_a_missing_input_is_not_reported_as_price_data(self):
         def main():
@@ -311,7 +323,7 @@ pandas.read_csv = _no_http_read_csv
 
 import data_cache
 _real_load = data_cache.load_cached_frame
-_scratch = tempfile.mkdtemp()
+_scratch = os.environ.get("REPRO_CASE_DIR") or tempfile.mkdtemp()
 def _bypass_machine_caches(path, fetch, **kwargs):
     # A cache on this machine must not let the study run for real: always fetch, into a
     # path that does not exist, through the real validated loader.
@@ -336,7 +348,7 @@ class EntryPointsExitCleanlyWhenOfflineTests(unittest.TestCase):
 
     @staticmethod
     def _status():
-        return subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True,
+        return subprocess.run(["git", "status", "--porcelain", "--ignored"], cwd=ROOT, capture_output=True,
                               text=True).stdout
 
     def test_each_exits_2_without_a_traceback(self):
@@ -355,13 +367,27 @@ class EntryPointsExitCleanlyWhenOfflineTests(unittest.TestCase):
                             [sys.executable, "-c", _OFFLINE_BOOTSTRAP, str(TOOLS), str(TOOLS / name)]
                             + [a.replace("{tmp}", tmp) for a in argv],
                             cwd=ROOT, capture_output=True, text=True, timeout=180,
-                            env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
-                        written = sorted(os.listdir(tmp))
+                            env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1", REPRO_CASE_DIR=tmp))
+                        written = sorted(os.listdir(tmp))   # loader caches land here too
                     self.assertEqual(proc.returncode, 2, proc.stderr[-2000:])
                     self.assertIn(expected, proc.stderr)
+                    if expected == SNAPSHOT:   # the store's own message, not some other SnapshotError
+                        self.assertIn("tools/data_inventory.py import", proc.stderr)
                     self.assertNotIn("Traceback", proc.stderr, proc.stderr[-2000:])
                     self.assertEqual(written, [], "a run that could not get its data wrote output")
                     self.assertEqual(self._status(), before, "the run changed the checkout")
+
+    def test_each_guarded_entry_point_imports_data_cache_under_python_P(self):
+        """`python -P` (and -I) drop the script's own directory from sys.path; a bare
+        `import data_cache` in __main__ then fails before the guard can help (third review)."""
+        for name, text in sorted(_entry_points().items()):
+            main_block = text[text.rfind('if __name__ == "__main__"'):]
+            if "import data_cache" not in main_block or "argparse" not in text:
+                continue
+            with self.subTest(entry_point=name):
+                proc = subprocess.run([sys.executable, "-P", str(TOOLS / name), "--help"], cwd=ROOT,
+                                      capture_output=True, text=True, timeout=60)
+                self.assertEqual(proc.returncode, 0, proc.stderr[-1500:])
 
     def test_every_case_names_an_entry_point_the_sweep_finds(self):
         found = set(_entry_points())
@@ -614,6 +640,59 @@ class ThrowawayRepositoriesDoNotSignTests(unittest.TestCase):
                 out = subprocess.run(["git", "config", "--get", "commit.gpgsign"],
                                      capture_output=True, text=True, check=True, cwd=home)
             self.assertEqual(out.stdout.strip(), "false")
+
+
+class AtmFinancingPressureRefusesToWriteLessTests(unittest.TestCase):
+    """A partial download must not replace the committed financing-pressure artifact.
+
+    The third review found the empty-panel guard checked only the panel's shape: SPY plus one
+    unpriceable ticker passed it, and the run wrote zero (or one) priced episodes over the
+    committed artifact, which records 76.
+    """
+
+    def setUp(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("atm_lab_under_test", TOOLS / "atm_424b5_lab.py")
+        self.lab = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.lab)
+        discovery = json.loads((ROOT / "docs/research/data/atm_424b5_discovery.json").read_text())
+        self.event = self.lab.episode_events(discovery["submissions"])[0]
+
+    def _panel(self, late):
+        import pandas as pd
+        days = pd.bdate_range("2023-12-01", "2024-08-30")
+        first = pd.Timestamp(self.event["file_date"]) + pd.Timedelta(days=30 if late else -5)
+        ticker = {d.date().isoformat(): 5.0 for d in days if d > first}
+        return {"SPY": {d.date().isoformat(): 400.0 for d in days}, self.event["ticker"]: ticker}, "h"
+
+    def _run(self, late, output):
+        err = io.StringIO()
+        with mock.patch.object(self.lab, "download_adjusted_closes", return_value=self._panel(late)), \
+                contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()), \
+                self.assertRaises(SystemExit) as ctx:
+            self.lab._data_cache().run_guarded(
+                self.lab.main, ["--financing-pressure", "--corrected-output", str(output)])
+        return ctx.exception.code, err.getvalue()
+
+    @unittest.skipUnless(HAVE_PANDAS, "the lab prices with pandas")
+    def test_nothing_priced_exits_2_and_writes_nothing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "corrected.json"
+            code, err = self._run(late=True, output=out)
+            self.assertEqual(code, 2, err)
+            self.assertIn("none of the", err)
+            self.assertFalse(out.exists())
+
+    @unittest.skipUnless(HAVE_PANDAS, "the lab prices with pandas")
+    def test_fewer_priced_episodes_do_not_replace_the_record(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "corrected.json"
+            committed = ROOT / "docs/research/data/atm_financing_pressure_corrected_2024q1.json"
+            out.write_text(committed.read_text())
+            code, err = self._run(late=False, output=out)
+            self.assertEqual(code, 2, err)
+            self.assertIn("already records 76", err)
+            self.assertEqual(out.read_text(), committed.read_text())
 
 
 class StudyTenNamesItsMissingInputsTests(unittest.TestCase):
