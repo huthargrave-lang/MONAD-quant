@@ -1926,8 +1926,8 @@ def page_overview(mounts):
         # Named, not hyperlinked, for the same surface-census reason as the lede.
         "<p>To run something first, the repository's <code>docs/tutorials/</code> holds offline, "
         "test-checked walkthroughs — point-in-time index events and corporate-action outcomes, "
-        "and counting every trial — and <code>docs/REPRODUCE.md</code> says which results "
-        "re-run from a clone, with which data, and what a run shows.</p>",
+        "counting every trial, execution assumptions, and choosing the benchmark — and "
+        "<code>docs/REPRODUCE.md</code> says which results re-run from a clone, with which data, and what a run shows.</p>",
         "<p>Browse by topic on <a href=\"/web/groups\">Web groups</a>, or open nodes "
         "that already carry rich charts: "
         "<a href=\"/web?sort=renderings\">sorted by how many renderings they support</a>. "
