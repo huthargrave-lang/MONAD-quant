@@ -314,11 +314,14 @@ def write_inputs(payload: Mapping, *, data_dir: Path | None = None) -> str:
 
 
 def load_inputs(sha: str, *, data_dir: Path | None = None, panel_loader=None) -> Inputs:
-    from src.research import cef_data
+    from src.research import cef_data, data_store
     base = Path(data_dir) if data_dir is not None else daily_data.DATA_DIR
-    raw = (base / f"{PREFIX}-{sha}.json").read_bytes()
+    path = base / f"{PREFIX}-{sha}.json"
+    if not path.is_file():
+        raise data_store.SnapshotUnavailableError(f"no {PREFIX} inputs {sha[:12]} in {base}")
+    raw = path.read_bytes()
     if hashlib.sha256(raw).hexdigest() != sha:
-        raise daily_data.SnapshotError(f"{PREFIX}-{sha[:12]} does not hash to its name")
+        raise data_store.SnapshotUnavailableError(f"{PREFIX}-{sha[:12]} does not hash to its name")
     data = json.loads(raw)
     panel = (panel_loader or cef_data.load_panel)(data["nav_panel"])
     return Inputs(sha=sha, panel=panel, data=data)

@@ -160,13 +160,39 @@ def cmd_relative(args) -> int:
     members, tried = [], []
     for item in args.members:
         found = ([by_key[item]] if item in by_key else
-                 [r for r in everything if r.run_id == item and r.key != ref.key])
+                 [r for r in everything if r.run_id == item])
+        found = [r for r in found if r.key != ref.key]      # the benchmark is never its own member
         if not found:
-            print(f"REFUSED: {item!r} names no trial or run in the ledger")
+            print(f"REFUSED: {item!r} names no trial or run in the ledger other than the benchmark")
             return 1
         tried += found
         members += [r for r in found if r.status == "ok"]
     members = list({r.key: r for r in members}.values())
+    # Comparable only on the benchmark's own terms (tools/domain_search.py report(): same cost
+    # multiple, snapshot, NAV panel and window), and only against the members' own reference.
+    def terms(rec):
+        spec = rec.spec or {}
+        data = spec.get("data") or {}
+        return ((spec.get("params") or {}).get("cost_multiple"),
+                tuple(data.get(k) for k in ("snapshot", "nav_panel", "start", "end")))
+    other = [r.key for r in members if terms(r) != terms(ref)]
+    if other:
+        print("REFUSED: these trials ran at another cost multiple or on other data than the "
+              "benchmark, so they are not comparable: " + ", ".join(other))
+        return 1
+    import re as _re
+    foreign = sorted({r.family for r in members
+                      if _re.sub(r"\.v(\d+)$", r"_reference.v\1", r.family) != ref.family})
+    if foreign:
+        print(f"REFUSED: {ref.key} ({ref.family}) is not the recorded benchmark of "
+              + ", ".join(foreign))
+        return 1
+    # A spec re-run later supersedes its earlier runs (report() keeps the latest per point).
+    latest = {}
+    for r in sorted(members, key=lambda r: (r.run_id, r.key)):
+        latest[r.spec_hash] = r
+    superseded = len(members) - len(latest)
+    members = list(latest.values())
     # A spec that only ever errored or was abandoned is a result nobody saw: it still counts
     # toward the DSR's N, as in tools/domain_search.py report().
     unknown = ({r.spec_hash for r in tried if r.status != "ok"}
@@ -212,9 +238,14 @@ def cmd_relative(args) -> int:
     best = max(sharpe, key=sharpe.get)
     if args.candidate:
         if args.candidate not in active:
-            print(f"REFUSED: the candidate {args.candidate!r} is not a member with a series")
+            print(f"REFUSED: the candidate {args.candidate!r} is not a member with a series"
+                  + (" (a later run of the same spec superseded it)" if args.candidate in by_key else ""))
             return 1
         best = args.candidate
+    if float(active[best].std(ddof=1)) == 0.0:
+        print(f"REFUSED: {best} returns exactly what the benchmark returns (no active variance), "
+              "so there is nothing to test")
+        return 1
     runs = sorted({by_key[k].run_id for k in active})
     print(f"benchmark   {ref.key}  ({ref.family})")
     if verdict_series:
@@ -223,7 +254,8 @@ def cmd_relative(args) -> int:
               f"not its verdict")
     print(f"members     {len(active)} trial(s) from {len(runs)} run(s), {len(bench)} sessions "
           f"{bench.index[0]:%Y-%m-%d}..{bench.index[-1]:%Y-%m-%d}"
-          + (f"; {len(missing)} without a committed series left out" if missing else ""))
+          + (f"; {len(missing)} without a committed series left out" if missing else "")
+          + (f"; {superseded} superseded re-run(s) of the same spec left out" if superseded else ""))
     if args.all:
         for k in sorted(active, key=lambda k: -sharpe[k]):
             print(f"  {sharpe[k]:+6.2f}  {active[k].mean() * stats.PERIODS_PER_YEAR:+7.2%}/yr  {k}  "

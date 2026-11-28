@@ -140,6 +140,34 @@ class RunGuardedTests(unittest.TestCase):
         with self.assertRaises(SnapshotError):
             data_cache.run_guarded(main)
 
+    def test_a_garbled_or_truncated_store_file_is_unavailable(self):
+        """Bytes that are not a whole gzip stream are an altered file: exit 2, not BadGzipFile."""
+        sys.path.insert(0, str(ROOT))
+        import gzip
+        from src.research import data_store
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, raw in (("garbled", b"x"), ("truncated", gzip.compress(b"a,b\n1,2\n" * 50)[:20])):
+                with self.subTest(file=name):
+                    path = Path(tmp) / "DS-{}.csv.gz".format(name)
+                    path.write_bytes(raw)
+                    with self.assertRaises(data_store.SnapshotUnavailableError):
+                        data_store._gunzip(path)
+
+    def test_an_altered_cef_etf_inputs_file_is_unavailable(self):
+        sys.path.insert(0, str(ROOT))
+        import shutil
+        from src.research import cef_etf_tilt, data_store
+        sha = "0bea95e6d65bf08824036d35b7846f80ebe24892a9a8647231f268f79d74f644"
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / "CEFETF-{}.json".format(sha)
+            shutil.copy(ROOT / "docs/research/data" / copy.name, copy)
+            copy.write_text(copy.read_text() + " ")
+            with self.assertRaises(data_store.SnapshotUnavailableError):
+                cef_etf_tilt.load_inputs(sha, data_dir=Path(tmp))
+            copy.unlink()
+            with self.assertRaises(data_store.SnapshotUnavailableError):
+                cef_etf_tilt.load_inputs(sha, data_dir=Path(tmp))
+
     def test_a_missing_input_is_not_reported_as_price_data(self):
         def main():
             raise data_cache.MissingInputError("probe needs 1 input(s) that are not in this checkout")
@@ -682,6 +710,31 @@ class AtmFinancingPressureRefusesToWriteLessTests(unittest.TestCase):
             self.assertEqual(code, 2, err)
             self.assertIn("none of the", err)
             self.assertFalse(out.exists())
+
+    @unittest.skipUnless(HAVE_PANDAS, "the lab prices with pandas")
+    def test_a_shorter_panel_does_not_replace_the_record(self):
+        """All 76 episodes priced, but SPY stops 25 sessions after the last entry: the 60-session
+        horizon would fall from 76 observations to 24 (fourth review)."""
+        import pandas as pd
+        committed = ROOT / "docs/research/data/atm_financing_pressure_corrected_2024q1.json"
+        rec = json.loads(committed.read_text())
+        days = pd.bdate_range("2023-12-01", "2024-08-30")
+        spy_end = max(pd.Timestamp(r["entry_date"]) for r in rec["rows"]) + pd.offsets.BDay(25)
+        panel = {"SPY": {d.date().isoformat(): 400.0 + i * 0.01 for i, d in enumerate(days) if d <= spy_end}}
+        for t in {r["ticker"] for r in rec["rows"]}:
+            panel[t] = {d.date().isoformat(): 5.0 + i * 0.001 for i, d in enumerate(days)}
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "corrected.json"
+            out.write_text(committed.read_text())
+            err = io.StringIO()
+            with mock.patch.object(self.lab, "download_adjusted_closes", return_value=(panel, "h")), \
+                    contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()), \
+                    self.assertRaises(SystemExit) as ctx:
+                self.lab._data_cache().run_guarded(
+                    self.lab.main, ["--financing-pressure", "--corrected-output", str(out)])
+            self.assertEqual(ctx.exception.code, 2, err.getvalue())
+            self.assertIn("fewer sessions at horizon(s) 60", err.getvalue())
+            self.assertEqual(out.read_text(), committed.read_text())
 
     @unittest.skipUnless(HAVE_PANDAS, "the lab prices with pandas")
     def test_fewer_priced_episodes_do_not_replace_the_record(self):

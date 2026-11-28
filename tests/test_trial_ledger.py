@@ -554,6 +554,30 @@ class RelativeAgainstABenchmarkTests(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("judged on the vol_matched series", out)
 
+    def test_members_at_another_cost_multiple_are_refused(self):
+        """A 2x-cost benchmark against a 1x member would push F366204's SPA p under 0.05."""
+        code, out = self._run("TR-20261009T073554Z-595fcf48#0", "TR-20261009T073545Z-b39f895c")
+        self.assertEqual(code, 1, out)
+        self.assertIn("another cost multiple or on other data", out)
+
+    def test_the_benchmark_is_never_its_own_member(self):
+        code, out = self._run(self.BENCHMARK, self.BENCHMARK)
+        self.assertEqual(code, 1, out)
+        self.assertIn("other than the benchmark", out)
+
+    def test_a_superseded_rerun_of_the_same_spec_is_left_out(self):
+        """F366204: the look-ahead run a23cff09 was re-run as b39f895c; only the latter counts."""
+        code, out = self._run("TR-20261009T073344Z-da2b0d8d#0", "TR-20261009T073345Z-a23cff09",
+                              "TR-20261009T073545Z-b39f895c")
+        self.assertEqual(code, 0, out)
+        self.assertIn("1 superseded re-run(s) of the same spec left out", out)
+        self.assertIn("best        TR-20261009T073545Z-b39f895c#0  active Sharpe +0.57", out)
+
+    def test_another_familys_benchmark_is_refused(self):
+        code, out = self._run("TR-20261008T153153Z-6f16b963#0", "TR-20261008T153036Z-4d90226a")
+        self.assertEqual(code, 1, out)
+        self.assertIn("is not the recorded benchmark of", out)
+
     def test_an_unknown_benchmark_is_refused(self):
         code, out = self._run("TR-nothing#0", self.SEARCH)
         self.assertEqual(code, 1)
@@ -563,7 +587,7 @@ class RelativeAgainstABenchmarkTests(unittest.TestCase):
         """Two series on different windows are not comparable; the tool must not intersect them."""
         code, out = self._run(self.BENCHMARK, "TR-20261006T034817Z-5245a64f#3")  # a CEF-discount trial
         self.assertEqual(code, 1, out)
-        self.assertIn("other sessions than the benchmark", out)
+        self.assertIn("not comparable", out)  # other data, or other sessions
 
 
 try:  # commit signing off for throwaway test repositories (tests/_git_isolation.py)

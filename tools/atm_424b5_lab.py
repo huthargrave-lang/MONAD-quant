@@ -1143,7 +1143,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--discovery", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--corrected-output", type=Path, default=DEFAULT_CORRECTED_OUTPUT)
     parser.add_argument("--allow-fewer-episodes", action="store_true",
-                        help="let a refetch that prices fewer episodes replace --corrected-output")
+                        help="let a refetch that prices fewer episodes, or observes fewer sessions at "
+                             "any horizon, replace --corrected-output")
     parser.add_argument(
         "--build-ledger",
         action="store_true",
@@ -1221,12 +1222,23 @@ def main(argv: Sequence[str] | None = None) -> int:
                     corrected.get("candidate_episodes", len(events)), args.corrected_output))
         if args.corrected_output.exists() and not args.allow_fewer_episodes:
             # A partial or rate-limited refetch must not quietly replace the record with less.
-            before = load_json(args.corrected_output).get("summary", {}).get("priced_episodes", 0)
+            old_summary = load_json(args.corrected_output).get("summary", {})
+            before = old_summary.get("priced_episodes", 0)
             if priced < before:
                 raise dc.EmptyFetchError(
                     "this refetch priced {} episodes; {} already records {}. It was not "
                     "rewritten (pass --allow-fewer-episodes to replace it anyway)".format(
                         priced, args.corrected_output, before))
+            # Same episode count but a shorter panel loses horizon observations: also less.
+            shrunk = {h: (corrected["summary"]["horizons"].get(h, {}).get("n", 0), v.get("n", 0))
+                      for h, v in (old_summary.get("horizons") or {}).items()
+                      if corrected["summary"]["horizons"].get(h, {}).get("n", 0) < v.get("n", 0)}
+            if shrunk:
+                raise dc.EmptyFetchError(
+                    "this refetch observes fewer sessions at horizon(s) {}; {} was not rewritten "
+                    "(pass --allow-fewer-episodes to replace it anyway)".format(
+                        ", ".join("{} ({} < {})".format(h, a, b) for h, (a, b) in sorted(shrunk.items())),
+                        args.corrected_output))
         corrected["retrieved_at"] = datetime.now(timezone.utc).isoformat()
         corrected["artifact_sha256"] = sha256(
             {key: value for key, value in corrected.items() if key != "artifact_sha256"}

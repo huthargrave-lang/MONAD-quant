@@ -114,7 +114,7 @@ def yahoo_raw(symbol: str, start: str, end: str, *, tz: str = "America/New_York"
 
     h = yf.Ticker(symbol).history(start=start, end=end, auto_adjust=False, actions=True)
     if h is None or not len(h):
-        raise SnapshotError(f"yfinance returned nothing for {symbol} {start}..{end}")
+        raise data_store.SnapshotUnavailableError(f"yfinance returned nothing for {symbol} {start}..{end}")
     idx = pd.DatetimeIndex(h.index)
     if idx.tz is not None:
         idx = idx.tz_convert(tz).tz_localize(None)

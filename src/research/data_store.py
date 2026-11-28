@@ -281,7 +281,7 @@ def read(prefix: str, sha: str, *, data_dir=None, private_dir=None) -> bytes:
         where = ", ".join(str(d) for d in stores(data_dir, private_dir).search)
         raise SnapshotUnavailableError(f"no {prefix} data set {sha[:12]} in {where}"
                             f"{_missing_hint(prefix, sha, data_dir)}")
-    data = gzip.decompress(path.read_bytes())
+    data = _gunzip(path)  # a truncated or garbled file is unavailable, not a defect
     actual = hashlib.sha256(data).hexdigest()
     if actual != sha:
         raise SnapshotUnavailableError(f"{path.name} hashes to {actual[:12]}: the file was altered")
@@ -376,3 +376,14 @@ class SnapshotUnavailableError(SnapshotError):
     non-finite value, a reserved manifest field) is a defect and keeps its traceback. Defined
     at the end of the module so that no line cited elsewhere moves.
     """
+
+
+def _gunzip(path) -> bytes:
+    """Decompress a stored data set; bytes that are not a whole gzip stream are an altered file."""
+    import zlib
+
+    try:
+        return gzip.decompress(Path(path).read_bytes())
+    except (OSError, EOFError, zlib.error) as exc:
+        raise SnapshotUnavailableError(f"{Path(path).name} is not a readable gzip file "
+                                       f"({type(exc).__name__}: {exc}): the file was altered") from exc
