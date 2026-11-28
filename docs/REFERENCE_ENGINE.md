@@ -13,8 +13,14 @@
 > (`D6`); and the execution-risk program (studies 16–69) catalogued the backtest↔live
 > differences listed below. Those results are why it runs paper-only and why the headline
 > numbers in older documents (`CLAUDE.md`, `docs/history/`) are optimization history, not
-> current fact. For the current verdict run `venv/bin/python tools/ctx.py perf` and
-> `ctx web --live`.
+> current fact. For the current verdict run `venv/bin/python tools/ctx.py web --live`
+> (`ctx perf` reads the paper trader's git-ignored database, so on a clone it reports
+> UNAVAILABLE).
+>
+> **Looking for reusable methods rather than this engine?** Start with the
+> [tutorials](tutorials/README.md) and the
+> [problem map](research/README.md#find-a-study-by-the-problem-it-solves); the engine's
+> execution assumptions are worked through in [tutorial 3](tutorials/03-execution-assumptions.md).
 
 ---
 
