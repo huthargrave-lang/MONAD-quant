@@ -22,8 +22,9 @@ Usage::
     python3 tests/tutorial_check.py docs/tutorials/01-index-revision-to-corporate-action.md
     python3 tests/tutorial_check.py --list FILE          # show the parsed blocks, run nothing
 
-Stdlib only. The blocks are run with ``bash -eu`` (no ``pipefail``), which is stricter than a
-reader's interactive shell only in stopping at the first failing command.
+Stdlib only. The blocks are run with ``set -euo pipefail``: stricter than a reader's interactive
+shell in stopping at the first failing command, including a command that fails upstream of a
+pipe (``tool | head -2`` fails if ``tool`` crashes after printing its first lines).
 """
 from __future__ import annotations
 
@@ -167,7 +168,7 @@ def run(tutorial: Tutorial, root: Path = ROOT, timeout: int = 600) -> List[Resul
     blocks = tutorial.runnable
     if not blocks:
         raise ValueError(f"{tutorial.path}: no runnable bash blocks")
-    script = ["set -eu"]
+    script = ["set -euo pipefail"]
     for n, block in enumerate(blocks):
         script.append("printf '\\n%s\\n' '{}'".format(BLOCK_SENTINEL.format(n)))
         script.append(block.code)

@@ -516,7 +516,7 @@ reached `development`. **Does not show:** that any trial's result is right.
 pandas. Walkthrough, with a synthetic search of your own: [tutorial 2](tutorials/02-count-every-trial.md).
 
 ```bash
-venv/bin/python tools/trial_ledger.py deflate 'TR-20261006T034817Z-5245a64f#3' | head -2
+venv/bin/python tools/trial_ledger.py deflate 'TR-20261006T034817Z-5245a64f#3' | sed -n 1,2p
 ```
 
 <!-- tutorial: expected -->
@@ -540,7 +540,7 @@ data.
 **Kind / inputs:** integrity check · committed · needs pandas.
 
 ```bash
-venv/bin/python tools/edge_scorecard.py | head -3
+venv/bin/python tools/edge_scorecard.py | sed -n 1,3p
 venv/bin/python tools/prereg.py verify --against origin/development
 ```
 
@@ -644,7 +644,7 @@ stdlib.
 
 ```bash
 python3 tools/epistemic_audit_lab.py graph | python3 -c 'import json, sys; g = json.load(sys.stdin); print("reliance cycles:", len(g["reliance_cycles"]))'
-python3 tools/numeric_provenance_lab.py census | head -1
+python3 tools/numeric_provenance_lab.py census | sed -n 1p
 ```
 
 <!-- tutorial: expected -->

@@ -239,8 +239,8 @@ def load_cached_frame(path: str,
 # nine `EmptyFetchError`s that no entry point caught, two network errors raised *inside*
 # a fetch (which `load_cached_frame` passed through unconverted), and one
 # `FileNotFoundError` for an input that was never committed. The three pieces below close
-# those paths; `tests/test_data_cache.py` sweeps the entry points so a new study cannot
-# reopen them.
+# those paths; `tests/test_repro_entry_points.py` sweeps the entry points so a new study
+# cannot reopen them.
 
 
 class FetchFailedError(MarketDataError):
@@ -255,11 +255,25 @@ class MissingInputError(MarketDataError):
     """A study input that the repository does not hold — a private export, a sweep cache."""
 
 
+def _provider_failure(exc: BaseException) -> bool:
+    """Did the fetch fail to *reach* its data, rather than mishandle what came back?
+
+    Transport failures are OSErrors (refused or reset connections, DNS, TLS, timeouts,
+    urllib's URLError, curl_cffi's errors); yfinance raises its own errors for a symbol it
+    cannot price or a rate limit. Anything else — a KeyError on a renamed column, a bug in
+    the parsing code — is a defect and must keep its traceback.
+    """
+    if isinstance(exc, OSError):
+        return True
+    return (type(exc).__module__ or "").split(".")[0] == "yfinance"
+
+
 def call_fetch(fetch: Callable[[], object], label: str):
-    """Call `fetch`; any failure other than a MarketDataError becomes FetchFailedError.
+    """Call `fetch`; a failure to reach the data becomes FetchFailedError.
 
     For labs that fetch outside `load_cached_frame` (two panels from one download,
-    for example) but still want the same clean exit.
+    for example) but still want the same clean exit. A missing client library becomes
+    the install hint; any other exception propagates unchanged.
     """
     try:
         return fetch()
@@ -270,7 +284,9 @@ def call_fetch(fetch: Callable[[], object], label: str):
             "{} fetch: a required package is not installed ({}). Install the research "
             "environment and re-run:\n    pip install -r requirements.txt -r "
             "requirements-dev.txt".format(label, exc)) from exc
-    except Exception as exc:  # noqa: BLE001 — any fetch failure is "no usable data"
+    except Exception as exc:  # noqa: BLE001 — narrowed just below
+        if not _provider_failure(exc):
+            raise
         raise FetchFailedError(
             "{} fetch failed: {}: {}\n\nThe data provider could not be reached or "
             "refused the request — usually no network access, or the host is not "

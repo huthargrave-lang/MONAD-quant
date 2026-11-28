@@ -27,6 +27,7 @@ import contextlib
 import io
 import os
 import re
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -71,6 +72,22 @@ class FetchThatRaisesIsMissingDataTests(unittest.TestCase):
         with self.assertRaises(data_cache.FetchFailedError) as ctx:
             self._load(fetch)
         self.assertIn("pip install -r requirements.txt", str(ctx.exception))
+
+    def test_a_defect_inside_the_fetch_keeps_its_traceback(self):
+        """A renamed column is a bug to fix, not "no network": it must not be relabelled."""
+        def fetch():
+            raise KeyError("None of ['date'] are in the columns")
+        with self.assertRaises(KeyError):
+            self._load(fetch)
+
+    def test_the_clients_own_errors_count_as_unreachable(self):
+        class YFRateLimitError(Exception):
+            pass
+        YFRateLimitError.__module__ = "yfinance.exceptions"
+        def fetch():
+            raise YFRateLimitError("Too Many Requests")
+        with self.assertRaises(data_cache.FetchFailedError):
+            self._load(fetch)
 
     def test_an_empty_fetch_is_still_an_empty_fetch(self):
         with self.assertRaises(data_cache.EmptyFetchError):
@@ -157,11 +174,12 @@ class EveryDataConsumingEntryPointIsGuardedTests(unittest.TestCase):
 
     def test_each_routes_missing_data_to_a_clean_exit(self):
         unguarded = [name for name, text in _entry_points().items()
-                     if "run_guarded(" not in text and "fail_cleanly(" not in text]
+                     if "run_guarded(" not in text[text.rfind('if __name__ == "__main__"'):]]
         self.assertEqual(
             unguarded, [],
             "these entry points use a data_cache loader but would end in a raw traceback "
-            "when their data is unavailable; end them with `data_cache.run_guarded(main)`: "
+            "when their data is unavailable (fail_cleanly inside one code path is not enough: "
+            "every subcommand must be covered); end them with `data_cache.run_guarded(main)`: "
             "{}".format(unguarded))
 
 
@@ -172,8 +190,8 @@ class EveryDataConsumingEntryPointIsGuardedTests(unittest.TestCase):
 #:   index_membership_event_pilot.py — fetches through yfinance directly (covered by the
 #:     static sweep and by the forced-offline yfinance stub only if it ran; not needed);
 #:   live_backtest_reconciliation_study.py — reads data/cache and a Pi export directly;
-#:     where those exist it runs the full study. Its preflight is unit-tested above.
-BEHAVIORAL_ARGV = {"mr_daily_lab.py": ["gonogo"]}
+#:     where those exist it runs the full study. Its preflight is tested on its own below.
+BEHAVIORAL_ARGV = {"mr_daily_lab.py": [["gonogo"], ["gonogolong"], ["all"]]}
 BEHAVIORAL_EXCLUDED = {"overnight_gap_risk_study.py", "index_membership_event_pilot.py",
                        "live_backtest_reconciliation_study.py"}
 
@@ -195,10 +213,17 @@ class _OfflineTicker:
     def history(self, *args, **kwargs):
         _offline()
 
+def _empty_download(tickers=None, *args, **kwargs):
+    # ... while yfinance.download() prints "Failed download" and returns an empty frame
+    # that still carries its (field, ticker) columns.
+    names = tickers.split() if isinstance(tickers, str) else list(tickers or [])
+    fields = ["Adj Close", "Close", "High", "Low", "Open", "Volume"]
+    return pandas.DataFrame(columns=pandas.MultiIndex.from_product(
+        [fields, names], names=["Price", "Ticker"]))
+
 try:
     import yfinance
-    # ... while yfinance.download() prints "Failed download" and returns an empty frame.
-    yfinance.download = lambda *args, **kwargs: pandas.DataFrame()
+    yfinance.download = _empty_download
     yfinance.Ticker = _OfflineTicker
 except ImportError:
     pass
@@ -226,11 +251,11 @@ class EntryPointsExitCleanlyWhenOfflineTests(unittest.TestCase):
     def test_each_exits_2_without_a_traceback(self):
         names = sorted(set(_entry_points()) - BEHAVIORAL_EXCLUDED)
         self.assertGreaterEqual(len(names), 12, names)
-        for name in names:
-            with self.subTest(entry_point=name):
+        for name, argv in ((n, a) for n in names for a in BEHAVIORAL_ARGV.get(n, [[]])):
+            with self.subTest(entry_point=name, argv=argv):
                 proc = subprocess.run(
                     [sys.executable, "-c", _OFFLINE_BOOTSTRAP, str(TOOLS), str(TOOLS / name)]
-                    + BEHAVIORAL_ARGV.get(name, []),
+                    + argv,
                     cwd=ROOT, capture_output=True, text=True, timeout=180,
                     env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
                 self.assertEqual(proc.returncode, 2, proc.stderr[-2000:])
@@ -253,13 +278,27 @@ class CoverageAuditRefusesAFetchThatReachedNothingTests(unittest.TestCase):
         return {"actions": [action], "required_price_roles": 1,
                 "resolved_price_roles": int(bool(rows))}
 
-    def _run(self, rows):
+    def _run(self, rows, provider_answers=False):
         import corporate_action_outcome_lab as cal
         out, err = io.StringIO(), io.StringIO()
         with mock.patch.object(cal, "audit_provider_coverage", return_value=self._result(rows)), \
+                mock.patch.object(cal, "_provider_answers", return_value=provider_answers), \
                 contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             code = cal.main(["coverage", "--summary-only"])
         return code, out.getvalue(), err.getvalue()
+
+    def test_a_genuine_all_empty_result_is_reported_when_the_provider_answers(self):
+        """Every predecessor missing is possible; refuse only when nothing reached the provider."""
+        code, out, err = self._run(rows=0, provider_answers=True)
+        self.assertEqual(code, 0)
+        self.assertIn('"resolved_price_roles": 0', out)
+        self.assertIn("control query", err)
+
+    def test_the_control_probe_reads_a_failed_download_as_no_answer(self):
+        import corporate_action_outcome_lab as cal
+        def offline(symbol, start, end):
+            raise ConnectionError("no route")
+        self.assertFalse(cal._provider_answers(offline))
 
     def test_all_attempts_empty_is_refused(self):
         code, out, err = self._run(rows=0)
@@ -335,7 +374,8 @@ class CtxQuietOnAClosedPipeTests(unittest.TestCase):
 
     def test_a_closed_pipe_is_not_an_error(self):
         proc = subprocess.run(
-            "{} {} web F112 | head -1".format(sys.executable, TOOLS / "ctx.py"),
+            "{} {} web F112 | head -1".format(shlex.quote(sys.executable),
+                                               shlex.quote(str(TOOLS / "ctx.py"))),
             shell=True, cwd=ROOT, capture_output=True, text=True, timeout=60)
         self.assertIn("F112", proc.stdout)
         self.assertNotIn("BrokenPipeError", proc.stderr)
@@ -400,6 +440,21 @@ class ThrowawayRepositoriesDoNotSignTests(unittest.TestCase):
             importlib.reload(_git_isolation)
             self.assertEqual(os.environ["GIT_CONFIG_KEY_0"], "user.name",
                              "a caller's own GIT_CONFIG_COUNT override must be left alone")
+
+
+class StudyTenNamesItsMissingInputsTests(unittest.TestCase):
+    """live_backtest_reconciliation_study's own preflight, not just the helper it calls."""
+
+    @unittest.skipUnless(HAVE_PANDAS, "the study imports pandas")
+    def test_run_where_its_inputs_are_absent_it_exits_2_naming_them(self):
+        with tempfile.TemporaryDirectory() as tmp:  # its inputs are relative to the cwd
+            proc = subprocess.run(
+                [sys.executable, str(TOOLS / "live_backtest_reconciliation_study.py")],
+                cwd=tmp, capture_output=True, text=True, timeout=120)
+        self.assertEqual(proc.returncode, 2, proc.stderr[-1500:])
+        self.assertIn("needs 3 input(s)", proc.stderr)
+        self.assertIn("pi_export_2026-06-26", proc.stderr)
+        self.assertNotIn("Traceback", proc.stderr)
 
 
 if __name__ == "__main__":

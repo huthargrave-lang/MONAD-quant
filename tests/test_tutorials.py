@@ -34,6 +34,18 @@ def _quiet_check(path, root=ROOT):
     return ok, buf.getvalue()
 
 
+def _has_ref(ref):
+    """Whether this clone has `ref` (a single-branch clone or a fork may lack origin/development)."""
+    return subprocess.run(["git", "rev-parse", "--verify", "-q", ref], cwd=ROOT,
+                          capture_output=True).returncode == 0
+
+
+NEEDS_REF = "origin/development"
+NO_REF_REASON = ("this clone has no origin/development ref (single-branch clone or fork); the "
+                 "documents run `trial_ledger.py verify --against origin/development`. CI and a "
+                 "normal clone have it; `git fetch origin development` adds it.")
+
+
 def _write(tmp, name, text):
     path = Path(tmp) / name
     path.write_text(textwrap.dedent(text).lstrip("\n"), encoding="utf-8")
@@ -47,6 +59,8 @@ class EveryTutorialRunsTests(unittest.TestCase):
     def test_each_tutorial_runs_and_matches_its_expected_output(self):
         for path in TUTORIALS:
             with self.subTest(tutorial=path.name):
+                if NEEDS_REF in path.read_text(encoding="utf-8") and not _has_ref(NEEDS_REF):
+                    self.skipTest(NO_REF_REASON)
                 ok, report = _quiet_check(path)
                 self.assertTrue(ok, report)
 
@@ -69,6 +83,8 @@ class TheReproductionIndexRunsTests(unittest.TestCase):
     INDEX = ROOT / "docs" / "REPRODUCE.md"
 
     def test_its_offline_blocks_run_and_match(self):
+        if not _has_ref(NEEDS_REF):
+            self.skipTest(NO_REF_REASON)
         ok, report = _quiet_check(self.INDEX)
         self.assertTrue(ok, report)
 
@@ -155,6 +171,22 @@ class TheCheckerIsNotVacuousTests(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("exited 1", report)
         self.assertIn("not reached", report)
+
+    def test_a_crash_upstream_of_a_pipe_fails(self):
+        """`tool | head -1` must not pass because head succeeded after tool crashed."""
+        path = _write(self.tmp, "t.md", """
+            ```bash
+            python3 -c 'print("first line"); raise SystemExit(3)' | head -1
+            ```
+
+            <!-- tutorial: expected -->
+            ```text
+            first line
+            ```
+        """)
+        ok, report = _quiet_check(path, root=Path(self.tmp))
+        self.assertFalse(ok)
+        self.assertIn("exited 3", report)
 
     def test_writing_into_the_checkout_fails(self):
         path = _write(self.tmp, "t.md", """

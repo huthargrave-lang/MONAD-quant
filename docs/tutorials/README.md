@@ -27,7 +27,10 @@ data, see the [reproduction index](../REPRODUCE.md).
 
 - Name it `NN-short-slug.md` so the checker and the test find it.
 - Put every command in a ```` ```bash ```` block, run from the repository root. Blocks run in
-  order in one shell, so a variable set early (`WORK="$(mktemp -d)"`) is visible later.
+  order in one shell (`set -euo pipefail`), so a variable set early (`WORK="$(mktemp -d)"`) is
+  visible later and a command that fails anywhere in a pipeline fails the check. To show the
+  first lines of a long output, use `sed -n 1,3p` rather than `head`, which can cut a tool off
+  mid-write (`tools/ctx.py` handles that; most tools do not).
 - Put the expected stdout in a ```` ```text ```` block directly after, preceded by the HTML
   comment `<!-- tutorial: expected -->`. A line that is exactly `...` matches any number of
   lines; `...` inside a line matches any text on that line. Pin at least three outputs.

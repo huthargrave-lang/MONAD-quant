@@ -865,6 +865,20 @@ def _valid_frame_rows(frame):
     return frame.dropna(how="all")
 
 
+def _provider_answers(downloader: Optional[Callable[[str, str, str], object]] = None) -> bool:
+    """Does the price provider return rows for a symbol that certainly traded?
+
+    Separates "the provider has none of these predecessors" (a result) from "nothing
+    reached the provider" (a failed fetch), which look identical in the audit itself.
+    """
+    try:
+        frame = _valid_frame_rows((downloader or _default_downloader)(
+            "SPY", "2024-01-02", "2024-01-31"))
+    except Exception:  # noqa: BLE001 — any failure here means "did not answer"
+        return False
+    return frame is not None and len(frame) > 0
+
+
 def audit_provider_coverage(
     fixture: Mapping[str, object],
     downloader: Optional[Callable[[str, str, str], object]] = None,
@@ -1066,17 +1080,24 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             for query in action["queries"]
             for attempt in query["attempts"]
         ]
-        if attempts and not any(attempt["rows"] for attempt in attempts):
+        if attempts and not any(attempt["rows"] for attempt in attempts) and _provider_answers():
+            # Every attempt came back empty, yet the provider answers a live control
+            # symbol: a genuine (if improbable) all-missing result, so report it.
+            print("warning: no download attempt returned rows, but the provider answered a "
+                  "control query (SPY), so this is reported as a coverage result.",
+                  file=sys.stderr)
+        elif attempts and not any(attempt["rows"] for attempt in attempts):
             # Offline, every attempt fails the same way and the audit would report
             # 0 of 12 roles — indistinguishable from "the provider has none of these"
-            # (2026-11-28 reproduction audit). A fetch that reached nothing is not a
-            # coverage measurement, so refuse to print one.
+            # (2026-11-28 reproduction audit). When the provider does not answer a live
+            # control symbol either, the fetch reached nothing: refuse to print a result.
             kinds = sorted({a["error"].split(":")[0] for a in attempts if a["error"]})
             print(
                 "no provider data reached the coverage audit: all {} download attempts "
-                "returned no rows{}.\nThis is a failed fetch (usually no network access "
-                "to Yahoo, or yfinance not installed), not a coverage result, so none is "
-                "printed. The recorded result is "
+                "returned no rows{}, and a control query for SPY returned none either.\n"
+                "This is a failed fetch (usually no network access to Yahoo, or yfinance "
+                "not installed), not a coverage result, so none is printed. The recorded "
+                "result is "
                 "docs/research/data/ca00_free_provider_coverage.json.".format(
                     len(attempts), " ({})".format(", ".join(kinds)) if kinds else ""),
                 file=sys.stderr,
