@@ -8,6 +8,7 @@ and ends with what you can reuse elsewhere and what the study does *not* establi
 |---|---|---|---|---|
 | 1 | [A revised index announcement, and the stock that stopped trading](01-index-revision-to-corporate-action.md) | Point-in-time event data: keep a backtest from knowing an index change before it was published, and label a deleted stock by what holders actually received (cash, successor shares, nothing) instead of dropping it | Python 3.11+, no packages, offline | ~10 min |
 | 2 | [Count every trial: how a search manufactures a Sharpe ratio](02-count-every-trial.md) | Multiple testing: verify and deflate the committed record of every backtest, then run a search on synthetic noise and see its winner judged against the whole search versus alone | the research venv (numpy, pandas), offline | ~10 min |
+| 3 | [Execution assumptions: what a bracket must win, and what one cost number misses](03-execution-assumptions.md) | Execution modelling: the break-even win rate of a bracket after costs, why reward-to-risk is not enough, how a median-price cost under-charges a dip-buyer's real trades, and what a stop does not bound | Python 3.11+, no packages, offline | ~5 min |
 
 **Each tutorial is a test.** `tests/test_tutorials.py` runs every command block with
 [`tests/tutorial_check.py`](../../tests/tutorial_check.py) and fails if a command errors, an

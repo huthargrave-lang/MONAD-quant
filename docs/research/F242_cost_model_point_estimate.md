@@ -117,4 +117,6 @@ Two figures above were corrected by [F245 § "A correction to F242"](F245_bracke
 the trade-level understatement is **11.1%** (not 10.7%) and the trade entry median **$61.76** (not
 $61.87); the guard pins the corrected value. Every other figure recomputes as written
 ([reproduction index R8](../REPRODUCE.md#r8-does-one-fixed-cost-per-backtest-get-a-dip-buyers-trading-costs-right)).
-The web node `F242` still carries the uncorrected figures; the correction lives in `F245`.
+The web node `F242` still carries the uncorrected figures; the correction lives in `F245`. The
+model quoted at the top as `sweep.py:228-245` is at `sweep.py:246-262` on 2026-11-28 (same code,
+moved down by later edits).

@@ -287,6 +287,7 @@ writeup and the web, not on a run a reader can repeat.
 **Study:** [F179 break-even table](research/F179_breakeven_table.md) · nodes `F179`, `F220`,
 `F17`.
 **Kind / inputs:** recomputation · committed (`config.ASSETS` band constants) · stdlib.
+Walkthrough: [tutorial 3](tutorials/03-execution-assumptions.md), section 1.
 
 ```bash
 python3 -m unittest tests.test_f179_breakeven_table 2>&1 | tail -1
@@ -319,7 +320,8 @@ correction in [F245 § "A correction to F242"](research/F245_bracket_nonfill_roo
 nodes `F242`, `F245`, `H24`, `H25`.
 **Kind / inputs:** recomputation from committed derived data — the archived paper run's
 `signal_history.jsonl` (543 TQQQ bars) and `trades.jsonl` (65 trades) under
-`data/live_runs/archive_2026-06-18_pre_clean_run/` · committed · stdlib.
+`data/live_runs/archive_2026-06-18_pre_clean_run/` · committed · stdlib. Walkthrough:
+[tutorial 3](tutorials/03-execution-assumptions.md), section 2.
 
 ```bash
 python3 -m unittest tests.test_f242_cost_model_point_estimate 2>&1 | tail -1
