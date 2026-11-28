@@ -77,6 +77,15 @@ class TheReproductionIndexRunsTests(unittest.TestCase):
         self.assertGreaterEqual(sum(1 for b in index.runnable if b.expected is not None), 6)
         self.assertGreaterEqual(sum(1 for b in index.blocks if b.skip), 3)
 
+    def test_every_skipped_block_says_what_it_needs(self):
+        """A block the check does not run must tell the reader why, in the visible text."""
+        for block in tutorial_check.parse(self.INDEX).blocks:
+            if block.skip:
+                last = block.code.strip().splitlines()[-1]
+                self.assertRegex(last, r"#\s*(public network|private snapshot)",
+                                 "skipped block at line {} does not say what it needs".format(
+                                     block.line))
+
 
 class TheCheckerIsNotVacuousTests(unittest.TestCase):
     def setUp(self):

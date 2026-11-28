@@ -12,8 +12,9 @@ what it prints, and what that proves — and records what was verified, when, an
 (`unshare -n`) and an empty private `/tmp`, on Python 3.13.18 (stdlib-only entries also on
 3.11.18); git-history figures (R20) from a full, unshallowed clone. Public data hosts (Yahoo, FRED, SEC, Nasdaq) were unreachable from that environment,
 so **no entry below was freshly replayed from a vendor or government source**; those rows say
-so. Blocks without a "not run in the check" note are re-run by `tests/test_tutorials.py` on
-every test run, so their expected output stays true or the suite fails.
+so. Every command block is re-run by `tests/test_tutorials.py` on every test run, so its
+expected output stays true or the suite fails — except blocks whose command ends in a
+`# public network` or `# private snapshot` comment, which need inputs a clean clone lacks.
 
 ## What the labels mean
 
@@ -218,9 +219,10 @@ venv/bin/python tools/index_membership_event_pilot.py --batch ndx-2024-12   # pu
 
 **Shows:** the pooled figures (for example the −0.3752 pp addition-minus-deletion difference,
 first open to implementation close) follow from the committed batch summaries. **Does not
-show:** the batch measurements. Offline, the pilot exits 1 with `RuntimeError: price download
-returned no rows` after yfinance's misleading "possibly delisted" lines. No committed tool
-generates the pooled panel file itself; the pooling is re-derived in the tests.
+show:** the batch measurements. Offline, the pilot prints yfinance's misleading "possibly
+delisted" lines and then exits 2 with "no usable price data — price download returned no rows"
+(until 2026-11-28, a `RuntimeError` traceback). No committed tool generates the pooled panel
+file itself; the pooling is re-derived in the tests.
 
 ### R5. Can SEC acceptance times be turned into tradable times without SEC access?
 
