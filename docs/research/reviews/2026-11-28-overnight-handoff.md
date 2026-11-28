@@ -215,3 +215,39 @@
     (SPLK reads `symbol_scoped_acquired_2024`).
 - Review clones were left under `/home/user/repro-audit/` (outside the checkout; disposable).
 - Next: final full suite in a CI-like clone at HEAD, then the remaining-issues list.
+
+### C8 — 2026-11-28 05:20 UTC (00:20 ET) — second review closed, fifteen more entry points guarded
+
+- **Full suite at `8b56ee1`** in a CI-like fresh clone (`/root/verify/ci-8b56ee1`, venv per README,
+  `$HOME/MONAD-quant` → the clone, `local_logs/`, `ops/git_drift.sh`, full history): **3,758
+  tests OK, 85 skipped**, 678 s.
+- `afc20d4` the research site's start-here sentence names all four tutorials; `9904b03` glossary
+  entry *Vol-matched active series*.
+- **Second-tier reproducibility fix** (`c3c76a2`), found by classifying every unindexed writeup
+  (8 agents, each documented command run offline in its own clone): eight study tools raised a raw
+  `SnapshotError` for an absent private data set; six SEC labs opened never-committed EDGAR caches
+  (`FileNotFoundError`/`ValueError`); `commodity_atlas` hit an `IndexError` on an empty download;
+  and `atm_424b5_lab --financing-pressure` exited 0 with zero priced episodes, written by default
+  over its committed artifact. All now exit 2 with the reason, and the ATM run refuses before it
+  writes. The behavioural guard runs every case with its paths under a temporary directory and
+  checks nothing was written and the checkout is unchanged. REPRO-00 has a dated note.
+- **Second review** (3 lenses, 21 findings; the 9 verified by a skeptic all confirmed; the other
+  12 checked by hand: 1 wrong, the rest real or duplicates). Fixed in `c469378` and `9b138c2`:
+  - **Corrects C7:** the vol-matched verdict is *not* archived. The committed turn-of-month rule
+    (`tom -1/3`, cash off-days) holds only cash on 3,699 of 4,861 sessions, so its return there is
+    the cash leg exactly; tutorial 4 step 5 now recovers it and reproduces `F404704`'s +0.14, SPA p
+    0.74/0.72/0.68, labelled as the record labels it: a diagnostic chosen after the results.
+  - Tutorial 4 called a DSR of 0.8698 a pass; the base's floor is 0.95. Its 2020 sentence, step 4's
+    comparison and header claim were also wrong; all corrected.
+  - `tests/_git_isolation.py` accepted counts git refuses and looped on a huge count (with
+    `GIT_CONFIG_COUNT=99999999999` it grew past 3 GB; my own check that the new tests fail on the
+    old code hit the session's memory limit this way). It now parses like git and leaves any
+    refused environment untouched. `tutorial_check.py` now survives a file that does not parse
+    or times out.
+  - R6's appendix row and README now label the gap study's inputs not obtainable.
+  - **Corrects C6:** "all 54 writeups with a Reproduce line" holds for the test's pattern; a
+    looser one finds 56, and `CA_ANNOUNCE_cohort_evaluation.md` (header form the pattern misses)
+    was not in the index. It is among the 127 being classified.
+  - Refuted by hand: "the isolation docstring says twelve modules, thirteen do" — twelve test
+    modules import it; the thirteenth file is its own test.
+- Running: an adversarial re-check of all 127 classification rows (8 agents); then Appendix B.
