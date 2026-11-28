@@ -1,10 +1,33 @@
 # MONAD Quant — Research Compendium
 
-*The durable record of every research program in the base. It opened with one question —
-**does an active mean-reversion engine beat a simple static allocation, and if not, what is the
-honest product?** — answered it (no, and a static mix), and has grown into the programs mapped
-below. The rest of this file is the complete record of that opening program and its
-execution-risk sequel; the newer programs are indexed here and recorded in their own documents.*
+*The index of every study in the base and the durable record of its first program. Find a
+study by the problem it solves (the table below), by program ("Programs at a glance"), or by
+evidence node (`python3 tools/ctx.py web <ID>`); the [reproduction index](../REPRODUCE.md) says
+what each one needs to re-run. The base opened with one question — **does an active
+mean-reversion engine beat a simple static allocation, and if not, what is the honest
+product?** — answered it (no, and a static mix), and has grown into the programs mapped below.
+From "The opening program" onward, this file is the complete record of that program and its
+execution-risk sequel; the newer programs are recorded in their own documents.*
+
+## Find a study by the problem it solves
+
+Each row starts from a problem an outside researcher brings, not from this base's history. "Read first" is the transferable lesson or method; "Run it" points at the
+[reproduction index](../REPRODUCE.md) entry that says what the command needs and what a run shows (R-numbers), or at a runnable tutorial.
+
+| The problem you bring | Read first | Studies here | Run it |
+|---|---|---|---|
+| A backtest that may use an announcement before it was public | [METHODS §3](../METHODS.md#3-leak-free-construction) | [IX-01](IX01_nasdaq_2023_revision_ledger.md) (revision-aware index events), [CA-01 clock separation](CA01_state_vector_clock_separation.md), [Form 25 timing](F25TIME_form25_timing.md), [vol20 decision-time audit](D6_volatility_decision_time_audit.md) | [tutorial 1](../tutorials/01-index-revision-to-corporate-action.md); [R1](../REPRODUCE.md#r1-what-did-an-index-announcement-say-on-each-day), [R3](../REPRODUCE.md#r3-when-did-each-corporate-action-fact-become-knowable) |
+| Acquired, bankrupt or renamed stocks that vanish from the data | [tutorial 1](../tutorials/01-index-revision-to-corporate-action.md) §3–5; [glossary](../GLOSSARY.md), "Consideration leg" | [CA-00](CA00_corporate_action_outcome_lab.md) and [its terminal-value and coverage record](CA00_terminal_value_and_coverage.md), [CA-01](CA01_sec_form25_state_machine.md), [Form 25 population](CA_CLOCK100_form25_population.md), [corporate-action gap audit](D6_corporate_action_gap_audit.md) | [R2](../REPRODUCE.md#r2-what-did-holders-of-a-vanished-stock-receive), [R3](../REPRODUCE.md#r3-when-did-each-corporate-action-fact-become-knowable) |
+| Intraday data that may not represent what you will trade | [LESSONS §1](../LESSONS.md#1-validate-that-your-data-represent-what-you-will-trade-before-believing-any-intraday-edge) | [study #10, live vs backtest reconciliation](D6_live_backtest_reconciliation.md) (`F13`/`F14`), [bar continuity](F264_bar_continuity.md) | archived (needs the Pi's export) |
+| Choosing the benchmark that would kill your strategy | [LESSONS §2](../LESSONS.md#2-a-real-signal-is-not-a-tradable-edge-the-benchmark-that-kills-most-timing-is-a-trivial-static-blend), [LESSONS §7](../LESSONS.md#7-benchmark-every-risk-classifier-against-trivial-nulls-and-report-exposure-removed-beside-tail-capture) | [study #2, active vs 60/40](D6_active_vs_6040_study.md), [study #1, power and equivalence](D6_power_equivalence_study.md), [simple risk-classifier benchmarks](D6_simple_risk_classifier_benchmarks.md) | [R9](../REPRODUCE.md#r9-does-an-active-daily-mean-reversion-engine-beat-a-static-6040) |
+| Significance on autocorrelated returns | [LESSONS §4](../LESSONS.md#4-naive-t-statistics-on-autocorrelated-returns-overstate-significance-about-threefold), [METHODS §5](../METHODS.md#5-uncertainty) | [study #1](D6_power_equivalence_study.md), the shared [`uncertainty` module](../../src/backtest/uncertainty.py) | [R12](../REPRODUCE.md#r12-how-wide-is-the-uncertainty-around-a-backtests-headline-numbers) |
+| Counting every trial and deflating by the search | [LESSONS §5](../LESSONS.md#5-count-every-trial--and-measure-the-power-of-your-multiplicity-rule-before-trusting-it), [METHODS §6](../METHODS.md#6-multiple-testing) | [the trial ledger](trials/README.md), [the deflation-rule decision](DEFLATION_RULE_QUESTION.md) | [R14](../REPRODUCE.md#r14-is-the-record-of-every-trial-intact), [R15](../REPRODUCE.md#r15-what-is-a-recorded-result-worth-after-deflating-by-its-familys-search) |
+| Execution assumptions: stops, overnight gaps, fills, costs | [LESSONS §3](../LESSONS.md#3-in-mean-reversion-the-exit-not-the-entry-is-the-lever), [LESSONS §6](../LESSONS.md#6-a-tight-stop-does-not-bound-overnight-risk-in-a-leveraged-etf-gap-tails-scale-with-leverage), [LESSONS §8](../LESSONS.md#8-live-is-not-executed-and-a-simulator-can-be-provably-wrong-while-the-correction-stays-unidentifiable), [METHODS §4](../METHODS.md#4-the-execution-model) | [overnight gap risk (#16)](D6_overnight_gap_risk_study.md), [execution semantics (#17)](D6_execution_semantics_study.md), [break-even table](F179_breakeven_table.md), [cost model](F242_cost_model_point_estimate.md) | [R6](../REPRODUCE.md#r6-how-much-overnight-loss-does-an-exact-stop-backtest-hide), [R7](../REPRODUCE.md#r7-what-win-rate-does-a-bracket-need-to-break-even-after-costs), [R8](../REPRODUCE.md#r8-does-one-fixed-cost-per-backtest-get-a-dip-buyers-trading-costs-right) |
+| Metrics that look comparable across studies but are not | [LESSONS §9](../LESSONS.md#9-two-metric-conventions-in-one-corpus-silently-make-its-numbers-incommensurable) | the return-convention lab (`F147`, `F153`; [shared methodology](#the-shared-methodology)) | [R13](../REPRODUCE.md#r13-do-log--and-simple-return-sharpe-ratios-differ-enough-to-matter) |
+| Freezing a protocol before the data | [LESSONS §13](../LESSONS.md#13-freeze-the-protocol-before-the-data-and-let-a-skeptic-rule), [METHODS §7](../METHODS.md#7-pre-registration-and-admission) | [pre-registrations](prereg/README.md), [CEF product protocol](CEF_PRODUCT_PROTOCOL.md), [O4 board ruling](O4_board_ruling.md) | [R16](../REPRODUCE.md#r16-what-is-registered-objected-to-and-admitted), [R17](../REPRODUCE.md#r17-does-the-cef-discount-search-report-replay) |
+| Keeping a research record honest through its corrections | [LESSONS §14](../LESSONS.md#14-supersede-never-delete--and-make-the-graph-police-reliance-on-retracted-claims), [METHODS §9](../METHODS.md#9-the-evidence-graph) | [Context Kit](../../CONTEXT_KIT.md), [the portable example](../../examples/minimal-research-web/README.md), [EPI-00](EPI00_epistemic_audit.md) | [R18](../REPRODUCE.md#r18-is-the-evidence-graph-consistent-and-what-does-it-currently-conclude), [R19](../REPRODUCE.md#r19-can-the-kit-run-on-a-research-web-that-is-not-this-one), [R20](../REPRODUCE.md#r20-how-much-of-the-corpus-traces-to-its-evidence-and-how-often-are-claims-revised) |
+| Publishing research on data you may not redistribute | [METHODS §2](../METHODS.md#2-data-contracts) | [data contracts](data/README.md), [redistribution audit](DATA_REDISTRIBUTION_AUDIT.md), decision `D13` | [start step](../REPRODUCE.md#start-here-which-data-sets-does-your-checkout-hold) |
+| Whether a corpus can reproduce its own results | [METHODS §10](../METHODS.md#10-reproducibility-and-its-limits) | [REPRO-00](REPRO00_market_data_reproducibility.md), [NUM-00](NUM00_numeric_provenance.md) | [the whole index](../REPRODUCE.md) |
 
 ## Programs at a glance
 

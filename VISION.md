@@ -21,6 +21,7 @@ Before the direction, the inventory. None of these requires the bot, a broker, o
 
 | You want to… | Start with |
 |---|---|
+| Find the study that addresses your problem (look-ahead, survivorship, benchmark choice, execution assumptions, multiple testing) | the [problem map](docs/research/README.md#find-a-study-by-the-problem-it-solves) at the top of the compendium |
 | See the method work on a real case, offline, in ten minutes | [Tutorial 1](docs/tutorials/01-index-revision-to-corporate-action.md): point-in-time index revisions and corporate-action outcomes from committed fixtures |
 | Know which results you can re-run, and with what data | The [reproduction index](docs/REPRODUCE.md): each entry says whether it needs committed fixtures only, a live public fetch, or an exact private snapshot |
 | Borrow a method: leak-free construction, execution modelling, block-bootstrap uncertainty, multiple-testing deflation, pre-registration and admission | [`docs/METHODS.md`](docs/METHODS.md), every formula and constant cited to code |

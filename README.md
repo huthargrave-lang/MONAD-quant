@@ -15,7 +15,7 @@
 > long-only mean-reversion trading engine ships with it as the **reference test bench** the
 > methodology was built on and proven against.
 >
-> **Start here:** [tutorial 1](docs/tutorials/01-index-revision-to-corporate-action.md) (runnable, offline, ten minutes) · [`docs/LESSONS.md`](docs/LESSONS.md) (what transfers, fact-checked) · [`docs/METHODS.md`](docs/METHODS.md) (how results are made) · [`docs/GLOSSARY.md`](docs/GLOSSARY.md) · [`VISION.md`](VISION.md) (direction) · [`docs/DIRECTIONS.md`](docs/DIRECTIONS.md) (ranked next steps and program focus) · [research compendium](docs/research/README.md) ·
+> **Start here:** [tutorial 1](docs/tutorials/01-index-revision-to-corporate-action.md) (runnable, offline, ten minutes) · [reproduction index](docs/REPRODUCE.md) (what re-runs, with which data) · [`docs/LESSONS.md`](docs/LESSONS.md) (what transfers, fact-checked) · [`docs/METHODS.md`](docs/METHODS.md) (how results are made) · [`docs/GLOSSARY.md`](docs/GLOSSARY.md) · [`VISION.md`](VISION.md) (direction) · [`docs/DIRECTIONS.md`](docs/DIRECTIONS.md) (ranked next steps and program focus) · [research compendium](docs/research/README.md) ·
 > [`SCHEMA.md`](SCHEMA.md) (graph model) · [`CONTRIBUTING.md`](CONTRIBUTING.md) (how a study gets made) ·
 > [`AGENT_INDEX.md`](AGENT_INDEX.md) (agent entry point) · [research site](https://huthargrave-lang.github.io/MONAD-quant/) ·
 > [`docs/REFERENCE_ENGINE.md`](docs/REFERENCE_ENGINE.md) (the test-bench engine)
@@ -34,6 +34,25 @@ no packages, no network, no keys; every command and output is checked by
 
 ---
 
+## Find a study by the problem it solves
+
+| The problem you bring | Start with | Then run |
+|---|---|---|
+| A backtest that may know an announcement before it was public | [methods §3](docs/METHODS.md#3-leak-free-construction); the IX-01 and CA-01 event labs | [tutorial 1](docs/tutorials/01-index-revision-to-corporate-action.md) |
+| Acquired, bankrupt or renamed stocks vanishing from the data | the CA-00 outcome lab (typed consideration legs, not a delisting return) | [tutorial 1](docs/tutorials/01-index-revision-to-corporate-action.md), §3–5 |
+| Picking the benchmark that would kill your strategy | [lesson 2](docs/LESSONS.md#2-a-real-signal-is-not-a-tradable-edge-the-benchmark-that-kills-most-timing-is-a-trivial-static-blend), [lesson 7](docs/LESSONS.md#7-benchmark-every-risk-classifier-against-trivial-nulls-and-report-exposure-removed-beside-tail-capture) | [index R9](docs/REPRODUCE.md#r9-does-an-active-daily-mean-reversion-engine-beat-a-static-6040) (needs Yahoo) |
+| Execution assumptions: stops, overnight gaps, fills, costs | [lesson 6](docs/LESSONS.md#6-a-tight-stop-does-not-bound-overnight-risk-in-a-leveraged-etf-gap-tails-scale-with-leverage), [lesson 8](docs/LESSONS.md#8-live-is-not-executed-and-a-simulator-can-be-provably-wrong-while-the-correction-stays-unidentifiable), [methods §4](docs/METHODS.md#4-the-execution-model) | [index R7–R8](docs/REPRODUCE.md#r7-what-win-rate-does-a-bracket-need-to-break-even-after-costs) (offline) |
+| Significance on autocorrelated returns | [lesson 4](docs/LESSONS.md#4-naive-t-statistics-on-autocorrelated-returns-overstate-significance-about-threefold), [methods §5](docs/METHODS.md#5-uncertainty) | [index R12](docs/REPRODUCE.md#r12-how-wide-is-the-uncertainty-around-a-backtests-headline-numbers) |
+| Counting every trial and deflating by the search | [lesson 5](docs/LESSONS.md#5-count-every-trial--and-measure-the-power-of-your-multiplicity-rule-before-trusting-it), [methods §6](docs/METHODS.md#6-multiple-testing) | [index R14–R16](docs/REPRODUCE.md#r14-is-the-record-of-every-trial-intact) (offline) |
+| Freezing the protocol before the data | [lesson 13](docs/LESSONS.md#13-freeze-the-protocol-before-the-data-and-let-a-skeptic-rule), [methods §7](docs/METHODS.md#7-pre-registration-and-admission) | [index R16](docs/REPRODUCE.md#r16-what-is-registered-objected-to-and-admitted) |
+| Keeping a research record honest through corrections — in your own repository | [lesson 14](docs/LESSONS.md#14-supersede-never-delete--and-make-the-graph-police-reliance-on-retracted-claims), [`CONTEXT_KIT.md`](CONTEXT_KIT.md) | [the portable example](examples/minimal-research-web/README.md) (offline) |
+
+The [compendium's version of this table](docs/research/README.md#find-a-study-by-the-problem-it-solves)
+lists more problems and every study behind each; the [reproduction index](docs/REPRODUCE.md)
+says what each command needs and what a run shows.
+
+---
+
 ## What is in the base
 
 | Layer | What it is | Where |
@@ -48,6 +67,50 @@ no packages, no network, no keys; every command and output is checked by
 
 Snapshot as of 2026-10-29: 956 recorded trials across 66 families; 4 hypotheses registered under
 the admission gate (`venv/bin/python tools/edge_scorecard.py` for the live figures).
+
+---
+
+## How a result gets made
+
+Every study follows the same disciplines, enforced in code rather than promised in prose
+(the compendium's [methodology section](docs/research/README.md#the-shared-methodology)
+records which guarantees are machine-checked and which are process):
+
+```
+frozen data ──> counted evaluator ──> trial ledger ──> relative statistics ──> web finding
+  DS-<sha>         (refuses to run      one family per     active vs the domain's      note.py
+                    without a trial)     domain + version    benchmark: SPA, DSR, eras    (lint-gated)
+```
+
+- **Deterministic, re-runnable artifacts** — each study is a committed CLI tool
+  (`tools/*_study.py`, `tools/*_lab.py`; seed=0), not a notebook. Deterministic *given its
+  inputs*: the governance and fixture-based studies use committed or content-addressed data,
+  while many market-data studies re-fetch vendor panels that are not committed — the
+  [reproduction index](docs/REPRODUCE.md) says which.
+- **Leak-free by construction** — entries and weights use only lagged information; windows
+  verified byte-identical to truncated recomputation; decision-time availability is proven,
+  not inferred from a `.shift(1)` in source.
+- **Uncertainty on every claim** — paired block-bootstrap CIs on the difference against the
+  benchmark (implemented in the studies' own code, e.g. `paired_sharpe_diff_boot()` in
+  [`tools/power_study.py`](tools/power_study.py)), single-series bands from a shared,
+  unit-tested module ([`src/backtest/uncertainty.py`](src/backtest/uncertainty.py)); family-wise
+  corrections and Deflated Sharpe against everything the family tried.
+- **Pre-registration** — protocol, benchmark, window, costs, and pass criterion frozen and
+  committed before the data is loaded; the admission gate judges only against the frozen spec.
+- **Adversarial review** — the allocation studies were attacked by independent multi-lens
+  skeptic panels; later programs convene statistics / mechanics / adversary boards whose
+  amendments and rulings are recorded in the writeups. Forced corrections are folded into
+  the tool, not caveated around.
+- **Supersession, not revisionism** — overturned claims are tombstoned with a reason and
+  every citation is re-pointed; `ctx web --lint` fails the build on stale cites.
+- **Rights-aware data** — vendor observations whose terms grant no redistribution right are
+  never committed or published; frozen datasets are content-addressed so a trial names
+  exact bytes ([`docs/research/data/README.md`](docs/research/data/README.md)).
+
+[`docs/METHODS.md`](docs/METHODS.md) is the paper-style methods section with every formula and
+constant cited to the code; [`docs/GLOSSARY.md`](docs/GLOSSARY.md) defines the vocabulary;
+[`CONTRIBUTING.md`](CONTRIBUTING.md) walks through the workflow end to end. To lift the Context Kit
+into another repository, start from [`examples/minimal-research-web/`](examples/minimal-research-web/README.md).
 
 ---
 
@@ -163,50 +226,6 @@ Each row links to a deterministic, re-runnable study and its graph nodes.
 | Sweep/holdout winners are **selection-biased best-of-many**; live-vs-backtest gaps decompose into measurable causes (bar frequency dominated here) | Reconcile live to backtest quantitatively before blaming execution | F2/F28/F43 |
 
 </details>
-
----
-
-## How a result gets made
-
-Every study follows the same disciplines, enforced in code rather than promised in prose
-(the compendium's [methodology section](docs/research/README.md#the-shared-methodology)
-records which guarantees are machine-checked and which are process):
-
-```
-frozen data ──> counted evaluator ──> trial ledger ──> relative statistics ──> web finding
-  DS-<sha>         (refuses to run      one family per     active vs the domain's      note.py
-                    without a trial)     domain + version    benchmark: SPA, DSR, eras    (lint-gated)
-```
-
-- **Deterministic, re-runnable artifacts** — each study is a committed CLI tool
-  (`tools/*_study.py`, `tools/*_lab.py`; seed=0), not a notebook. Deterministic *given its
-  inputs*: the governance and fixture-based studies use committed or content-addressed data,
-  while many market-data studies re-fetch vendor panels that are not committed — the
-  [reproduction index](docs/REPRODUCE.md) says which.
-- **Leak-free by construction** — entries and weights use only lagged information; windows
-  verified byte-identical to truncated recomputation; decision-time availability is proven,
-  not inferred from a `.shift(1)` in source.
-- **Uncertainty on every claim** — paired block-bootstrap CIs on the difference against the
-  benchmark (implemented in the studies' own code, e.g. `paired_sharpe_diff_boot()` in
-  [`tools/power_study.py`](tools/power_study.py)), single-series bands from a shared,
-  unit-tested module ([`src/backtest/uncertainty.py`](src/backtest/uncertainty.py)); family-wise
-  corrections and Deflated Sharpe against everything the family tried.
-- **Pre-registration** — protocol, benchmark, window, costs, and pass criterion frozen and
-  committed before the data is loaded; the admission gate judges only against the frozen spec.
-- **Adversarial review** — the allocation studies were attacked by independent multi-lens
-  skeptic panels; later programs convene statistics / mechanics / adversary boards whose
-  amendments and rulings are recorded in the writeups. Forced corrections are folded into
-  the tool, not caveated around.
-- **Supersession, not revisionism** — overturned claims are tombstoned with a reason and
-  every citation is re-pointed; `ctx web --lint` fails the build on stale cites.
-- **Rights-aware data** — vendor observations whose terms grant no redistribution right are
-  never committed or published; frozen datasets are content-addressed so a trial names
-  exact bytes ([`docs/research/data/README.md`](docs/research/data/README.md)).
-
-[`docs/METHODS.md`](docs/METHODS.md) is the paper-style methods section with every formula and
-constant cited to the code; [`docs/GLOSSARY.md`](docs/GLOSSARY.md) defines the vocabulary;
-[`CONTRIBUTING.md`](CONTRIBUTING.md) walks through the workflow end to end. To lift the Context Kit
-into another repository, start from [`examples/minimal-research-web/`](examples/minimal-research-web/README.md).
 
 ---
 

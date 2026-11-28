@@ -26,9 +26,22 @@ resolves it stop-first (`ambiguous_same_bar`) unless the `upper_bound` mode is s
 every result reports its count. [`../src/strategy/engine.py:339`](../src/strategy/engine.py);
 [`research/ENGINE_V3_QUESTION.md` (a)–(b)](research/ENGINE_V3_QUESTION.md).
 
+**Archived result** — A recorded result whose inputs a clone cannot obtain (an uncommitted
+vendor panel, a deleted `/tmp` cache, a private export); the committed writeup, derived
+artifacts and hashes are its record. One of the reproduction index's labels, beside *fixture
+demonstration*, *integrity check*, *recomputation* and *fresh replay*.
+[`REPRODUCE.md` → What the labels mean](REPRODUCE.md#what-the-labels-mean).
+
 **Area** — A named ownership region of the code in the manifest (`live_trader`, `signals`,
 `backtest`, …) with its summary, files, entrypoints, tests and whether edits need approval.
 [`../context_map.json` `areas`](../context_map.json); [`../CONTEXT_KIT.md`](../CONTEXT_KIT.md).
+
+**As-of query** — `events(batch, as_of_revision)`: for each logical event, the latest version
+whose revision is no later than the requested knowledge state, so a backtest sees only what was
+published by then; later revisions append `assert`/`retract` versions and never edit a row.
+[`../tools/research_event_ledger.py` `events_as_of()`](../tools/research_event_ledger.py);
+[`research/IX01_nasdaq_2023_revision_ledger.md` §Query semantics](research/IX01_nasdaq_2023_revision_ledger.md#query-semantics);
+[tutorial 1](tutorials/01-index-revision-to-corporate-action.md).
 
 **Attest-evaluator** — The forward-watch command that records an `evaluator_change` line when
 the pinned engine sources change; `log` refuses to run until the change is attested. It
@@ -37,7 +50,10 @@ requires the private store and zero skipped watch tests.
 
 **Block bootstrap** — A moving-block resample (`n // block` blocks with replacement) that
 preserves short-range autocorrelation; the studies use block 20, B 5000, seed 0, paired across
-legs. [`../src/backtest/uncertainty.py:112`](../src/backtest/uncertainty.py); [`research/README.md:216`](research/README.md).
+legs (`paired_sharpe_diff_boot()`, [`../tools/power_study.py:125`](../tools/power_study.py)); the
+shared module's single-series version defaults to B 2000.
+[`../src/backtest/uncertainty.py:112`](../src/backtest/uncertainty.py);
+[`research/README.md` → The shared methodology](research/README.md#the-shared-methodology).
 
 **Board** — A ruling on a hypothesis's objections by three independent adjudicators (not the
 author, not the refuter), read-only, judged against the claim as registered; stored as
@@ -58,6 +74,13 @@ node may not aim it at a superseded one. [`../SCHEMA.md` §5a](../SCHEMA.md).
 **Clock class** — The FD-00 fixture enum for a filing's acceptance time: `second`,
 `legacy_midnight_display`, `not_public_event_time`, or null. It decides which tradable-time
 policy applies. [`../src/research/edgar_ledger.py:22-27`](../src/research/edgar_ledger.py), [`:523`](../src/research/edgar_ledger.py).
+
+**Consideration leg** — One component of what a holder receives when a security ends: fixed
+cash, successor shares at a ratio, a distributed spin-off security, a cancellation, or identity
+continuity under a new ticker. Terminal value is the sum of the legs, and resolution fails
+closed when a leg's price is missing; a numeric zero needs explicit no-consideration evidence
+(`F115`). [`../tools/corporate_action_outcome_lab.py` `resolve_terminal_value()`](../tools/corporate_action_outcome_lab.py);
+[`research/CA00_corporate_action_outcome_lab.md`](research/CA00_corporate_action_outcome_lab.md); decision `D14`.
 
 **Content-addressed** — Named by the hash of its bytes. A data set is `<PREFIX>-<sha>` with the
 sha of the decompressed CSV; a trial bundle is named by the sha of its canonical JSON.

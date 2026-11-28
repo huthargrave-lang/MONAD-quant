@@ -90,3 +90,22 @@
   `ctx claims` and `ctx stale` byte-identical to baseline; `ctx drift` 0 problems; front-door
   links 12 files, 0 broken; tutorial 1 and the index pass `tests/tutorial_check.py`.
 - Next: correct the blanket reproduction claims in README, compendium, METHODS, LESSONS.
+
+### C3 — 2026-11-28 03:25 UTC (22:25 ET) — index `5c5015d`, claims `a3f6bbf`, framing next commit
+
+- `5c5015d`: `docs/REPRODUCE.md` (20 entries + start step), checkers under `tests/`, offline
+  self-check fixes. `a3f6bbf`: blanket reproduction claims corrected in README, compendium,
+  METHODS, LESSONS; dated notes on six writeups (header lines edited in place, notes appended, so
+  no cited line moves).
+- Framing (this commit): a "Find a study by the problem it solves" map — 12 rows in the
+  compendium (now its opening, ahead of the program record), 8 in README right after "Try it";
+  README's "How a result gets made" moved ahead of the program and results tables (headings and
+  anchors unchanged); LESSONS opens with a by-topic index; GLOSSARY gains *Archived result*,
+  *As-of query*, *Consideration leg* and a corrected *Block bootstrap*; AGENT_INDEX routes outside
+  readers and lists the two checkers; VISION links the map.
+- Found and corrected on the way: the `edgar-ledger` branch exists on GitHub but is an orphan
+  holding only its bootstrap README (`2b9f67f`), so "no ledger rows" holds while "a clone has no
+  such branch" did not — R5 and the verify notice now say how to check it.
+- Checks: front-door links 13 files, 0 broken; tutorial and index pass the checker; ctx drift 0;
+  doc-topology, context-map, edit-policy, route-vocabulary guards OK.
+- Next: item 4 — fresh-checkout quickstart, full suite in a CI-like layout, tutorial 2.

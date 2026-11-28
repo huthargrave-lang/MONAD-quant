@@ -39,6 +39,8 @@ venv/bin/python tools/ctx.py related <node|query>  # semantic search: nodes most
 venv/bin/python tools/ctx.py uncaptured            # strategy/research commits since the web last moved — what to capture via note.py
 venv/bin/python tools/ctx.py init [--write]        # scaffold the context layer for a fresh repo (the kit's portability entrypoint)
 venv/bin/python tools/ctx.py --repo <path> <cmd>   # any subcommand against ANOTHER checkout (top-level option; worked example: examples/minimal-research-web/README.md)
+python3 tests/tutorial_check.py [FILE]             # run a tutorial (docs/tutorials/NN-*.md) or docs/REPRODUCE.md end to end against its expected output
+python3 tests/doc_links.py --front-door            # broken relative links / heading anchors in the reader-facing docs (README, LESSONS, METHODS, the index, tutorials, ...)
 venv/bin/python tools/note.py add --kind F --title "..." --body "..." [--link ID:type] [--commit]   # capture a finding into the web (dry-run by default)
 venv/bin/python tools/note.py supersede <OLD> --by <NEW> [--reason <code>] [--commit]   # mark a node superseded (write-fenced, lint-gated)
 venv/bin/python tools/note.py link <SRC> <TGT> --type <edge> [--commit]   # add ONE typed edge to an existing node (e.g. F140 H27 --type supports)
@@ -92,6 +94,11 @@ Machine-readable routing/invariants live in **`context_map.json`** (kept honest 
 - **The research base itself:** `README.md` (programs + selected results), `docs/research/README.md`
   (compendium), `CONTRIBUTING.md` (how a study is frozen, counted, recorded, admitted),
   `docs/REFERENCE_ENGINE.md` (the engine as a documented test bench).
+- **For an outside reader** (send them here, not through the engine's history):
+  `docs/tutorials/` (runnable, offline, checked by `tests/test_tutorials.py`),
+  `docs/REPRODUCE.md` (what each study's command needs — committed fixtures, a live fetch or a
+  private snapshot — and what a run shows), and the "Find a study by the problem it solves" table
+  in `docs/research/README.md`; then `docs/LESSONS.md`, `docs/METHODS.md`, `docs/GLOSSARY.md`.
 
 ## Non-negotiable invariants (also asserted in CI)
 - **Paper only.** API port **7497**; the live port **7496 must never be used**. `config.LIVE_PAPER_MODE=True`, symbol **TQQQ**.
