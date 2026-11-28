@@ -353,6 +353,13 @@ redemption terms, 63 sessions without a vintage); nothing may be logged after it
 anniversaries before it are kept. [`../src/research/forward_watch.py:78`](../src/research/forward_watch.py);
 [`research/METAL_TRUST_FORWARD_WATCH.md` §Evaluation, stated in advance (VOID)](research/METAL_TRUST_FORWARD_WATCH.md).
 
+**Vol-matched active series** — The strategy's excess-over-cash return minus the reference's,
+scaled to the strategy's volatility: `xs − (σ(xs)/σ(xr))·xr`. Its mean is positive exactly
+when the strategy's Sharpe beats the reference's, so a rule that only holds more (or less) of a
+rising asset than the benchmark gains nothing. It needs the cash series. Reported beside the
+plain *active series*. [`../src/research/allocation_stats.py:59`](../src/research/allocation_stats.py);
+worked example in [tutorial 4](tutorials/04-choose-the-benchmark.md), step 5.
+
 **Window open** — The `window_open` line: the first session after the watch's spec reached the
 deploy branch, dated by the first-parent commit so a window cannot open retroactively.
 [`../tools/forward_watch.py:15-19`](../tools/forward_watch.py), [`:55-60`](../tools/forward_watch.py).
