@@ -22,6 +22,12 @@ point that consumes a `data_cache` loader routes its `__main__` through `run_gua
 sweep, with a non-vacuity floor), and each such entry point, run with its fetches forced to
 fail, exits 2 without a traceback (behavioral, network-independent: yfinance and HTTP reads are
 disabled inside the subprocess, and caches on the machine are bypassed).
+
+A second pass the same day, run while classifying every writeup for the index, found fifteen
+more entry points ending in a traceback: eight study tools raised `SnapshotError` for an absent
+private data set, six SEC labs opened a never-committed EDGAR cache, and `commodity_atlas` hit an
+`IndexError` on an empty download; `atm_424b5_lab --financing-pressure` exited 0 having priced
+nothing. `BEHAVIORAL_CASES` runs each with every path it could touch under a temporary directory.
 """
 import contextlib
 import io
@@ -108,6 +114,30 @@ class RunGuardedTests(unittest.TestCase):
         self.assertIn("no usable price data", err.getvalue())
         self.assertIn("probe fetch: only 0 rows", err.getvalue())
 
+    def test_a_missing_private_snapshot_exits_2_with_the_store_message(self):
+        sys.path.insert(0, str(ROOT))
+        from src.research.data_store import SnapshotError
+
+        def main():
+            raise SnapshotError("no DS data set 18cef1625c3c ... restore the store with "
+                                "`tools/data_inventory.py import <archive>`")
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), self.assertRaises(SystemExit) as ctx:
+            data_cache.run_guarded(main)
+        self.assertEqual(ctx.exception.code, 2)
+        self.assertIn("could not load its data", err.getvalue())
+        self.assertIn("tools/data_inventory.py import", err.getvalue())
+
+    def test_a_missing_input_is_not_reported_as_price_data(self):
+        def main():
+            raise data_cache.MissingInputError("probe needs 1 input(s) that are not in this checkout")
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), self.assertRaises(SystemExit) as ctx:
+            data_cache.run_guarded(main)
+        self.assertEqual(ctx.exception.code, 2)
+        self.assertIn("inputs are not in this checkout", err.getvalue())
+        self.assertNotIn("no usable price data", err.getvalue())
+
     def test_a_real_defect_still_raises(self):
         def main():
             raise ValueError("a bug, not missing data")
@@ -144,8 +174,9 @@ def _loader_modules():
             if "data_cache.load_cached_frame(" in p.read_text(encoding="utf-8", errors="ignore")}
 
 
-#: `data_cache.<name>` used as code — not the file name `data_cache.py` in prose.
-USES_DATA_CACHE = re.compile(r"\bdata_cache\.(?!py\b)[A-Za-z_]")
+#: `data_cache.<name>` used as code — not the file name `data_cache.py` in prose — or the
+#: on-demand `_data_cache().<name>` of a lab the tests load by file path.
+USES_DATA_CACHE = re.compile(r"\bdata_cache\.(?!py\b)[A-Za-z_]|\b_data_cache\(\)\.[A-Za-z_]")
 
 
 def _entry_points():
@@ -183,7 +214,52 @@ class EveryDataConsumingEntryPointIsGuardedTests(unittest.TestCase):
             "{}".format(unguarded))
 
 
-#: Entry points the behavioral test runs with forced-offline fetches, and their argv.
+#: Entry points the behavioral test runs with forced-offline fetches. Each case is (argv, the
+#: message its stderr must carry); an entry point with no case runs with no argument and must
+#: say "no usable price data". "{tmp}" is a fresh directory per case: every path a case could
+#: read or write points into it, so a machine that still holds the original run's caches
+#: cannot make a case run for real or overwrite a committed artifact.
+PRICE, ABSENT, SNAPSHOT = "no usable price data", "not in this checkout", "could not load its data"
+_DS_18CEF = "18cef1625c3c1697170f1eb87e5743d8fd702b2d3d3bdf12bb9ea30ea6383b6a"
+BEHAVIORAL_CASES = {
+    "mr_daily_lab.py": [(["gonogo"], PRICE), (["gonogolong"], PRICE), (["all"], PRICE)],
+    "commodity_atlas.py": [(["--out", "{tmp}/atlas.json"], PRICE)],
+    "atm_424b5_lab.py": [
+        (["--financing-pressure", "--corrected-output", "{tmp}/corrected.json"], PRICE),
+        (["--response", "{tmp}/absent.json", "--bundle", "{tmp}/absent-bundle",
+          "--output", "{tmp}/out.json"], ABSENT)],
+    "form4_discovery_lab.py": [(["--response", "{tmp}/absent.json", "--output", "{tmp}/o.json"], ABSENT)],
+    "nt_late_filer_lab.py": [(["--response", "{tmp}/absent.json", "--output", "{tmp}/o.json"], ABSENT)],
+    "sec_announce_population_lab.py": [
+        (["build", "--search-response", "{tmp}/absent.json", "--output", "{tmp}/o.json"], ABSENT)],
+    "sec_failed_action_lab.py": [
+        (["build", "--search-response", "{tmp}/absent.json", "--raw-cache", "{tmp}/absent-cache",
+          "--output", "{tmp}/o.json"], ABSENT)],
+    "sec_fund_exit_lab.py": [
+        (["build", "--form25-cache", "{tmp}/absent-a", "--fund-cache", "{tmp}/absent-b",
+          "--output", "{tmp}/o.json"], ABSENT)],
+    "beta_timing_control.py": [(["run", "--acknowledge-live", "H404701", "H404702",
+                                 "--json", "{tmp}/b.json"], SNAPSHOT)],
+    "convexity_control.py": [(["run", "--acknowledge-live", "H404701", "H404702",
+                               "--json", "{tmp}/c.json"], SNAPSHOT)],
+    "cef_capacity.py": [(["H404702", "--since", "2016-01-01", "--json", "{tmp}/c.json"], SNAPSHOT)],
+    "cef_etf_report.py": [(["report", "--snapshot",
+                            "c6ac870abc780a67af8e214e46b1ce1c039d790522f3e78dd488529bb5a5f88b",
+                            "--panel", "0bea95e6d65bf08824036d35b7846f80ebe24892a9a8647231f268f79d74f644",
+                            "--json", "{tmp}/r.json"], SNAPSHOT)],
+    "forward_watch.py": [(["report", "H366201"], SNAPSHOT)],
+    "credit_sleeve_mix.py": [(["--json", "{tmp}/c.json"], SNAPSHOT)],
+    "miner_tilt_replication.py": [(["--snapshot", "33bafcfd05e348e11eb5a1e9c719c1365d87530670348e34211cad7e116fd035",
+                                    "--gdx-snapshot", "6f18a1b701ffd141cc54f9413c822b8f7698a0ce597be63f5fb7fd6e1506ae5b",
+                                    "--spa-worst-p", "0.096", "--json", "{tmp}/m.json"], SNAPSHOT)],
+    "sleeve_break_even.py": [(["--json", "{tmp}/s.json"], SNAPSHOT)],
+}
+#: Read the private store first: where it holds the data set, the case would run the study
+#: (and record counted trials), so it is skipped there.
+NEEDS_ABSENT_STORE = {name for name, cases in BEHAVIORAL_CASES.items()
+                      if any(expected == SNAPSHOT for _, expected in cases)}
+#: Refuse a dirty tree before loading anything (their protocols replay only from a commit).
+NEEDS_CLEAN_TREE = {"beta_timing_control.py", "convexity_control.py"}
 #: Excluded, each for a stated reason:
 #:   overnight_gap_risk_study.py — reads its own sha-pinned /tmp caches before any
 #:     data_cache loader, so on a machine that has them it would run the full study;
@@ -191,7 +267,6 @@ class EveryDataConsumingEntryPointIsGuardedTests(unittest.TestCase):
 #:     static sweep and by the forced-offline yfinance stub only if it ran; not needed);
 #:   live_backtest_reconciliation_study.py — reads data/cache and a Pi export directly;
 #:     where those exist it runs the full study. Its preflight is tested on its own below.
-BEHAVIORAL_ARGV = {"mr_daily_lab.py": [["gonogo"], ["gonogolong"], ["all"]]}
 BEHAVIORAL_EXCLUDED = {"overnight_gap_risk_study.py", "index_membership_event_pilot.py",
                        "live_backtest_reconciliation_study.py"}
 
@@ -248,19 +323,50 @@ runpy.run_path(script, run_name="__main__")
 
 @unittest.skipUnless(HAVE_PANDAS, "the market-data studies need pandas")
 class EntryPointsExitCleanlyWhenOfflineTests(unittest.TestCase):
+    @staticmethod
+    def _private_store_holds_data():
+        store = ROOT / "local_research_data"
+        return store.is_dir() and any(store.iterdir())
+
+    @staticmethod
+    def _tree_is_dirty():
+        sys.path.insert(0, str(ROOT))
+        from src.research import trials
+        return bool(trials.code_state().get("dirty"))
+
+    @staticmethod
+    def _status():
+        return subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True,
+                              text=True).stdout
+
     def test_each_exits_2_without_a_traceback(self):
         names = sorted(set(_entry_points()) - BEHAVIORAL_EXCLUDED)
-        self.assertGreaterEqual(len(names), 12, names)
-        for name, argv in ((n, a) for n in names for a in BEHAVIORAL_ARGV.get(n, [[]])):
-            with self.subTest(entry_point=name, argv=argv):
-                proc = subprocess.run(
-                    [sys.executable, "-c", _OFFLINE_BOOTSTRAP, str(TOOLS), str(TOOLS / name)]
-                    + argv,
-                    cwd=ROOT, capture_output=True, text=True, timeout=180,
-                    env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
-                self.assertEqual(proc.returncode, 2, proc.stderr[-2000:])
-                self.assertIn("no usable price data", proc.stderr)
-                self.assertNotIn("Traceback", proc.stderr, proc.stderr[-2000:])
+        self.assertGreaterEqual(len(names), 27, names)
+        for name in names:
+            for argv, expected in BEHAVIORAL_CASES.get(name, [([], PRICE)]):
+                with self.subTest(entry_point=name, argv=argv):
+                    if name in NEEDS_ABSENT_STORE and self._private_store_holds_data():
+                        self.skipTest("local_research_data/ holds data: {} would run".format(name))
+                    if name in NEEDS_CLEAN_TREE and self._tree_is_dirty():
+                        self.skipTest("{} refuses a dirty tree before loading data".format(name))
+                    before = self._status()
+                    with tempfile.TemporaryDirectory() as tmp:
+                        proc = subprocess.run(
+                            [sys.executable, "-c", _OFFLINE_BOOTSTRAP, str(TOOLS), str(TOOLS / name)]
+                            + [a.replace("{tmp}", tmp) for a in argv],
+                            cwd=ROOT, capture_output=True, text=True, timeout=180,
+                            env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
+                        written = sorted(os.listdir(tmp))
+                    self.assertEqual(proc.returncode, 2, proc.stderr[-2000:])
+                    self.assertIn(expected, proc.stderr)
+                    self.assertNotIn("Traceback", proc.stderr, proc.stderr[-2000:])
+                    self.assertEqual(written, [], "a run that could not get its data wrote output")
+                    self.assertEqual(self._status(), before, "the run changed the checkout")
+
+    def test_every_case_names_an_entry_point_the_sweep_finds(self):
+        found = set(_entry_points())
+        self.assertEqual(sorted(set(BEHAVIORAL_CASES) - found), [],
+                         "BEHAVIORAL_CASES names tools the sweep no longer finds")
 
 
 class CoverageAuditRefusesAFetchThatReachedNothingTests(unittest.TestCase):

@@ -63,13 +63,19 @@ def yahoo_closes(symbols, start: str, end: str) -> pd.DataFrame:
     raw = yf.download(list(symbols), start=start, end=end, auto_adjust=True, progress=False,
                       group_by="column", threads=True)
     close = raw["Close"] if isinstance(raw.columns, pd.MultiIndex) else raw[["Close"]]
+    if close.empty:  # a failed download; `fetch` turns it into a clean "no rows" exit
+        return close
     close.index = pd.DatetimeIndex(close.index.date)
     return close
 
 
 def fetch(symbols, start: str, end: str, *, get: Callable = yahoo_closes) -> pd.DataFrame:
     """Closes on [start, end), refusing any row on or after ``end`` (the firewall)."""
-    close = get(symbols, start, end)
+    close = _data_cache().call_fetch(lambda: get(symbols, start, end), "Yahoo closes")
+    if close is None or close.dropna(how="all").empty:
+        # Offline the download is empty, and the atlas used to die later in an IndexError.
+        raise _data_cache().EmptyFetchError(
+            "price download returned no rows for {} symbols, {} to {}".format(len(list(symbols)), start, end))
     if len(close) and close.index.max() >= pd.Timestamp(end):
         raise RuntimeError(f"firewall: data on {close.index.max().date()} is at or after {end}")
     return close.dropna(how="all")
@@ -335,5 +341,15 @@ def main(argv=None) -> int:
     return 0
 
 
+def _data_cache():
+    """tools/data_cache.py, imported on demand (tests may load this tool by its file path)."""
+    here = str(Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import data_cache
+
+    return data_cache
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(_data_cache().run_guarded(main))

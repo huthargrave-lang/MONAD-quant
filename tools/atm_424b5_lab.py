@@ -1194,9 +1194,19 @@ def main(argv: Sequence[str] | None = None) -> int:
         dates = [date.fromisoformat(str(event["file_date"])) for event in events]
         start = (min(dates) - timedelta(days=10)).isoformat()
         end = (max(dates) + timedelta(days=120)).isoformat()
-        prices, panel_hash = download_adjusted_closes(
-            [str(event["ticker"]) for event in events], start, end
+        dc = _data_cache()
+        tickers = [str(event["ticker"]) for event in events]
+        prices, panel_hash = dc.call_fetch(
+            lambda: download_adjusted_closes(tickers, start, end), "Yahoo adjusted closes"
         )
+        if "SPY" not in prices or len(prices) < 2:
+            # Offline, every download fails and the panel is empty: refuse rather than
+            # overwrite the committed artifact with zero priced episodes (2026-11-28 audit).
+            raise dc.EmptyFetchError(
+                "Yahoo returned closes for {} of {} symbols{}; nothing can be priced against "
+                "SPY, so {} was not rewritten".format(
+                    len(prices), len(set(tickers) | {"SPY"}),
+                    "" if "SPY" in prices else " (SPY missing)", args.corrected_output))
         corrected = build_financing_pressure_artifact(
             args.discovery, prices, panel_hash
         )
@@ -1215,6 +1225,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
         )
         return 0
+    _require_inputs([(args.response, "the EDGAR full-text search response the committed artifact was built from; never committed, and its sha256 is pinned in the spec, so only those exact bytes rebuild it")] + ([] if args.no_price else [
+        (args.bundle, "the price-pilot bundle the original run cached (or pass --no-price)")]))
     spec = load_json(args.spec)
     bundle = None if args.no_price else args.bundle
     artifact = build_artifact(args.response, spec, bundle=bundle)
@@ -1233,5 +1245,25 @@ def main(argv: Sequence[str] | None = None) -> int:
     return 0
 
 
+def _data_cache():
+    """tools/data_cache.py, imported on demand (the tests load this lab by its file path)."""
+    import sys
+
+    here = str(Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import data_cache
+
+    return data_cache
+
+
+def _require_inputs(specs) -> None:
+    """Name inputs the original run kept outside the repository, and exit 2 (not a
+    FileNotFoundError traceback) when they are absent (2026-11-28 reproduction audit)."""
+    missing = [(str(path), what) for path, what in specs if not Path(path).exists()]
+    if missing:
+        _data_cache().require_inputs(missing, study=Path(__file__).name)
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(_data_cache().run_guarded(main))

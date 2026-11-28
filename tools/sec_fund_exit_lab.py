@@ -446,6 +446,10 @@ def write_json_atomic(path: Path, value: object) -> None:
 
 
 def command_build(args: argparse.Namespace) -> None:
+    _require_inputs([
+        (args.form25_cache, "the hash-checked sec.gov Form 25 archives the original run cached (`summary` checks the committed artifact offline)"),
+        (args.fund_cache, "the hash-checked sec.gov fund filings the original run cached"),
+    ])
     artifact = build_artifact(
         load_json(args.population),
         load_json(args.candidates),
@@ -492,5 +496,25 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     args.func(args)
 
 
+def _data_cache():
+    """tools/data_cache.py, imported on demand (the tests load this lab by its file path)."""
+    import sys
+
+    here = str(Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import data_cache
+
+    return data_cache
+
+
+def _require_inputs(specs) -> None:
+    """Name inputs the original run kept outside the repository, and exit 2 (not a
+    FileNotFoundError traceback) when they are absent (2026-11-28 reproduction audit)."""
+    missing = [(str(path), what) for path, what in specs if not Path(path).exists()]
+    if missing:
+        _data_cache().require_inputs(missing, study=Path(__file__).name)
+
+
 if __name__ == "__main__":
-    main()
+    raise SystemExit(_data_cache().run_guarded(main))

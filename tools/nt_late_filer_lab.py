@@ -154,6 +154,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--response", type=Path, default=DEFAULT_SEARCH_RESPONSE)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args(argv)
+    _require_inputs([(args.response, "the EDGAR full-text search response the committed artifact was built from; never committed, and its sha256 is pinned in the spec, so only those exact bytes rebuild it")])
     spec = load_json(args.spec)
     artifact = build_artifact(args.response, spec)
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -174,5 +175,25 @@ def main(argv: Sequence[str] | None = None) -> int:
     return 0
 
 
+def _data_cache():
+    """tools/data_cache.py, imported on demand (the tests load this lab by its file path)."""
+    import sys
+
+    here = str(Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import data_cache
+
+    return data_cache
+
+
+def _require_inputs(specs) -> None:
+    """Name inputs the original run kept outside the repository, and exit 2 (not a
+    FileNotFoundError traceback) when they are absent (2026-11-28 reproduction audit)."""
+    missing = [(str(path), what) for path, what in specs if not Path(path).exists()]
+    if missing:
+        _data_cache().require_inputs(missing, study=Path(__file__).name)
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(_data_cache().run_guarded(main))

@@ -118,8 +118,10 @@ def fail_cleanly(exc: BaseException) -> "None":
     """
     import sys
 
-    print("no usable price data — this study cannot run.\n\n{}".format(exc),
-          file=sys.stderr)
+    # An input the checkout lacks is not a price-data problem; say which it is.
+    lead = ("this study's inputs are not in this checkout — it cannot run."
+            if isinstance(exc, MissingInputError) else "no usable price data — this study cannot run.")
+    print("{}\n\n{}".format(lead, exc), file=sys.stderr)
     raise SystemExit(2)
 
 
@@ -314,18 +316,38 @@ def require_inputs(specs, *, study: str) -> None:
     raise MissingInputError("\n".join(lines))
 
 
+def _snapshot_error():
+    """`SnapshotError` when the research package is importable; otherwise nothing to catch."""
+    try:
+        from src.research.data_store import SnapshotError
+    except ImportError:
+        return ()
+    return SnapshotError
+
+
 def run_guarded(main: Callable[..., object], *args, **kwargs):
-    """Call a study's entry point; a `MarketDataError` exits 2 via `fail_cleanly`.
+    """Call a study's entry point; data the checkout cannot supply exits 2 with the reason.
 
     Use as the whole `__main__` block::
 
         if __name__ == "__main__":
             import data_cache
-            data_cache.run_guarded(main)
+            raise SystemExit(data_cache.run_guarded(main))
 
-    Any other exception propagates unchanged, so a real defect still shows its traceback.
+    A `MarketDataError` (no usable price data, a poisoned cache, an input never committed)
+    goes through `fail_cleanly`. A `SnapshotError` (a private data set absent from
+    local_research_data/, or bytes that do not hash to their name) prints the store's own
+    message, which names the restore command, as `tools/domain_search.py` does; until
+    2026-11-28 eight study tools ended there in a raw traceback. Any other exception
+    propagates unchanged, so a real defect still shows its traceback.
     """
+    import sys
+
+    snapshot_error = _snapshot_error()
     try:
         return main(*args, **kwargs)
     except MarketDataError as exc:
         fail_cleanly(exc)
+    except snapshot_error as exc:
+        print("this run could not load its data:\n\n{}".format(exc), file=sys.stderr)
+        raise SystemExit(2)

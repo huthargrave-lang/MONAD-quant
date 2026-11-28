@@ -152,4 +152,5 @@ def main(argv=None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import data_cache  # a private data set this checkout lacks exits 2 with the restore command
+    raise SystemExit(data_cache.run_guarded(main))

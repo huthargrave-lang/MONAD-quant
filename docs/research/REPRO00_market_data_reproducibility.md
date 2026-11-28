@@ -170,3 +170,26 @@ guard:
 - **A fourth class is "live fetch, no snapshot"**: beyond "from the repository alone" and "needs
   the private store", many studies cache vendor panels only in `/tmp`, so a re-run re-measures.
   `docs/METHODS.md` §10 now names it.
+
+### Second pass, 2026-11-28 (classifying every writeup)
+
+Classifying the 127 writeups the reproduction index did not yet cover meant running each one's
+command offline from a fresh clone. That found the same failure past the sixteen market-data
+entry points: fifteen more ended in a raw traceback, and one reported success on nothing.
+
+- **Eight study tools raised `SnapshotError`** when a private data set was absent
+  (`beta_timing_control`, `cef_capacity`, `cef_etf_report`, `convexity_control`,
+  `credit_sleeve_mix`, `forward_watch report`, `miner_tilt_replication`, `sleeve_break_even`).
+  `data_cache.run_guarded` now prints the store's own message, which names the restore command,
+  and exits 2, as `tools/domain_search.py` already did.
+- **Six SEC labs opened a never-committed EDGAR cache** (`atm_424b5_lab`, `form4_discovery_lab`,
+  `nt_late_filer_lab`, `sec_announce_population_lab build`, `sec_failed_action_lab build`,
+  `sec_fund_exit_lab build`) and died with `FileNotFoundError` or `ValueError`. Each now names
+  the cache and why only its pinned bytes can rebuild the committed artifact, and exits 2.
+- **`commodity_atlas` hit an `IndexError`** on an empty download; it now exits 2 with "no rows".
+- **`atm_424b5_lab --financing-pressure` exited 0 with zero priced episodes**, writing them over
+  its committed artifact by default. It now refuses an empty panel before writing (exit 2).
+
+`fail_cleanly` no longer calls a missing input "no usable price data". The guard test now runs
+each of these with every path it could read or write under a fresh temporary directory, and
+checks that nothing was written and the checkout is unchanged.
