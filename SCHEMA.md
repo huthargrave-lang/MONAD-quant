@@ -18,7 +18,7 @@
 1. [The model in one paragraph](#1-the-model-in-one-paragraph)
 2. [Node file format (pinned to code)](#2-node-file-format-pinned-to-code)
 3. [Epistemic layer — CURRENT](#3-epistemic-layer--current)
-4. [Quant-domain layer — 🔭 PROPOSED](#4-quant-domain-layer--proposed)
+4. [Quant-domain layer — 🔭 PROPOSED](#4-quant-domain-layer---proposed)
 5. [Edge vocabulary](#5-edge-vocabulary)
 6. [Integrity invariants (the load-bearing rules)](#6-integrity-invariants-the-load-bearing-rules)
 7. [`domain:` tags](#7-domain-tags)
@@ -229,7 +229,7 @@ aliases of its entries, and `tools/note.py` reads the same objects. Bump **MAJOR
 edge vocabulary; **MINOR** for additive optional fields/tags.
 
 - **`0.1` (current):** F/H/E/D + the 12 edge types + status/reason vocab, exactly as enforced.
-- **`0.2` (planned, Stage 3):** adds the [quant-domain node kinds](#4-quant-domain-layer--proposed) and the [proposed edges](#5b-proposed--require-a-one-line-edge_types-addition-before-use-stage-3).
+- **`0.2` (planned, Stage 3):** adds the [quant-domain node kinds](#4-quant-domain-layer---proposed) and the [proposed edges](#5b--proposed--require-a-one-line-edge_types-addition-before-use-stage-3).
 
 **Staged migration (this pass does NONE of the content migration):**
 

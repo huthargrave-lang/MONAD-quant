@@ -103,6 +103,16 @@ venv/bin/python -m unittest tests.test_research_web -v # one guard family
 venv/bin/python -m unittest tests.test_tutorials -v    # the tutorials, run end to end
 ```
 
+Tests in eleven modules create throwaway git repositories and commit in them, inheriting your
+global git configuration. If it requires commit signing (`commit.gpgsign = true`) and the signer
+cannot run non-interactively, they error at `git commit` (56 tests on 2026-11-28, measured with a
+signer that could not run). Turn signing off for the run only:
+
+```bash
+GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=commit.gpgsign GIT_CONFIG_VALUE_0=false \
+  venv/bin/python -m unittest discover -s tests
+```
+
 A clean checkout outside CI reports failures and errors in `test_drift_arming_surfaces` and
 `test_brief_drift_surface` (16 of 3,699 tests on 2026-11-28): they read the deployment's
 health-check and git-drift JSON artifacts, which CI writes under a local logs directory in its

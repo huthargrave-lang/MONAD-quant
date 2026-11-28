@@ -46,6 +46,12 @@ FRONT_DOOR = (
     "docs/research/README.md",
     "docs/tutorials/README.md",
     "examples/minimal-research-web/README.md",
+    "SCHEMA.md",
+    "CONTEXT_KIT.md",
+    "AGENT_INDEX.md",
+    "docs/research/data/README.md",
+    "docs/research/trials/README.md",
+    "docs/research/prereg/README.md",
 )
 FRONT_DOOR_GLOBS = ("docs/tutorials/[0-9][0-9]-*.md",)
 

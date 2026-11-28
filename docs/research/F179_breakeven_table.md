@@ -89,3 +89,13 @@ a correction.
 * GDXU_HOURLY's 6.09:1 band flatters this table. CLAUDE.md marks that mode **NEEDS
   RE-SWEEP** — its 0.46% stop came from an optimistic-mode sweep — so its 14.1% breakeven
   should be read as a property of unvalidated parameters.
+
+## Correction (2026-11-28)
+
+The GDXU caveat above says its 0.46% stop "came from an optimistic-mode sweep". It did not:
+`config.py:277` records `STOP_LOSS_PCT_GDXU_HOURLY = 0.0046` as the *realistic*-sweep result
+(Sharpe 1.8, +2.33%), and the optimistic-mode stop was the commented-out 0.075% at
+`config.py:280`. The caveat's practical reading stands on a different ground: `CLAUDE.md` still
+marks the mode **NEEDS RE-SWEEP** (realistic win rate 27.5%), so its 14.1% break-even describes
+parameters this base has not re-validated. The table's arithmetic is unaffected
+([reproduction index R7](../REPRODUCE.md#r7-what-win-rate-does-a-bracket-need-to-break-even-after-costs)).

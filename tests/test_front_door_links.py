@@ -3,8 +3,9 @@
 A renamed file or a reworded heading breaks a link silently on GitHub: a 404, or a page that
 opens at the top instead of the section the sentence promised. `tests/doc_links.py` resolves
 every relative link in the front-door set (README, VISION, CONTRIBUTING, LESSONS, METHODS,
-GLOSSARY, the reference-engine page, the reproduction index, the compendium, the tutorials and
-the portable example) and checks each `#fragment` against GitHub's heading anchors.
+GLOSSARY, the reference-engine page, the reproduction index, the compendium, the tutorials, the
+portable example, SCHEMA, CONTEXT_KIT, AGENT_INDEX and the data, trial-ledger and
+pre-registration READMEs) and checks each `#fragment` against GitHub's heading anchors.
 """
 import sys
 import tempfile

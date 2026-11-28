@@ -109,3 +109,34 @@
 - Checks: front-door links 13 files, 0 broken; tutorial and index pass the checker; ctx drift 0;
   doc-topology, context-map, edit-policy, route-vocabulary guards OK.
 - Next: item 4 — fresh-checkout quickstart, full suite in a CI-like layout, tutorial 2.
+
+### C4 — 2026-11-28 03:30 UTC (22:30 ET) — framing `99dc779`, tutorial 2 `b0cce92`; verification under way
+
+- **Tutorial 2** (`docs/tutorials/02-count-every-trial.md`): verify and deflate the committed
+  ledger, then twenty SYNTHETIC noise strategies (stdlib `random`, seed 2026) recorded into a
+  scratch ledger; the winner's Sharpe 0.79 deflates to DSR 0.37 against the search and 0.94 when
+  reported alone; an edited row breaks the hash chain. Numbers identical under numpy 2.4.3/2.5.3.
+- **Fresh-checkout quickstart, verified.** In a new clone of `b0cce92`, the venv built exactly as
+  README's Setup says (`python3 -m venv venv && venv/bin/pip install -r requirements.txt -r
+  requirements-dev.txt`, 8 s); then offline (`unshare -n`, private `/tmp`): both tutorials and the
+  index PASS; every command in README's "offline" Reproduce group exits 0 with the printed output;
+  the three "live fetch" commands exit 2 with "no usable price data" and leave `/tmp` empty; the
+  gap study stops at its input check (exit 1, clean message). `git status` clean.
+- **Contributor obstacle found and documented:** eleven test modules commit in throwaway repos and
+  inherit the global git config. With commit signing required and a signer that cannot run, 56
+  tests error (17 in the EDGAR and epistemic modules, 39 in nine others); with
+  `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=commit.gpgsign GIT_CONFIG_VALUE_0=false` all pass.
+  CONTRIBUTING now says so. (Not changed in the tests themselves — eleven modules; a shared helper
+  is the better fix and is listed below.)
+- **Corrections:** F179's GDXU caveat misattributed the 0.46% stop to an optimistic sweep
+  (`config.py:277` says realistic); dated correction appended. SCHEMA.md's three section links
+  pointed at anchors the emoji headings no longer produce; one wrong relative path in
+  `CA_ANNOUNCE_cohort_seed.md`. Whole-repo link census: 274 Markdown files, 13 broken links before
+  these fixes, 9 after (4 point at the never-committed gap-study CSVs, 5 at session UUIDs in
+  `IDEAS_FRONTIER.md` — left as they are).
+- **Environment note:** `/root/MONAD-quant` existed as a directory of health-check logs written by
+  the baseline test run (no checkout lives at `$HOME/MONAD-quant` in this container); moved aside
+  to `/root/MONAD-quant.testdebris-20261128-0215` (nothing deleted) so the CI-like layout
+  (`$HOME/MONAD-quant` → the test clone) could be built.
+- Running: the full suite in that CI-like clone, and an independent four-lens review of
+  `8c49117..HEAD` with a skeptic per finding.

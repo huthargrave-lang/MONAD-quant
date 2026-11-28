@@ -75,7 +75,7 @@ a UnitedHealth bid. Collapsing that path into ordinary failure would invert the
 holder outcome relative to First Horizon/TD or Adobe/Figma.
 
 That distinction is the minimum honest three-class label set required by
-[D16](../RESEARCH_WEB.md) / H71.
+[D16](../../RESEARCH_WEB.md) / H71.
 
 ## Kill criteria inherited from the blueprint
 
