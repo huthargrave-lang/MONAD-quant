@@ -143,6 +143,7 @@ and is filed under its topic.
 | [R12](#r12-how-wide-is-the-uncertainty-around-a-backtests-headline-numbers) | How wide is the uncertainty around a backtest's headline numbers? | `src/backtest/uncertainty.py` | Synthetic demonstration | Committed | ran, deterministic |
 | [R13](#r13-do-log--and-simple-return-sharpe-ratios-differ-enough-to-matter) | Do log- and simple-return Sharpe ratios differ enough to matter? | F147 / F153 | Recomputation | Committed (stdlib) | ran; one count differs from the node |
 | [R21](#r21-does-any-daily-timing-rule-beat-a-static-6040) | Does any daily timing rule beat a static 60/40? | F404704 | Recomputation, including the post-hoc vol-matched diagnostic from a recovered cash leg | Committed (derived return series; prices private) | ran, matches |
+| [R22](#r22-which-recorded-daily-search-verdicts-recompute-from-the-ledger-alone) | Which recorded daily-search verdicts recompute from the ledger alone? | 25 daily findings | Recomputation | Committed (derived return series; prices private) | 23 of 25 reproduce; 2 vol-matched verdicts cannot |
 | [R14](#r14-is-the-record-of-every-trial-intact) | Is the record of every trial intact? | Trial ledger | Integrity check | Committed (stdlib) | ran, 0 invalid |
 | [R15](#r15-what-is-a-recorded-result-worth-after-deflating-by-its-familys-search) | What is a recorded result worth after deflating by its family's search? | Trial ledger | Recomputation | Committed | ran |
 | [R16](#r16-what-is-registered-objected-to-and-admitted) | What is registered, objected to and admitted? | Governance records | Integrity check | Committed | ran, matches |
@@ -561,7 +562,7 @@ benchmark   TR-20261006T005053Z-9336581d#0  (daily_alloc_reference.v1)
 members     27 trial(s) from 1 run(s), 4861 sessions 2007-06-08..2026-10-02
 best        TR-20261006T005054Z-9e4bbccf#13  active Sharpe +0.02  (dualmom {"lookback_months":6,"safe":"IEF"})
 SPA         family p 0.90 / 0.90 / 0.90 at mean blocks 20 / 63 / 126 sessions
-active DSR  0.0003  (N 39.0 = 9.0 effective + 30 declared prior)
+active DSR  0.0003  (SR0 0.81; N 39.0 = 9.0 effective + 30 declared prior + 0 unknown-result)
 ```
 
 **Shows:** `F404704`'s verdict statistics follow from the committed series. The best of the 27
@@ -578,6 +579,152 @@ step 5 recovers it from the committed turn-of-month rule's cash-only sessions (e
 4,861, carried forward on the rest) and matches the node to its two decimals. **Verified here:**
 ran offline, matches the node; the vol-matched recomputation found by the 2026-11-28 second
 review, which corrected this entry's first wording ("needs the snapshot's cash series").
+
+### R22. Which recorded daily-search verdicts recompute from the ledger alone?
+
+**Study:** every daily search with a counted grid and a recorded benchmark in
+[`research/DAILY_STRATEGIES.md`](research/DAILY_STRATEGIES.md)'s results table, 25 findings
+across ETF timing, crypto trend, country selection, CEF and BDC discounts, spin-offs, index
+deletions, credit sleeves, single-product tests, earnings, commodity linkage and metal trusts.
+**Kind / inputs:** recomputation · committed. Each family's daily return series and its
+benchmark's are committed with the trial ledger; the price snapshots they came from are private
+(see [what each private data set unlocks](#what-each-private-data-set-unlocks)). Needs numpy and
+pandas; about ten seconds a command.
+
+For each finding, the benchmark trial, the members and the declared prior were chosen the way
+the recorded run did: the frozen grid's points on the same snapshot and window at cost 1.0 (as
+`tools/domain_search.py report()` picks them), with the prior from the run's own context or the
+domain (`src/research/daily_domains.py`). One agent per three findings worked these out from
+the node, the writeup and the domain code; every command below was then re-run by hand, offline,
+and its output is what the table shows. Two of the commands, checked on every test run:
+
+```bash
+venv/bin/python tools/trial_ledger.py relative 'TR-20261006T041257Z-543c1d3b#0' \
+  TR-20261006T041259Z-586c5c02 --prior 3
+```
+
+<!-- tutorial: expected -->
+```text
+benchmark   TR-20261006T041257Z-543c1d3b#0  (crypto_trend_reference.v1)
+members     4 trial(s) from 1 run(s), 4035 sessions 2015-09-18..2026-10-04
+best        TR-20261006T041259Z-586c5c02#3  active Sharpe +0.83  (crypto_trend {"ma_days":365})
+SPA         family p 0.00 / 0.01 / 0.01 at mean blocks 20 / 63 / 126 sessions
+active DSR  0.9989  (SR0 0.07; N 6.0 = 3.0 effective + 3 declared prior + 0 unknown-result)
+```
+
+A registered hypothesis is judged on its registered point, not the family's best, so
+`--candidate` names it (H404701, `F404706`):
+
+```bash
+venv/bin/python tools/trial_ledger.py relative 'TR-20261006T012341Z-86834435#0' \
+  TR-20261006T012346Z-0af751b2 --prior 4 --candidate 'TR-20261006T012346Z-0af751b2#0'
+```
+
+<!-- tutorial: expected -->
+```text
+benchmark   TR-20261006T012341Z-86834435#0  (cef_discount_reference.v1)
+members     6 trial(s) from 1 run(s), 5725 sessions 2003-12-31..2026-10-02
+candidate   TR-20261006T012346Z-0af751b2#0  active Sharpe +1.05  (cef_discount {"fraction":0.2,"signal":"level"})
+SPA         family p 0.00 / 0.00 / 0.00 at mean blocks 20 / 63 / 126 sessions; candidate p 0.0000 / 0.0000 / 0.0000
+active DSR  1.0000  (SR0 0.23; N 8.0 = 4.0 effective + 4 declared prior + 0 unknown-result)
+```
+
+| Finding | Family | Printed: active Sharpe; SPA family p (blocks 20 / 63 / 126); active DSR | Recorded | Reproduces? |
+|---|---|---|---|---|
+| `F404705` | `daily_alloc` | best +0.13; SPA 0.88 / 0.86 / 0.86; DSR 0.0009 (SR0 0.83) | "Best: FOMC announcement-day tilt, active Sharpe +0.13 over the 60/40"; "Familywise SPA_c over all 31 daily trials: p 0.86-0.88 at mean blocks 20/63/126."; "Active DSR 0.0009 (N 48 = 12 effective + 36 declared prior)."; … | yes |
+| `F404707` | `daily_alloc` | best +0.13; SPA 0.93 / 0.89 / 0.91; DSR 0.0021 (SR0 0.77) | "Long tenors (10/20/30y): active Sharpe -0.17"; "All coupons: -0.44."; "Familywise SPA over all 35 ETF trials: p 0.89-0.93. Null." | yes |
+| `F404711` | `daily_alloc` | best +0.13; SPA 0.96 / 0.94 / 0.95; DSR 0.0038 (SR0 0.73) | "4-week: active Sharpe +0.07 (vol-matched -0.18; eras +0.14 / +0.36 / -0.56)."; "13-week: -0.16 (vol-matched -0.48)."; "SPA over all 37 ETF trials: p 0.94-0.96." | yes |
+| `F404712` | `daily_alloc` | best +0.13; SPA 0.98 / 0.97 / 0.98; DSR 0.0094 (SR0 0.65) | "lunar 3d: -0.07 (-0.14)." "lunar 7d: -0.13 (-0.23)." "geomagnetic Ap>=30: -0.16 (+0.01)." "geomagnetic Ap>=50: -0.46 (-0.40)." "Familywise SPA over all 41 ETF trials: p 0.98." (the node gives no best-member active Sharpe and … | yes |
+| `F404709` | `crypto_trend` | best +0.83; SPA 0.00 / 0.01 / 0.01; DSR 0.9989 (SR0 0.07) | "active Sharpe +0.72 to +0.83; SPA family p 0.003-0.010; active DSR 0.999." | yes (to 4 decimals the family p is 0.0026 / 0.0058 / 0.0088; the recorded upper end, 0.010, is block 126's candidate p, 0.0098) |
+| `F404710` | `country_select` | best +0.20; SPA 0.44 / 0.46 / 0.50; DSR 0.1919 (SR0 0.36) | "momentum 6m: +0.20 (+0.17)"; "momentum 12m: +0.07."; "1-month reversal: -0.18."; "low volatility: -0.25."; "SPA family p 0.44-0.50. Active DSR 0.19 (N 13)." | yes |
+| `F404706` | `cef_discount` | candidate +1.05; SPA 0.00 / 0.00 / 0.00 (candidate 0.0000 / 0.0000 / 0.0000); DSR 1.0000 (SR0 0.23) | "active DSR 1.0000 (active Sharpe +1.05 vs SR0 0.23, N 8)"; "Hansen SPA_c adjusted p < 0.0001 at mean blocks 20/63/126"; "beat the equal-weight CEF universe by +4.7%/yr net" | yes, with `--candidate` (the registered H404701 point; the family's top member is another) |
+| `F404708` | `cef_discount` | candidate +1.05; SPA 0.00 / 0.00 / 0.00 (candidate 0.0002 / 0.0000 / 0.0000); DSR 0.9367 (SR0 0.73) | "Result: active Sharpe +0.08 for both"; "SR0 rose from 0.23 to 0.73, and H404701's active DSR fell from 1.0000 to 0.9367, below its registered 0.95"; "familywise SPA still passes (adjusted p 0.0002)" | yes, with `--candidate` (H404701's point, after the tax-loss trials joined) |
+| `F404713` | `cef_discount` | best +1.44; SPA 0.00 / 0.00 / 0.00; DSR 0.9899 (SR0 0.94) | "active Sharpe +1.44, DSR 0.99" (title); "active DSR 0.9899 against the CEF family's whole search, including the null tax-loss trials that sank H404701 (N 16, SR0 0.94)"; "Hansen SPA_c adjusted p < 0.0001 at mean blocks … | yes |
+| `F404714` | `bdc_discount` | best +0.54; SPA 0.15 / 0.13 / 0.14; DSR 0.8560 (SR0 0.00) | "cheapest 1/5: active Sharpe +0.54 (vol-matched +0.51)"; "cheapest 1/3: +0.43"; "SPA p 0.13-0.15 (K=2). Active DSR 0.86." | yes |
+| `F404729` | `spinoff_drift` | best +0.80; SPA 0.01 / 0.02 / 0.02; DSR 0.9970 (SR0 0.00) | "familywise p_gate 0.086 = 0.0216 x (1+3) > 0.05, though its DSR diagnostic is 0.997"; "+8.85%/yr active at 2x cost" | the active Sharpe, SPA and DSR diagnostic, yes; the v2 gate statistic (p_gate 0.0216 × 4) is not printed |
+| `F404730` | `index_deletion` | best +0.31; SPA 0.20 / 0.23 / 0.22; DSR 0.8571 (SR0 0.00) | "an active Sharpe of +0.31 (k = 21) and +0.18 (k = 1) against IJH over 2014-2026, but vol-matched only +0.14 and +0.01, SPA p 0.20-0.22, active DSR 0.857" | yes, to rounding (block 63 is 0.2254: printed 0.23, recorded 0.22) |
+| `F404731` | `credit_sleeve` | best +0.30; SPA 0.03 / 0.02 / 0.02; DSR 0.8719 (SR0 0.00) | Node: "active Sharpe +0.30 (vol-matched +0.20), SPA p 0.022-0.026"; FALLEN_ANGEL_PROTOCOL.md: "SPA p 0.026, 0.022 and 0.024 at blocks 20/63/126". No active DSR recorded. Amendment: "FALN ... active Sharpe +0.31 vs HYG over … | yes |
+| `F404732` | `cef_product` | best +0.59; SPA 0.00 / 0.00 / 0.00; DSR 0.9654 (SR0 0.00) | Node: "active Sharpe +0.59, vol-matched +0.52 ... SPA p 0.0012 / <0.0002 / 0.0002 (B = 5000), active DSR 0.965"; amendment (MDCEX): "active Sharpe +0.58 (vol-matched +0.45) ... SPA p 0.017-0.022", protocol "active DSR 0.98". | yes |
+| `F404733` | `spinoff_product` | best +0.04; SPA 0.41 / 0.42 / 0.42; DSR 0.5719 (SR0 0.00) | Node: "active Sharpe +0.04 (vol-matched -0.02) ... SPA p 0.42"; SPINOFF_PRODUCT_PROTOCOL.md: "SPA p 0.42 at every block; active DSR 0.57; t ≈ 0.18". | yes |
+| `F404734` | `merger_arb_product` | best +0.05; SPA 0.41 / 0.40 / 0.41; DSR 0.5742 (SR0 0.00) | Node: "active Sharpe +0.05 (vol-matched +0.03), SPA p 0.40-0.41". Protocol (MERGER_ARB_PRODUCT_PROTOCOL.md): "SPA p 0.40-0.41; active DSR 0.57." | yes |
+| `F404735` | `buyback_product` | best -0.04; SPA 1.00 / 1.00 / 1.00; DSR 0.4216 (SR0 0.00) | Node: "active Sharpe -0.04 (vol-matched -0.06) ... SPA p 1.00". Protocol (BUYBACK_PRODUCT_PROTOCOL.md): "SPA p 1.00 at every block; active DSR 0.42." | yes |
+| `F404736` | `microcap_product` | best -0.14; SPA 1.00 / 1.00 / 1.00; DSR 0.2678 (SR0 0.00) | Node: "active Sharpe -0.14 (vol-matched -0.17) ... SPA p 1.00". Protocol (MICROCAP_PRODUCT_PROTOCOL.md): "SPA p 1.00 at every block; active DSR 0.27." | yes |
+| `F404727` | `earnings_premium` | best -1.62; SPA 1.00 / 1.00 / 1.00; DSR 0.0000 (SR0 0.90) | Node: "active Sharpe -1.62 (30-day window) and -2.69 (7-day)"; "SPA p = 1.00, active DSR 0.00". Writeup (EARNINGS_PREMIUM_PROTOCOL.md): "SPA p = 1.00 at every block; active DSR 0.00." | yes |
+| `F404737` | `levered_trend` | best +0.50; SPA 0.01 / 0.02 / 0.01; DSR 0.5484 (SR0 0.47) | Node: "vol-matched active Sharpe +0.02 (t 0.09), -0.06 without 2008, familywise SPA 0.40-0.42". Writeup: "Active DSR 0.04". Writeup plain-active column vs SPY: timed SSO daily "+0.14", tranched "+0.25", timed SPY 1x "-0.23", … | plain-active column only; the verdict is on the vol-matched series, which needs the cash leg |
+| `F404738` | `lottery_product_recent` | best +0.23; SPA 0.49 / 0.45 / 0.42; DSR 0.4352 (SR0 0.28) | Node: "Lottery, 2015-26: FFTY -0.74, IPO -0.53, FPX -0.38, ARKK -0.28, SPHB -0.28, familywise SPA on the negated series 0.004/0.001/0.002". No plain-active or DSR figures are recorded in the node or in RISKY_PICKS_PROTOCOL.md. | no: a vol-matched, sign −1 domain (do the funds lose to SPY?); the tool tests plain active at +1 |
+| `F366200` | `miner_metal_ratio` | best +0.27; SPA 0.13 / 0.11 / 0.09; DSR 0.8133 (SR0 0.00) | Node: "active Sharpe +0.27, eras +0.01/+0.22/+0.67, worst-block SPA p 0.131 -> uninformative"; title: "not significant (SPA p 0.09-0.13)". Writeup: "(SPA t +1.12 to +1.35)". No active DSR recorded (the writeup promised "the … | yes |
+| `F366201` | `silver_miner_ratio` | best +0.34; SPA 0.09 / 0.10 / 0.09; DSR 0.8698 (SR0 0.00) | Node: "SIL/SLV: CAGR 19.05% vs 16.15%, active +2.46%/yr, Sharpe +0.34, eras +0.02/+0.90/+0.24, drop-one-era all positive, worst-block SPA p 0.096 -> uninformative"; title: "(SIL/SLV +0.34, GDXJ/GLD +0.32, GDX/GLD +0.27 active … | yes |
+| `F366202` | `metal_trust_discount` | best +0.43; SPA 0.02 / 0.01 / 0.01; DSR 0.9545 (SR0 0.00) | Node: "active +0.74%/yr, active Sharpe +0.43 (vol-matched +0.41), eras +0.59/+0.26/+0.42, SPA p 0.022/0.014/0.010, 2x cost +0.19"; "Not admissible under gate rules v2 (0.022 x 23 ~ 0.51)". No DSR recorded. | yes |
+| `F366204` | `cef_etf_tilt` | best +0.57; SPA 0.05 / 0.06 / 0.05; DSR 0.9674 (SR0 0.00) | Node: "Total: CAGR 6.42% vs 5.63%, active Sharpe +0.57 (t 1.82), worst-block SPA p 0.056, 2x cost +0.19"; title: "the tilt earns +1.26%/yr (active Sharpe +0.57, SPA p 0.056)". Writeup: "p 0.056 (blocks 0.054 / 0.056 / 0.051)". … | yes |
+
+**Shows:** 21 of the 25 verdicts recompute from committed data alone, and two more (H404701's)
+do once `--candidate` names the registered point: 23 of 25. Where a node records a DSR, the
+printed DSR equals it to the precision recorded; where it records a range of p-values, the
+printed values agree to rounding (the two edge cases, `F404709` and `F404730`, are spelled out
+in the table). **Does not
+show:** the two product domains judged on the **vol-matched** series (`F404737` levered trend,
+`F404738` risky picks), which need a cash leg the tool does not use; era Sharpes and
+vol-matched columns elsewhere; the v2 gate's `p_gate` (`F404729`); or that the series are right
+(re-running the rules needs the private snapshots). **One observation, recorded for the
+owner, not changed:** with a single member (most product and ratio tests) the effective-N
+term is zero, so SR0 is 0 whatever prior is declared, and the declared prior never moves those
+DSRs; the recorded DSRs were computed the same way. **Verified here:** every command re-run
+offline on 2026-11-28; output as tabled.
+
+The 25 commands (run any of them; each prints the four lines above):
+
+```text
+# F404705
+venv/bin/python tools/trial_ledger.py relative 'TR-20261006T005053Z-9336581d#0' TR-20261006T005054Z-9e4bbccf TR-20261006T005717Z-89504c2e --prior 36
+# F404707
+venv/bin/python tools/trial_ledger.py relative 'TR-20261006T005053Z-9336581d#0' TR-20261006T005054Z-9e4bbccf TR-20261006T005717Z-89504c2e TR-20261006T033350Z-100895f2 --prior 39
+# F404711
+venv/bin/python tools/trial_ledger.py relative 'TR-20261006T005053Z-9336581d#0' TR-20261006T005054Z-9e4bbccf TR-20261006T005717Z-89504c2e TR-20261006T033350Z-100895f2 TR-20261006T042726Z-0d9b11e0 --prior 42
+# F404712
+venv/bin/python tools/trial_ledger.py relative 'TR-20261006T005053Z-9336581d#0' TR-20261006T005054Z-9e4bbccf TR-20261006T005717Z-89504c2e TR-20261006T033350Z-100895f2 TR-20261006T042726Z-0d9b11e0 TR-20261006T043033Z-e6888867 --prior 48
+# F404709
+venv/bin/python tools/trial_ledger.py relative 'TR-20261006T041257Z-543c1d3b#0' TR-20261006T041259Z-586c5c02 --prior 3
+# F404710
+venv/bin/python tools/trial_ledger.py relative 'TR-20261006T042429Z-9af67813#0' TR-20261006T042433Z-06e8ebf2 --prior 9
+# F404706
+venv/bin/python tools/trial_ledger.py relative 'TR-20261006T012341Z-86834435#0' TR-20261006T012346Z-0af751b2 --prior 4 --candidate 'TR-20261006T012346Z-0af751b2#0'
+# F404708
+venv/bin/python tools/trial_ledger.py relative 'TR-20261006T012341Z-86834435#0' TR-20261006T012346Z-0af751b2 TR-20261006T033646Z-99f4e4d7 --prior 4 --candidate 'TR-20261006T012346Z-0af751b2#0'
+# F404713
+venv/bin/python tools/trial_ledger.py relative 'TR-20261006T012341Z-86834435#0' TR-20261006T012346Z-0af751b2 TR-20261006T033646Z-99f4e4d7 TR-20261006T034817Z-5245a64f --prior 9
+# F404714
+venv/bin/python tools/trial_ledger.py relative 'TR-20261006T044857Z-8a38b015#0' TR-20261006T044858Z-0d5e4d14 --prior 3
+# F404729
+venv/bin/python tools/trial_ledger.py relative 'TR-20261007T011447Z-a0562a41#0' TR-20261007T011447Z-df9569e4 --prior 3
+# F404730
+venv/bin/python tools/trial_ledger.py relative 'TR-20261007T041447Z-15e802e9#0' TR-20261007T041447Z-92a865a1 --prior 3
+# F404731
+venv/bin/python tools/trial_ledger.py relative 'TR-20261007T041712Z-eb23cf97#0' 'TR-20261007T041737Z-d7a2fb16#0' --prior 3
+# F404732
+venv/bin/python tools/trial_ledger.py relative 'TR-20261007T045201Z-e56e6db5#0' TR-20261007T045202Z-1202df3f --prior 3
+# F404733
+venv/bin/python tools/trial_ledger.py relative 'TR-20261007T045426Z-18ae33ba#0' TR-20261007T045427Z-440cc688 --prior 3
+# F404734
+venv/bin/python tools/trial_ledger.py relative 'TR-20261007T045652Z-503cfb54#0' TR-20261007T045654Z-7df87da4 --prior 3
+# F404735
+venv/bin/python tools/trial_ledger.py relative 'TR-20261007T051248Z-be1015aa#0' TR-20261007T051250Z-c849ef9d --prior 3
+# F404736
+venv/bin/python tools/trial_ledger.py relative 'TR-20261007T051431Z-ccc46ddf#0' TR-20261007T051433Z-bb546742 --prior 3
+# F404727
+venv/bin/python tools/trial_ledger.py relative 'TR-20261007T005042Z-27c366e9#0' TR-20261007T005045Z-614e46c5 --prior 3
+# F404737
+venv/bin/python tools/trial_ledger.py relative 'TR-20261008T152822Z-80310298#0' TR-20261008T152830Z-b81f40c2 --prior 7
+# F404738
+venv/bin/python tools/trial_ledger.py relative 'TR-20261008T153109Z-f7cca740#0' TR-20261008T153110Z-b4f08d24 --prior 3
+# F366200
+venv/bin/python tools/trial_ledger.py relative 'TR-20261008T182652Z-4438fd59#0' TR-20261008T182653Z-472f2194 --prior 1401
+# F366201
+venv/bin/python tools/trial_ledger.py relative 'TR-20261008T185506Z-22d9e398#0' TR-20261008T185507Z-f8c2a60f --prior 2
+# F366202
+venv/bin/python tools/trial_ledger.py relative 'TR-20261008T185928Z-5c567742#0' TR-20261008T185930Z-9488e29b --prior 22
+# F366204
+venv/bin/python tools/trial_ledger.py relative 'TR-20261009T073344Z-da2b0d8d#0' TR-20261009T073545Z-b39f895c --prior 24
+```
 
 ---
 

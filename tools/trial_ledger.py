@@ -138,15 +138,20 @@ def cmd_relative(args) -> int:
     if ref is None:
         print(f"REFUSED: no trial {args.reference!r} in the ledger")
         return 1
-    members = []
+    members, tried = [], []
     for item in args.members:
         found = ([by_key[item]] if item in by_key else
                  [r for r in everything if r.run_id == item and r.key != ref.key])
         if not found:
             print(f"REFUSED: {item!r} names no trial or run in the ledger")
             return 1
+        tried += found
         members += [r for r in found if r.status == "ok"]
     members = list({r.key: r for r in members}.values())
+    # A spec that only ever errored or was abandoned is a result nobody saw: it still counts
+    # toward the DSR's N, as in tools/domain_search.py report().
+    unknown = ({r.spec_hash for r in tried if r.status != "ok"}
+               - {r.spec_hash for r in tried if r.status == "ok"})
     series = trials.load_returns(members + [ref])
     if ref.key not in series:
         print(f"REFUSED: the benchmark {ref.key} has no committed return series")
@@ -171,6 +176,11 @@ def cmd_relative(args) -> int:
         return 1
     sharpe = {k: stats.annualized_sharpe(a) for k, a in active.items()}
     best = max(sharpe, key=sharpe.get)
+    if args.candidate:
+        if args.candidate not in active:
+            print(f"REFUSED: the candidate {args.candidate!r} is not a member with a series")
+            return 1
+        best = args.candidate
     runs = sorted({by_key[k].run_id for k in active})
     print(f"benchmark   {ref.key}  ({ref.family})")
     print(f"members     {len(active)} trial(s) from {len(runs)} run(s), {len(bench)} sessions "
@@ -180,13 +190,17 @@ def cmd_relative(args) -> int:
         for k in sorted(active, key=lambda k: -sharpe[k]):
             print(f"  {sharpe[k]:+6.2f}  {active[k].mean() * stats.PERIODS_PER_YEAR:+7.2%}/yr  {k}  "
                   f"{_member_label(by_key[k])}")
-    print(f"best        {best}  active Sharpe {sharpe[best]:+.2f}  ({_member_label(by_key[best])})")
+    role = "candidate " if args.candidate else "best      "
+    print(f"{role}  {best}  active Sharpe {sharpe[best]:+.2f}  ({_member_label(by_key[best])})")
     spa = stats.familywise(active, best)
     print("SPA         family p " + " / ".join(f"{t['spa_pvalue']:.2f}" for t in spa)
-          + " at mean blocks " + " / ".join(str(t["mean_block"]) for t in spa) + " sessions")
-    d = stats.deflate_active(active, best, calendar=bench.index, prior_trials=args.prior)
-    print(f"active DSR  {d.dsr:.4f}  (N {d.n_trials:.1f} = {d.n_effective:.1f} effective + "
-          f"{d.prior_trials} declared prior)")
+          + " at mean blocks " + " / ".join(str(t["mean_block"]) for t in spa) + " sessions"
+          + ("; candidate p " + " / ".join(f"{t['candidate_pvalue']:.4f}" for t in spa)
+             if args.candidate else ""))
+    d = stats.deflate_active(active, best, calendar=bench.index, prior_trials=args.prior,
+                             unknown_specs=len(unknown))
+    print(f"active DSR  {d.dsr:.4f}  (SR0 {d.sr0_ann:.2f}; N {d.n_trials:.1f} = {d.n_effective:.1f} "
+          f"effective + {d.prior_trials} declared prior + {d.unknown_specs} unknown-result)")
     return 0
 
 
@@ -218,6 +232,8 @@ def main(argv=None) -> int:
     re_.add_argument("--prior", type=int, default=0,
                      help="prior search declared for this family (added to the DSR's N)")
     re_.add_argument("--all", action="store_true", help="also list every member's active Sharpe")
+    re_.add_argument("--candidate", metavar="RUN#TRIAL",
+                     help="judge this member (a registered hypothesis) instead of the best one")
     re_.set_defaults(fn=cmd_relative)
     args = ap.parse_args(argv)
     return args.fn(args)

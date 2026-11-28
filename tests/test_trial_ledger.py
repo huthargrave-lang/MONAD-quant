@@ -525,7 +525,22 @@ class RelativeAgainstABenchmarkTests(unittest.TestCase):
         self.assertIn("members     27 trial(s) from 1 run(s), 4861 sessions", out)
         self.assertIn("best        TR-20261006T005054Z-9e4bbccf#13  active Sharpe +0.02", out)
         self.assertIn("SPA         family p 0.90 / 0.90 / 0.90 at mean blocks 20 / 63 / 126", out)
-        self.assertIn("active DSR  0.0003  (N 39.0 = 9.0 effective + 30 declared prior)", out)
+        self.assertIn("active DSR  0.0003  (SR0 0.81; N 39.0 = 9.0 effective + 30 declared prior"
+                      " + 0 unknown-result)", out)
+
+    def test_a_registered_candidate_is_judged_instead_of_the_best(self):
+        """F404706 records H404701's registered point, not the family's top member."""
+        code, out = self._run("TR-20261006T012341Z-86834435#0", "TR-20261006T012346Z-0af751b2",
+                              "--prior", "4", "--candidate", "TR-20261006T012346Z-0af751b2#0")
+        self.assertEqual(code, 0, out)
+        self.assertIn("candidate   TR-20261006T012346Z-0af751b2#0  active Sharpe +1.05", out)
+        self.assertIn("active DSR  1.0000  (SR0 0.23; N 8.0", out)
+        self.assertIn("candidate p 0.0000 / 0.0000 / 0.0000", out)
+
+    def test_a_candidate_outside_the_members_is_refused(self):
+        code, out = self._run(self.BENCHMARK, self.SEARCH, "--candidate", "TR-20261006T012346Z-0af751b2#0")
+        self.assertEqual(code, 1)
+        self.assertIn("not a member", out)
 
     def test_an_unknown_benchmark_is_refused(self):
         code, out = self._run("TR-nothing#0", self.SEARCH)
