@@ -31,7 +31,8 @@ fact-checked by an independent pass (records under [`reviews/2026-10-30-doc-fact
 **Focus, decided 2026-10-30 (research-web node: the "Program focus" Decision).** Two lines are
 active: the **CEF-discount family** (H404702's forward holdout and the H366200/H366201 forward
 watches under the ratified route) and the **forced-flow event labs** (index membership, corporate
-actions and filing clocks, now fed by the EDGAR ledger). Every other program is **frozen**: kept
+actions and filing clocks, to be fed by the EDGAR ledger — its code is tested offline, but its
+branch holds no ledger rows yet; [`../REPRODUCE.md` R5](../REPRODUCE.md#r5-can-sec-acceptance-times-be-turned-into-tradable-times-without-sec-access)). Every other program is **frozen**: kept
 and cited, not worked, reopened only by a pre-registered hypothesis that names the forced
 participant or structural constraint behind it. No new indicator or timing variants on liquid
 instruments enter at all. The reasoning is in [`../DIRECTIONS.md`](../DIRECTIONS.md) §5.
@@ -232,6 +233,11 @@ Every study uses the same disciplines, which is what makes the collection trustw
 - **Bootstrap confidence intervals** — paired block bootstrap (block=20, B=5000, seed=0) of the
   *difference* vs the benchmark, so every claim is a CI, not a point estimate. (Promoted from the
   research lab into a shared, unit-tested module: [`src/backtest/uncertainty.py`](../../src/backtest/uncertainty.py).)
+  *Qualified 2026-11-28:* what the shared module holds is the single-series block bootstrap
+  (default B = 2000) that `run_backtest` reports; the paired *difference* bootstrap behind these
+  studies' CIs is still each study's own code (`paired_sharpe_diff_boot()` in
+  `tools/power_study.py`, `boot_paired()` in `tools/mr_daily_lab.py`) —
+  [`../METHODS.md` §5](../METHODS.md#5-uncertainty).
 - **Pre-registration & out-of-sample discipline** — pass criteria stated before the test; the one
   live hypothesis (gold) was settled on a genuine disjoint holdout.
 - **Adversarial verification** — studies 1–15 were checked by 2–5 lens skeptic panels
@@ -506,6 +512,15 @@ Vol15 helps 43/67 changed baseline trades: every eventual stopped loser improves
 ## Navigating & reproducing
 
 - **Idea graph:** `venv/bin/python tools/ctx.py web <E25..E66 | F34..F77 | D6 | D4>` · `ctx why <node>` · `ctx neighbors <node>`
-- **Reproduce any study:** `venv/bin/python tools/<name>_study.py` (deterministic, seed=0; data-fetching studies cache to `/tmp`).
-- **The shared uncertainty module** (CIs on any backtest): `venv/bin/python -m src.backtest.uncertainty`
-- **Honest live/performance state:** `ctx perf` · `ctx web --live`
+- **Reproduce a study:** the command is in each writeup's header (`tools/<name>_study.py`, a
+  `*_lab.py` subcommand, or a guard test). Deterministic *given its inputs* (seed 0) — but most of
+  the studies in this file fetch Yahoo/FRED panels into `/tmp` caches that are not committed, so a
+  run re-measures from a live fetch, and studies #16–69 also need sha-pinned panels that exist only
+  in the original `/tmp` (an archived result). The
+  [reproduction index](../REPRODUCE.md) says, entry by entry, what each command needs and what a
+  run shows; offline, a study whose data cannot be fetched exits 2 with the reason.
+- **The shared uncertainty module:** `venv/bin/python -m src.backtest.uncertainty` prints its bands
+  on a synthetic trade stream (a smoke demo, not CIs on your backtest; `run_backtest` reports them
+  for a real run).
+- **Honest live/performance state:** `ctx web --live` (from any checkout) · `ctx perf` (reads the
+  paper trader's database; on a clone it reports UNAVAILABLE)

@@ -3,7 +3,7 @@
 **Status:** working outcome schema, eight official cases, disposable SQLite projection, and free-provider coverage audit<br>
 **Decision:** continue investor wealth through explicit consideration legs; never treat ticker disappearance as a uniform return<br>
 **Reproduce:** `venv/bin/python tools/corporate_action_outcome_lab.py build --db /tmp/monad-corporate-actions.sqlite3`<br>
-**Coverage:** `venv/bin/python tools/corporate_action_outcome_lab.py coverage --summary-only`<br>
+**Coverage:** `venv/bin/python tools/corporate_action_outcome_lab.py coverage --summary-only` — *a live Yahoo fetch (needs `yfinance` and network; the result can change by date). Offline it exits 2 and prints no result; the recorded audit is the committed JSON ([reproduction index R2](../REPRODUCE.md#r2-what-did-holders-of-a-vanished-stock-receive))*<br>
 **Browse:** `venv/bin/python tools/ctx.py serve --corporate-action-db /tmp/monad-corporate-actions.sqlite3`<br>
 **Artifacts:** [official transformed fixture](data/ca00_corporate_action_fixture.json) · [free-provider coverage](data/ca00_free_provider_coverage.json)<br>
 **Research-web nodes:** `E102`, `F113`, `F115`, `D14`, `H62`, `H63`<br>

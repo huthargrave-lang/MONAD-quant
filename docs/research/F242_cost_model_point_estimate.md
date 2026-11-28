@@ -110,3 +110,11 @@ the mode with zero margin is identified.
 
 Where the good-news direction fires (a per-trade cost model, TNA gaining margin), the
 instruction is to **supersede this node, not retune the numbers**.
+
+## Correction pointer (2026-11-28)
+
+Two figures above were corrected by [F245 § "A correction to F242"](F245_bracket_nonfill_root_cause.md):
+the trade-level understatement is **11.1%** (not 10.7%) and the trade entry median **$61.76** (not
+$61.87); the guard pins the corrected value. Every other figure recomputes as written
+([reproduction index R8](../REPRODUCE.md#r8-does-one-fixed-cost-per-backtest-get-a-dip-buyers-trading-costs-right)).
+The web node `F242` still carries the uncorrected figures; the correction lives in `F245`.

@@ -2,7 +2,7 @@
 
 **Status:** working source contract, local read-only browser, and one revision diagnostic<br>
 **Decision:** preserve every published knowledge state; never flatten a revised index list into one effective-date table<br>
-**Reproduce ledger:** `venv/bin/python tools/research_event_ledger.py build --db /tmp/monad-research-events.sqlite3`<br>
+**Reproduce ledger:** `venv/bin/python tools/research_event_ledger.py build --db /tmp/monad-research-events.sqlite3` (stdlib: plain `python3` works; walkthrough: [tutorial 1](../tutorials/01-index-revision-to-corporate-action.md))<br>
 **Inspect:** `venv/bin/python tools/research_event_ledger.py as-of --db /tmp/monad-research-events.sqlite3 --batch ndx-2023-12 --revision ndx-2023-12-r1`<br>
 **Serve:** `venv/bin/python tools/ctx.py serve --event-db /tmp/monad-research-events.sqlite3`<br>
 **Fixtures:** [revision facts](data/ix00_ndx_2023_revision_fixture.json) · [TTWO/SGEN diagnostic](data/ix01_ndx_2023_revision_diagnostic.json)<br>
@@ -195,3 +195,12 @@ those are the rows a current-symbol dataset most often erases.
 **Continuation:** [CA-00](CA00_corporate_action_outcome_lab.md) now implements the
 first eight-case outcome layer and confirms that the current free provider misses
 all four cash-merger predecessor price roles in its pilot.
+
+## Reproduction status (2026-11-28)
+
+The ledger and its as-of queries reproduce offline from the committed fixture
+([reproduction index R1](../REPRODUCE.md#r1-what-did-an-index-announcement-say-on-each-day)). The TTWO
+diagnostic table is a separate, **archived** result: it came from a live Yahoo download
+(`tools/index_membership_event_pilot.py --batch ndx-2023-12-update`, retrieved 2026-07-24), and
+only its derived figures are committed (`data/ix01_ndx_2023_revision_diagnostic.json`); the ledger
+command above does not recompute them.

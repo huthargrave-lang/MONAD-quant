@@ -30,7 +30,8 @@ and the contributing standard requires any timing or overlay claim to be measure
 the trivial static mix that killed the reference engine (`D6`), not only against
 buy-and-hold" ([`../CONTRIBUTING.md` §Standards](../CONTRIBUTING.md)). As of 2026-10-29 the base
 recorded 956 trials across 66 families and 4 hypotheses under the admission gate
-([`../README.md:37`](../README.md)).
+([`../README.md` → What is in the base](../README.md#what-is-in-the-base); still the counts on
+2026-11-28, [`REPRODUCE.md` R14](REPRODUCE.md#r14-is-the-record-of-every-trial-intact)).
 
 ## 2. Data contracts
 
@@ -161,10 +162,15 @@ than 8 reports a degenerate band rather than a false range
 ([`uncertainty.py:100-103`](../src/backtest/uncertainty.py), [`:139`](../src/backtest/uncertainty.py),
 [`:46`](../src/backtest/uncertainty.py)). The studies use block = 20, B = 5000, seed = 0, pinned
 identical in `power_study.py:55-57` and `static_product_study.py:40-42`
-([`research/README.md:216`](research/README.md)). The design is *paired*: the same block-start
+([`research/README.md` → The shared methodology](research/README.md#the-shared-methodology)). The design is *paired*: the same block-start
 indices are drawn for both legs and the statistic is `Sharpe(active*) − Sharpe(bench*)`;
 pairing halves the standard error (0.19 vs 0.39 unpaired on the 12.5-year window)
 ([`research/D6_power_equivalence_study.md` §Methodology](research/D6_power_equivalence_study.md)).
+The pairing is implemented in the studies' own code — `paired_sharpe_diff_boot()`
+([`../tools/power_study.py:125-138`](../tools/power_study.py)) and `boot_paired()` in
+`tools/mr_daily_lab.py` — not in the shared module, which has no two-leg function; the shared
+module supplies the single-series bands that `run_backtest` reports
+([`REPRODUCE.md` R12](REPRODUCE.md#r12-how-wide-is-the-uncertainty-around-a-backtests-headline-numbers)).
 
 **Equivalence (TOST).** Equivalence at ±Δ is established iff the 90%
 bootstrap CI lies inside (−Δ, +Δ); the smallest provable margin is
@@ -422,7 +428,11 @@ does not fix — staleness and provenance, the gap that let D6's published figur
 Today the division is explicit. From the repository alone: every manifest, the public-domain
 data sets, the trial ledger, the registrations, refutations, verdict records and the graph.
 Needing the private store: every trial that cites a Yahoo, CEFConnect or Frankfurt-fixing
-data set. The store comes from a collaborator's export (`tools/data_inventory.py import`,
+data set. Needing a live public fetch, with no snapshot to replay: the studies that cache
+vendor panels only in `/tmp` (the active-vs-static and product-universe arc, the CA-00 coverage
+audit, the IX-00 batch measurements); re-running one re-measures, and the committed writeup and
+derived artifacts remain the record. [`REPRODUCE.md`](REPRODUCE.md) classifies twenty
+representative entries this way, as verified from a clean offline clone on 2026-11-28. The store comes from a collaborator's export (`tools/data_inventory.py import`,
 verified against `SHA256SUMS` and the sha in each name) or is rebuilt from the manifest; a
 rebuild yielding a different sha is a different data set and cannot replay the trial
 ([`research/data/README.md` §4](research/data/README.md)). Continuous integration has no private

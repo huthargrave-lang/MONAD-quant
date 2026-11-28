@@ -9,7 +9,7 @@ __pycache__/
 # sibling in the same directory and the same commit survived, because only the .csv
 # extension matched — `git add` on an ignored path is a silent no-op. Those four
 # fixtures are the sole evidence behind ~32% of RESEARCH_WEB.md and cannot be
-# regenerated offline. Committing them is the one action that restores it.
+# regenerated offline. Committing them is necessary but not sufficient: the study also reads six sha-pinned /tmp caches (docs/REPRODUCE.md R6).
 !docs/research/data/*.csv
 .DS_Store
 venv

@@ -78,3 +78,11 @@ venv/bin/python tools/power_study_6040.py                 # both windows + verdi
 venv/bin/python tools/power_study_6040.py --json out.json # full result dict
 venv/bin/python tools/mr_daily_lab.py gonogo              # cross-check: static-60/40 Sharpe 0.84
 ```
+
+## Reproduction status (2026-11-28)
+
+"Every reported number reproduces byte-identically" holds for identical input bytes. Those bytes
+are two Yahoo panels cached in `/tmp` and never committed or hash-pinned, so on a new machine the
+command re-measures from a live fetch; `docs/METHODS.md` §10 records these figures drifting
+between capture and a later re-run. Offline it exits 2 with "no usable price data"
+([reproduction index R9](../REPRODUCE.md#r9-does-an-active-daily-mean-reversion-engine-beat-a-static-6040)).

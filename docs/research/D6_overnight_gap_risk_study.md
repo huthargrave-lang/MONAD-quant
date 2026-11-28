@@ -1,7 +1,7 @@
 # Study #16 — Overnight Gap-Through-Stop Risk
 
 **Artifact:** [`tools/overnight_gap_risk_study.py`](../../tools/overnight_gap_risk_study.py)<br>
-**Reproduce:** `venv/bin/python tools/overnight_gap_risk_study.py --selfcheck`<br>
+**Reproduce:** `venv/bin/python tools/overnight_gap_risk_study.py --selfcheck` — *on a clone this is an archived result: it needs four derived CSVs that were never committed and six sha-pinned `/tmp` vendor panels, so it stops at its input check ([reproduction index R6](../REPRODUCE.md#r6-how-much-overnight-loss-does-an-exact-stop-backtest-hide), 2026-11-28)*<br>
 **Data:** pinned TQQQ full-session hourly bars, 2024-08-01 through 2026-07-22
 (3,429 bars / 494 sessions, median 7 bars/session; Yahoo cache in `/tmp`)<br>
 **RESEARCH_WEB nodes:** E40 (study) · F50 (finding) · builds on [[F47]] · refines [[F28]]<br>

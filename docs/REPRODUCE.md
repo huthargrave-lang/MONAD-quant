@@ -243,11 +243,13 @@ OK
 
 **Shows:** `F297802`'s "71 tests, zero network" (61 + 10). `GIT_CONFIG_GLOBAL=/dev/null` keeps a
 reader's own git settings (commit signing, for example) out of the eight tests that make
-commits. **Does not show:** any ledger content — **no ledger rows exist in the repository**. The
-ledger lives on an `edgar-ledger` branch filled by a GitHub Actions job; a clone has no such
-branch, so `tools/edgar_ledger.py verify` on a clean checkout checks nothing — since 2026-11-28 it
-says so on stderr instead of letting "0 problem(s)" read as a pass — and `verify --against
-origin/edgar-ledger` fails with "Not a valid object name".
+commits. **Does not show:** any ledger content — **no ledger rows exist yet**. The ledger lives on
+a separate, orphan `edgar-ledger` branch filled by a GitHub Actions job; on 2026-11-28 that branch
+held only its bootstrap README (`2b9f67f`, 2026-10-30: "no data row until a probe passes"). A
+clone of `development` does not fetch it (`git fetch origin edgar-ledger` does), and the tools
+live on `development`, so to check a populated ledger, check the branch out elsewhere and pass
+`--ledger <that checkout>/data/edgar_ledger`. Without one, `tools/edgar_ledger.py verify` checks
+nothing — since 2026-11-28 it says so on stderr instead of letting "0 problem(s)" read as a pass.
 
 ---
 

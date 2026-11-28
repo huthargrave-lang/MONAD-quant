@@ -39,7 +39,7 @@ no packages, no network, no keys; every command and output is checked by
 | Layer | What it is | Where |
 |---|---|---|
 | **Evidence graph** | 600+ typed nodes — Findings, Hypotheses, Experiments, Decisions — linked by `evidenced_by` / `supersedes` / `contradicts` edges. Claims are never deleted, only superseded with a tombstone, and CI forbids a current decision from resting on a retracted finding. | [`RESEARCH_WEB.md`](RESEARCH_WEB.md), [`SCHEMA.md`](SCHEMA.md) |
-| **Research compendium** | 200+ study writeups, each a deterministic tool plus a standalone document with its status, nodes, and reproduce command. | [`docs/research/`](docs/research/README.md) |
+| **Research compendium** | 200+ study writeups, each a standalone document with its status, nodes, and reproduce command, most backed by a committed deterministic tool. What each command needs — committed fixtures, a live public fetch, or a private snapshot — and what a run shows is in the [reproduction index](docs/REPRODUCE.md). | [`docs/research/`](docs/research/README.md) |
 | **Research governance** | Pre-registration (`tools/prereg.py`), a hash-chained trial ledger that records every backtest attempted — losers included — and deflates results by it (`tools/trial_ledger.py`), objections (`tools/refute.py`), an admission gate that is the only way a hypothesis becomes an edge (`tools/admit.py`), and frozen forward watches with a multiplicity charge. | [`docs/research/prereg/`](docs/research/prereg/README.md), [`trials/`](docs/research/trials/README.md), [`forward_watch/`](docs/research/forward_watch/policy/route.json), [`DAILY_STRATEGIES.md`](docs/research/DAILY_STRATEGIES.md) |
 | **Context Kit** | A stdlib-only, portable knowledge layer over code ∪ ideas: routing, provenance (`why`), blast radius (`impact`), edit fences, drift and staleness detectors, and an interactive 3D map served read-only. | [`CONTEXT_KIT.md`](CONTEXT_KIT.md), [`tools/ctx.py`](tools/ctx.py) |
 | **Public research surfaces** | A static site (research-web browser, 500+ node views, context map, stock screener with authored lenses, daily news-tone ledger) that publishes only what the repository owns. | [site](https://huthargrave-lang.github.io/MONAD-quant/), [`tools/export_pages.py`](tools/export_pages.py), [`docs/TONE_LEDGER.md`](docs/TONE_LEDGER.md) |
@@ -179,12 +179,17 @@ frozen data ──> counted evaluator ──> trial ledger ──> relative stat
 ```
 
 - **Deterministic, re-runnable artifacts** — each study is a committed CLI tool
-  (`tools/*_study.py`, `tools/*_lab.py`; seed=0, content-addressed data), not a notebook.
+  (`tools/*_study.py`, `tools/*_lab.py`; seed=0), not a notebook. Deterministic *given its
+  inputs*: the governance and fixture-based studies use committed or content-addressed data,
+  while many market-data studies re-fetch vendor panels that are not committed — the
+  [reproduction index](docs/REPRODUCE.md) says which.
 - **Leak-free by construction** — entries and weights use only lagged information; windows
   verified byte-identical to truncated recomputation; decision-time availability is proven,
   not inferred from a `.shift(1)` in source.
-- **Uncertainty on every claim** — paired block-bootstrap CIs from a shared, unit-tested
-  module ([`src/backtest/uncertainty.py`](src/backtest/uncertainty.py)); family-wise
+- **Uncertainty on every claim** — paired block-bootstrap CIs on the difference against the
+  benchmark (implemented in the studies' own code, e.g. `paired_sharpe_diff_boot()` in
+  [`tools/power_study.py`](tools/power_study.py)), single-series bands from a shared,
+  unit-tested module ([`src/backtest/uncertainty.py`](src/backtest/uncertainty.py)); family-wise
   corrections and Deflated Sharpe against everything the family tried.
 - **Pre-registration** — protocol, benchmark, window, costs, and pass criterion frozen and
   committed before the data is loaded; the admission gate judges only against the frozen spec.
@@ -228,7 +233,8 @@ venv/bin/python tools/ctx.py related "overnight gap"   # semantic neighbours (TF
 venv/bin/python tools/ctx.py impact live/broker.py
 venv/bin/python tools/ctx.py can_edit config.py   # DENY on live/strategy paths
 
-# Honest performance state of the reference engine
+# Current conclusions (any checkout), and the paper trader's own ledger (its host only)
+venv/bin/python tools/ctx.py web --live
 venv/bin/python tools/ctx.py perf
 
 # Capture a new finding (dry-run by default; --commit to write)
@@ -272,42 +278,61 @@ deployment, and the ETF-vs-BTC cost comparison — lives in
 [`OPERATIONS.md`](OPERATIONS.md).
 
 > Headline Sharpe/return numbers in older documents came from optimistic-mode backtests on
-> morning-only data and are kept as optimization history. Run `venv/bin/python tools/ctx.py perf`
-> and `ctx web --live` for the current verdict.
+> morning-only data and are kept as optimization history. Run `venv/bin/python tools/ctx.py web --live`
+> for the current verdict (`ctx perf` reads the paper trader's git-ignored database, so on a clone
+> it reports UNAVAILABLE).
 
 ---
 
 ## Setup
 
-Python **3.11+** is required (CI and the paper deployment use 3.11; the codebase uses modern
-union/type syntax that does not import on Python 3.9).
+What you install depends on what you want to run:
+
+| To run | You need |
+|---|---|
+| The [tutorials](docs/tutorials/README.md), the Context Kit (`tools/ctx.py`), the trial-ledger and governance checks, and the fixture-based labs | `git` and Python **3.11+**; nothing to install |
+| The market-data studies, the test suite, the research UI | a virtual environment with `requirements.txt` and `requirements-dev.txt` (and network access to the data providers, for studies that fetch) |
+| The paper trader and dashboard | additionally `requirements-live.txt` (paper only — see [`docs/REFERENCE_ENGINE.md`](docs/REFERENCE_ENGINE.md)); on a Raspberry Pi, `requirements-pi.txt` |
 
 ```bash
 git clone https://github.com/huthargrave-lang/MONAD-quant.git
 cd MONAD-quant
 python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
+venv/bin/pip install -r requirements.txt -r requirements-dev.txt
 ```
 
-For the paper trader and dashboard: `pip install -r requirements-live.txt`.
-For Raspberry Pi: `pip install -r requirements-pi.txt`.
+CI and the paper deployment use Python 3.11; the codebase uses union/type syntax that does not
+import on Python 3.9.
 
 ## Reproduce
 
+What a command needs differs by study — committed fixtures only, a live public fetch, or an exact
+private snapshot — and so does what a successful run demonstrates. The
+**[reproduction index](docs/REPRODUCE.md)** records both for twenty representative entries,
+verified from a clean, offline clone on 2026-11-28. Start with
+`python3 tools/data_inventory.py` to see which private snapshots your checkout holds.
+
 ```bash
-# Any research study (deterministic, seed=0; data-fetching studies cache locally)
-venv/bin/python tools/bond_ladder_study.py
-venv/bin/python tools/correlation_regime_study.py --selfcheck
-venv/bin/python tools/overnight_gap_risk_study.py
-venv/bin/python tools/epistemic_audit_lab.py risk
-
-# The accountable daily-strategy workflow (frozen data → counted trials → finding)
+# From a clean clone, offline: committed inputs only
+python3 tests/tutorial_check.py                       # every tutorial, end to end, against its expected output
+python3 tools/trial_ledger.py verify --require-closed --against origin/development
+python3 tools/ctx.py web --lint
+python3 tools/return_convention_lab.py verify
+python3 tools/epistemic_audit_lab.py risk             # reads git history: use a full (unshallow) clone
 venv/bin/python tools/edge_scorecard.py
-venv/bin/python tools/trial_ledger.py stats
-venv/bin/python tools/domain_search.py cef_discount --snapshot <DS sha> --panel <CEFNAV sha> --report-only
+venv/bin/python tools/bond_ladder_study.py --selfcheck
 
-# The reference engine
+# Needs a live public fetch (Yahoo, FRED): a run re-measures rather than replays.
+# Offline, each exits 2 with "no usable price data" and writes no cache.
+venv/bin/python tools/power_study_6040.py
+venv/bin/python tools/bond_ladder_study.py
+venv/bin/python tools/correlation_regime_study.py
+
+# Needs the private store (tools/data_inventory.py import <archive>; docs/research/data/README.md)
+venv/bin/python tools/domain_search.py cef_discount --snapshot <DS sha> --panel <CEFNAV sha> --report-only
+venv/bin/python tools/overnight_gap_risk_study.py --selfcheck   # archived: also needs four uncommitted CSVs
+
+# The reference engine (fetches market data; paper only)
 python main.py                                    # standard backtest
 python main.py --mode=walk-forward                # walk-forward optimizer (daily mode)
 python sweep.py TQQQ --mode realistic --validate-best
@@ -319,7 +344,7 @@ venv/bin/python tools/ctx.py serve --port 8001    # context map
 python tools/export_pages.py --out _site          # the static site, as CI builds it
 
 # Tests (unittest — NOT pytest). CI needs full git history for two guard families.
-python -m unittest discover -s tests
+venv/bin/python -m unittest discover -s tests
 ```
 
 ### Branches

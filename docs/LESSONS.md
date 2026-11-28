@@ -21,7 +21,11 @@ what we think transfers to someone else's research.
 Each lesson gives a claim, the episode here, the mechanism, what to do instead, and how to
 reproduce it. "Needs the private store" means the inputs are vendor observations that cannot be
 redistributed: manifests and hashes are committed, bytes are not
-([`docs/research/data/README.md`](research/data/README.md)).
+([`docs/research/data/README.md`](research/data/README.md)). Most of the empirical figures
+below need a live Yahoo or FRED fetch, or the private store, to re-run; the
+[reproduction index](REPRODUCE.md) records, entry by entry, what each command needs and what a
+run actually shows (it was checked on 2026-11-28 from a clean, offline clone, and the bracketed
+notes below point at its entries).
 
 ---
 
@@ -47,7 +51,9 @@ changes when I resample" is a red flag about the data, not a property of the mar
 
 **Reproduce.** `venv/bin/python tools/live_backtest_reconciliation_study.py` (reads the hourly
 caches `data/cache/{QQQ,TQQQ}_1h.csv`, vendor data not committed; the full-session re-pull is
-`tools/fetch_fullsession.py`, `E7`).
+`tools/fetch_fullsession.py`, `E7`). [It also reads the paper trader's 2026-06-26 export, which
+exists only on the Pi and was never committed, so a clone cannot re-run it; it exits 2 naming
+the missing inputs.]
 
 ## 2. A real signal is not a tradable edge: the benchmark that kills most timing is a trivial static blend
 
@@ -74,7 +80,8 @@ bounded claim rather than a shrug.
 
 **Reproduce.** `venv/bin/python tools/power_study.py` and `venv/bin/python tools/power_study_6040.py`
 (deterministic, seed 0); cross-check `venv/bin/python tools/mr_daily_lab.py gonogo`. The lab's price
-cache is ephemeral and re-fetched from Yahoo (`F139`).
+cache is ephemeral and re-fetched from Yahoo (`F139`). [Public network; a run today re-measures
+rather than replays — [index R9](REPRODUCE.md#r9-does-an-active-daily-mean-reversion-engine-beat-a-static-6040).]
 
 ## 3. In mean reversion the exit, not the entry, is the lever
 
@@ -117,7 +124,10 @@ away and overstates confidence; a block bootstrap preserves it
 benchmark, with the same block starts on both legs, never a lone point estimate.
 
 **Reproduce.** `venv/bin/python -m src.backtest.uncertainty` (runnable smoke demo);
-`venv/bin/python tools/mr_daily_lab.py gonogolong` (`E14`, network required).
+`venv/bin/python tools/mr_daily_lab.py gonogolong` (`E14`, network required). [The smoke demo
+bands a synthetic trade stream with the shared module's single-series bootstraps; it reproduces
+none of this lesson's figures, and the paired design lives in `tools/power_study.py` —
+[index R12](REPRODUCE.md#r12-how-wide-is-the-uncertainty-around-a-backtests-headline-numbers).]
 
 ## 5. Count every trial — and measure the power of your multiplicity rule before trusting it
 
@@ -145,7 +155,10 @@ with unrelated nulls gets an inflated bar; SPA's recentering ignores badly losin
 search; simulate your deflation rule's size and power on synthetic families.
 
 **Reproduce.** `venv/bin/python tools/trial_ledger.py stats`; `tools/deflation_power_study.py`;
-`tools/spa_size_study.py` (results in `docs/research/spa_size_study.json`).
+`tools/spa_size_study.py` (results in `docs/research/spa_size_study.json`). [`stats` shows the
+trial counts and `verify` the ledger's integrity offline; H404701's DSR and SPA figures come from
+`tools/admit.py`, which replays on private snapshots; `spa_size_study.py` is a long synthetic
+simulation — [index R14–R16](REPRODUCE.md#r14-is-the-record-of-every-trial-intact).]
 
 ## 6. A tight stop does not bound overnight risk in a leveraged ETF; gap tails scale with leverage
 
@@ -173,7 +186,10 @@ leave-largest-events-out.
 
 **Reproduce.** `venv/bin/python tools/overnight_gap_risk_study.py --selfcheck` and
 `--json /tmp/gap-program.json` ([study #16](research/D6_overnight_gap_risk_study.md)). Inputs are
-byte-identified by SHA-256 but the raw vendor panels live only in `/tmp` (`F63`, `F71`).
+byte-identified by SHA-256 but the raw vendor panels live only in `/tmp` (`F63`, `F71`). [An
+archived result: it also needs four derived CSVs that were never committed, so a clone stops at
+the input check — [index R6](REPRODUCE.md#r6-how-much-overnight-loss-does-an-exact-stop-backtest-hide).
+The same holds for §7 and §8 below.]
 
 ## 7. Benchmark every risk classifier against trivial nulls, and report exposure removed beside tail capture
 
@@ -275,6 +291,9 @@ duration-matched control; report regime-conditional drawdowns in real terms.
 **Reproduce.** `venv/bin/python tools/correlation_regime_study.py --selfcheck`;
 `tools/forward_expectation_study.py`; `tools/weight_optimization_study.py`;
 `tools/tips_sleeve_study.py`; `tools/ballast_blend_study.py` (deterministic; fetch once to `/tmp`).
+[Public network on the first run (Yahoo, FRED, and the Shiller data on GitHub); `--selfcheck`
+validates only the data build and computes none of `F46`'s figures —
+[index R11](REPRODUCE.md#r11-do-the-static-mix-conclusions-survive-the-other-stockbond-correlation-regime).]
 
 ## 11. High yield is not low drawdown, and a held-to-maturity ladder's 0% drawdown is definitional
 
@@ -296,7 +315,9 @@ with zero upside.
 vehicle to a duration-matched plain ETF; state which accounting basis a drawdown number uses.
 
 **Reproduce.** `venv/bin/python tools/income_universe_study.py`;
-`venv/bin/python tools/bond_ladder_study.py --selfcheck`.
+`venv/bin/python tools/bond_ladder_study.py --selfcheck`. [Both studies need Yahoo (and FRED for
+CPI). `--selfcheck` runs offline but checks only the zero-coupon bond math, not `F45`'s figures —
+[index R10](REPRODUCE.md#r10-does-a-held-to-maturity-bond-ladder-really-have-no-drawdown).]
 
 ## 12. Forced-flow and discount mechanisms are where measurable effects live — and they are small
 
@@ -335,7 +356,9 @@ pre-period; prefer a survivorship-free live product over your own backtest when 
 **Reproduce.** Needs the private store (Yahoo prices, CEFConnect NAVs):
 `venv/bin/python tools/domain_search.py cef_discount --snapshot <DS sha> --panel <CEFNAV sha> --report-only`;
 `tools/admit.py H404702 --dry-run`; `tools/domain_search.py metal_trust_discount …` then
-`tools/metal_trust_report.py`; `tools/credit_sleeve_mix.py`.
+`tools/metal_trust_report.py`; `tools/credit_sleeve_mix.py`. [The full 64-character shas are in the
+committed manifests under `docs/research/data/`; the 8-character prefixes in the web are not
+accepted — [index R17](REPRODUCE.md#r17-does-the-cef-discount-search-report-replay).]
 
 ## 13. Freeze the protocol before the data, and let a skeptic rule
 
@@ -364,7 +387,10 @@ draft's error visible.
 
 **Reproduce.** `venv/bin/python tools/prereg.py register <spec.json> --commit`,
 `tools/refute.py object`, `tools/admit.py <H> --dry-run`; the protocols are the
-`docs/research/*_PROTOCOL.md` files ([compendium](research/README.md)).
+`docs/research/*_PROTOCOL.md` files ([compendium](research/README.md)). [The first two *write*
+records — they are how a protocol or an objection is filed, not reproductions. To check the
+recorded state read-only: `tools/prereg.py verify`, `tools/prereg.py show <H>`,
+`tools/edge_scorecard.py` — [index R16](REPRODUCE.md#r16-what-is-registered-objected-to-and-admitted).]
 
 ## 14. Supersede, never delete — and make the graph police reliance on retracted claims
 

@@ -102,8 +102,8 @@ def format_missing_artifacts(missing, *, repo_relative_to: Optional[str] = None)
         "offline. A blanket `*.csv` rule in .gitignore silently dropped them when "
         "they were first added (`git add` on an ignored path is a no-op); the rule "
         "now has an exception for docs/research/data/*.csv, so re-adding them "
-        "works. Each declared sha256 above lets a refetched file be verified "
-        "against exactly what the study originally consumed."
+        "works. Each declared sha256 is the one the study recorded for that input (for the gap study: the raw source "
+        "panel it was derived from), so a refetched source can be checked; the derived file's own hash was not recorded."
     )
     return "\n".join(lines)
 
