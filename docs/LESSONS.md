@@ -16,7 +16,7 @@ verdict `D6`). The engine's headline backtests (Sharpe 25.57 for BTC hourly, 41.
 wired into nothing (`F26`), and the live paper bot was flat (`F43`). That verified negative is the
 base's credential. The machinery that produced it — pre-registration, a hash-chained trial ledger,
 paired block bootstraps, adversarial panels, and an append-only evidence graph that forbids a
-current decision from resting on a retracted claim — went on to record 600+ typed nodes, 200+ study
+current decision from resting on a retracted claim — went on to record 600+ typed nodes, 194 study
 writeups and 956 counted trials across 66 families ([`README.md`](../README.md)). What follows is
 what we think transfers to someone else's research.
 
