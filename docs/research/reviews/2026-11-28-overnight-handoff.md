@@ -329,3 +329,24 @@
     every file in the checkout and routes temporary files into the case directory (a mutation that
     writes into an ignored directory now fails it).
 - Running: a fifth review round on `9a57052^..HEAD`. Then final verification and the handoff.
+
+### C12 — 2026-11-28 08:25 UTC (03:25 ET) — fifth review round closed
+
+- A fifth review of `9a57052^..HEAD` was fixed in `70406b7`:
+  - `relative` refuses a benchmark that is not a trial of a recorded `*_reference.vN` family (an
+    hourly grid point had been accepted as another's benchmark) and refuses the benchmark
+    family's own runs given as members; it groups repeated points by family, label and terms,
+    names later runs of the same points that were not given, and prints the superseded-candidate
+    hint only when the candidate was superseded. A near-constant active series counts as having
+    no variance. All 25 R22 commands keep their verdict lines; six now add the later-runs NOTE.
+  - `data_inventory` counts the distinct trials citing private data sets (219) alongside the
+    citations (267); the index's expected output and prose follow.
+  - Index: the F404706 example shows the NOTE and explains it; the data-set table names the R22
+    finding each set recomputes; appendix B names the eight writeups whose figures differ.
+  - New tests for each refusal, for `_no_active_variance`, and for a garbled or truncated store
+    file and an empty vendor reply through `data_store.read` and `daily_data.yahoo_raw`; the
+    classification check reads only the entries and appendices.
+- Checks: `tutorial_check docs/REPRODUCE.md` passes (23 blocks run, 21 compared, 7 skipped);
+  the touched test modules pass (106 tests); `ctx drift` 0 problems; links clean.
+- Next: an R22 test that runs all 25 recomputations against the index's table, then final
+  verification at 7:30 ET.
