@@ -350,3 +350,29 @@
   the `relative` tests (14) and the modules that read the index and the inventory (`test_repro_entry_points`, `test_tutorials`, `test_data_inventory`, `test_front_door_links`: 92) pass; `ctx drift` 0 problems; links clean.
 - Next: an R22 test that runs all 25 recomputations against the index's table, then final
   verification at 7:30 ET.
+
+### C13 — 2026-11-28 09:50 UTC (04:50 ET) — sixth review round closed
+
+- **Full suite at `3138651`** in fresh CI-like clones: **3,794 tests OK, 85 skipped** on Python
+  3.11 (CI's interpreter, a venv built from CI's own install list) in 1,082 s, and the same on
+  Python 3.13 once the clone ran CI's `ops/git_drift.sh` step (the first 3.13 run lacked it, and
+  `test_brief_drift_surface` needs its output). Every changed Python file and the 19 programs
+  embedded in the tutorials and the index also parse under 3.11.
+- A sixth review (3 reviewers, 16 verifiers) of `70406b7^..3138651`: 11 findings confirmed and
+  fixed in `26a8083` and `a7f0771`, 3 refuted (the eight-mismatch list is the classifier's own;
+  the unchecked priors and breakdown were coverage gaps, now checked anyway).
+  - `relative` judges members only against the benchmark run they were judged with, read from
+    each run's `run_open` role: a leave-one-out benchmark had been accepted for F366204's tilt
+    (SPA 0.01–0.02 against the recorded 0.05–0.06). A member flat against the benchmark is left
+    out of every statistic, not only when best (one had driven SR0 to ~1e13); "flat" is now
+    relative to the benchmark's volatility, so float-noise members are caught too.
+  - R22's recipe prints both vol-matched families under their labels; its test now also holds the
+    Family column, cited four-decimal p-values, both vol-matched cells, the grid-order prose, the
+    Shows breakdown, the SR0 list and each command's prior. Twelve mutations each fail it.
+  - README (F81 and F102 do not run offline), R6 (`--audits` runs 17 of the 24 offline audits),
+    appendix B (nineteen `D6_*` rows; 219 trials, 267 citations), `data_inventory` (an iterator
+    of trials gave 0 distinct citing trials).
+- Checks: the touched modules (`test_trial_ledger`, `test_repro_entry_points`, `test_tutorials`,
+  `test_data_inventory`, `test_front_door_links`, `test_reproduce_recomputations`): 165 OK;
+  `tutorial_check docs/REPRODUCE.md` passes; links clean.
+- Next: a seventh, narrower review of `26a8083..a7f0771`, then final verification from 06:30 ET.
