@@ -47,6 +47,17 @@ class Inventory(unittest.TestCase):
             s = inv.summary(list(rows.values()))
             self.assertEqual((s["restricted_public_data_sets"], s["trials_citing_restricted_public"]), (2, 2))
 
+    def test_records_given_as_an_iterator_count_the_same_as_a_list(self):
+        """inventory() reads the records twice: for citations and for distinct citing trials."""
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            write(d, "DS", SHA["b"], {"prices": "yfinance 1.2.0 history"}, obs=False, private=True)
+            recs = [types.SimpleNamespace(spec={"data": {"snapshot": SHA["b"]}}, run_id=f"TR-{i}",
+                                          key=f"TR-{i}#0") for i in range(3)]
+            as_list = inv.summary(inv.inventory(d, records=recs))
+            self.assertEqual(as_list["distinct_trials_citing_private"], 3)
+            self.assertEqual(inv.summary(inv.inventory(d, records=iter(recs))), as_list)
+
     def test_non_content_addressed_files_are_ignored(self):
         with tempfile.TemporaryDirectory() as td:
             (Path(td) / "study_summary.json").write_text("{}", encoding="utf-8")

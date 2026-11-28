@@ -124,11 +124,25 @@ def by_key_members(members) -> set:
     return {m.key for m in members}
 
 
-def _no_active_variance(active) -> bool:
+def _no_active_variance(active, scale: float) -> bool:
     """True when the active series is constant up to rounding (a member equal to the
-    benchmark, or offset from it by a constant): its Sharpe is then meaningless."""
+    benchmark, or offset from it by a constant): its Sharpe is then meaningless. Measured
+    against ``scale``, the benchmark's own volatility, because the float noise left by
+    summing the same returns in another order is ~1e-18 whatever the active mean is."""
     sd = float(active.std(ddof=1))
-    return sd <= 1e-12 * max(1e-12, float(active.abs().mean()))
+    return not sd > 1e-9 * max(float(scale), 1e-12)     # a NaN (under two sessions) is flat too
+
+
+def _run_role(run_id: str, cache: dict) -> str | None:
+    """The role a run's run_open recorded ('reference', 'cost_stress', 'diagnostic: ...',
+    'beta-exposure control: exact replay of <trial>'), trial keys removed, or None for a
+    search run."""
+    import re
+    if run_id not in cache:
+        with open(trials.LEDGER_DIR / f"{run_id}.jsonl", encoding="utf-8") as fh:
+            role = (json.loads(fh.readline()).get("context") or {}).get("role")
+        cache[run_id] = None if role is None else re.sub(r"\s*TR-\S+", "", str(role)).strip()
+    return cache[run_id]
 
 
 def _verdict_series(reference_family: str) -> str:
@@ -203,6 +217,19 @@ def cmd_relative(args) -> int:
         print(f"REFUSED: {ref.key} ({ref.family}) is not the recorded benchmark of "
               + ", ".join(foreign))
         return 1
+    # And only against the benchmark run it was judged with: a search run against the
+    # domain's reference run, a diagnostic or control run against the benchmark run of the
+    # same role (a leave-one-out benchmark shares the grid's terms but not its universe).
+    roles = {}
+    bench_role = _run_role(ref.run_id, roles)
+    paired = None if bench_role == "reference" else bench_role
+    unpaired = sorted({r.run_id for r in tried if _run_role(r.run_id, roles) != paired})
+    if unpaired:
+        print(f"REFUSED: {ref.key}'s run is recorded as {bench_role or 'a search'}, so it is the "
+              f"benchmark of {'search runs' if paired is None else 'runs recorded the same way'}; "
+              "these were judged against another: "
+              + ", ".join(f"{run} ({_run_role(run, roles) or 'search'})" for run in unpaired))
+        return 1
     # A point re-run later supersedes its earlier runs: report() keeps the latest ok trial per
     # point (its label) on the same terms. A later run elsewhere in the ledger is named.
     point = lambda r: (r.family, _member_label(r), terms(r))
@@ -214,7 +241,7 @@ def cmd_relative(args) -> int:
     members = list(latest.values())
     later = sorted({o.key for m in members for o in everything
                     if o.status == "ok" and o.run_id > m.run_id and o.key not in by_key_members(members)
-                    and point(o) == point(m)})
+                    and point(o) == point(m) and _run_role(o.run_id, roles) == paired})
     # A spec that only ever errored or was abandoned is a result nobody saw: it still counts
     # toward the DSR's N, as in tools/domain_search.py report() (never the benchmark's own).
     unknown = ({r.spec_hash for r in tried if r.status != "ok"}
@@ -241,6 +268,14 @@ def cmd_relative(args) -> int:
     if not active:
         print("REFUSED: no member has a committed return series")
         return 1
+    # A member equal to the benchmark up to a constant has no active variance: its Sharpe is
+    # rounding noise, so it is left out of every statistic (as an exactly flat one already is).
+    flat = sorted(k for k, a in active.items() if _no_active_variance(a, bench.std(ddof=1)))
+    if args.candidate in flat or len(flat) == len(active):
+        print(f"REFUSED: {args.candidate if args.candidate in flat else 'every member'} differs "
+              "from the benchmark by a constant (no active variance), so there is nothing to test")
+        return 1
+    active = {k: a for k, a in active.items() if k not in flat}
     prior, prior_note = args.prior, "given"
     if prior is None:
         # The prior search each run declared when its grid was frozen, from its run_open row.
@@ -264,10 +299,6 @@ def cmd_relative(args) -> int:
                   + (" (a later run of the same point superseded it)" if args.candidate in dropped else ""))
             return 1
         best = args.candidate
-    if _no_active_variance(active[best]):
-        print(f"REFUSED: {best} differs from the benchmark by a constant (no active variance), "
-              "so there is nothing to test")
-        return 1
     runs = sorted({by_key[k].run_id for k in active})
     print(f"benchmark   {ref.key}  ({ref.family})")
     if verdict_series:
@@ -281,6 +312,9 @@ def cmd_relative(args) -> int:
     if later:
         print("NOTE        later runs of these points exist in the ledger and were not given: "
               + ", ".join(later))
+    if flat:
+        print("NOTE        left out as equal to the benchmark up to a constant (no active "
+              "variance): " + ", ".join(flat))
     if args.all:
         for k in sorted(active, key=lambda k: -sharpe[k]):
             print(f"  {sharpe[k]:+6.2f}  {active[k].mean() * stats.PERIODS_PER_YEAR:+7.2%}/yr  {k}  "

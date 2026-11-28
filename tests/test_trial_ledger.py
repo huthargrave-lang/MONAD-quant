@@ -593,9 +593,102 @@ class RelativeAgainstABenchmarkTests(unittest.TestCase):
         self.assertIn("is not the recorded benchmark of cef_etf_tilt_reference.v1", out)
 
     def test_a_constant_difference_has_no_active_variance(self):
+        import numpy as np
         import pandas as pd
-        self.assertTrue(trial_ledger._no_active_variance(pd.Series([-0.00075] * 50) + 4e-19 * pd.Series(range(50))))
-        self.assertFalse(trial_ledger._no_active_variance(pd.Series([0.001, -0.002, 0.0005, 0.003])))
+        scale = 0.01                               # a benchmark's daily volatility
+        offset = pd.Series([-0.00075] * 50) + 4e-19 * pd.Series(range(50))
+        self.assertTrue(trial_ledger._no_active_variance(offset, scale))
+        # The same 60/40 summed in another order: zero-mean float noise, not an active series.
+        rng = np.random.default_rng(0)
+        x, y = pd.Series(rng.normal(4e-4, .012, 4000)), pd.Series(rng.normal(1e-4, .004, 4000))
+        noise = (0.6 * (x - y) + y) - (0.6 * x + 0.4 * y)
+        self.assertLess(noise.abs().max(), 1e-16)
+        self.assertTrue(trial_ledger._no_active_variance(noise, scale))
+        self.assertFalse(trial_ledger._no_active_variance(pd.Series([0.001, -0.002, 0.0005, 0.003]), scale))
+        self.assertTrue(trial_ledger._no_active_variance(pd.Series([0.001]), scale))   # one session
+
+    # F366204's tilt and its leave-one-out diagnostics share terms and family; each run's
+    # run_open role says which benchmark run it was judged against.
+    def test_a_leave_one_out_benchmark_is_not_the_searchs_benchmark(self):
+        code, out = self._run("TR-20261009T073647Z-1dcde94a#0", "TR-20261009T073545Z-b39f895c",
+                              "--prior", "24")
+        self.assertEqual(code, 1, out)
+        self.assertIn("recorded as diagnostic: leave out convertibles", out)
+        self.assertIn("TR-20261009T073545Z-b39f895c (search)", out)
+
+    def test_diagnostic_runs_are_not_judged_against_the_reference(self):
+        code, out = self._run("TR-20261009T073344Z-da2b0d8d#0", "TR-20261009T073545Z-b39f895c",
+                              "TR-20261009T073646Z-1193e223", "TR-20261009T073648Z-df41be78",
+                              "--prior", "24")
+        self.assertEqual(code, 1, out)
+        self.assertIn("TR-20261009T073646Z-1193e223 (diagnostic: leave out convertibles)", out)
+        self.assertIn("TR-20261009T073648Z-df41be78 (diagnostic: leave out em_income)", out)
+
+    def test_a_diagnostic_is_judged_against_its_own_benchmark(self):
+        code, out = self._run("TR-20261009T073647Z-1dcde94a#0", "TR-20261009T073646Z-1193e223",
+                              "--prior", "24")
+        self.assertEqual(code, 0, out)
+        self.assertIn("best        TR-20261009T073646Z-1193e223#0  active Sharpe +0.51", out)
+
+    def test_later_runs_in_another_role_are_not_named(self):
+        """F366204's later runs of its point are a weights diagnostic and three beta controls."""
+        code, out = self._run("TR-20261009T073344Z-da2b0d8d#0", "TR-20261009T073545Z-b39f895c",
+                              "--prior", "24")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("later runs", out)
+
+    def test_a_member_flat_against_the_benchmark_is_left_out_of_every_statistic(self):
+        import contextlib
+        import io
+        from unittest import mock
+        import numpy as np
+        import pandas as pd
+        from src.research import trials as ledger
+        rng = np.random.default_rng(1)
+        idx = pd.bdate_range("2015-01-01", periods=2000)
+        bench = pd.Series(rng.normal(3e-4, 0.01, len(idx)), index=idx)
+        data = {"snapshot": "S", "start": "2015-01-01", "end": "2022-01-01"}
+
+        def rec(run, t, fam, cls, params):
+            return ledger.TrialRecord(
+                run_id=run, trial=t, family=fam, hypothesis=None, producer="p", code={},
+                spec_hash=f"{run}{t}", status="ok", metrics={}, returns_sha="x",
+                bundle_sha="b", opened_at=run,
+                spec={"params": {"class": cls, "params": params, "cost_multiple": 1.0},
+                      "data": data})
+        ref = rec("TR-20990101T000000Z-aaaaaaaa", 0, "toy_reference.v1", "bench", {})
+        run = "TR-20990101T000001Z-bbbbbbbb"
+        real, low, high = (rec(run, 0, "toy.v1", "tilt", {"k": 1}),
+                           rec(run, 1, "toy.v1", "tilt", {"k": 2}),
+                           rec(run, 2, "toy.v1", "tilt", {"k": 3}))
+        series = {ref.key: bench, real.key: bench + rng.normal(2e-4, 0.002, len(idx)),
+                  low.key: bench - 0.00075 + 4e-19 * np.arange(len(idx)),
+                  high.key: bench + 0.00075 + 4e-19 * np.arange(len(idx))}
+
+        def judge(records, *extra):
+            out = io.StringIO()
+            with mock.patch.object(ledger, "iter_trials", side_effect=lambda *a, **k: iter(records)), \
+                    mock.patch.object(ledger, "load_returns",
+                                      side_effect=lambda rs, *a, **k: {r.key: series[r.key] for r in rs}), \
+                    mock.patch.object(trial_ledger, "_run_role",
+                                      side_effect=lambda r, c: "reference" if r == ref.run_id else None), \
+                    contextlib.redirect_stdout(out):
+                code = trial_ledger.main(["relative", ref.key, run, "--prior", "0", *extra])
+            return code, out.getvalue()
+        _, alone = judge([ref, real])
+        code, out = judge([ref, real, low, high])
+        self.assertEqual(code, 0, out)
+        self.assertIn(f"left out as equal to the benchmark up to a constant (no active variance): "
+                      f"{low.key}, {high.key}", out)
+        self.assertIn(f"best        {real.key}", out)
+        dsr = lambda text: next(l for l in text.splitlines() if l.startswith("active DSR"))
+        self.assertEqual(dsr(out), dsr(alone))
+        code, out = judge([ref, real, low, high], "--candidate", high.key)
+        self.assertEqual(code, 1, out)
+        self.assertIn(f"REFUSED: {high.key} differs from the benchmark by a constant", out)
+        code, out = judge([ref, low, high])
+        self.assertEqual(code, 1, out)
+        self.assertIn("REFUSED: every member differs from the benchmark by a constant", out)
 
     def test_an_unknown_benchmark_is_refused(self):
         code, out = self._run("TR-nothing#0", self.SEARCH)

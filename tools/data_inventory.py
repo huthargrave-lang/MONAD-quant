@@ -116,7 +116,7 @@ def _manifests(data_dir: Path):
 def inventory(data_dir: Path = DATA_DIR, records=None, store: Path | None = None) -> list[dict]:
     """One row per data set. ``store``: the private store to look in (default
     ``PRIVATE_DATA_DIR`` for the committed store, none for another ``data_dir``)."""
-    records = list(trials.iter_trials()) if records is None else records
+    records = list(trials.iter_trials() if records is None else records)   # read twice below
     if store is None and data_store.is_committed_store(data_dir):
         store = PRIVATE_DATA_DIR
     n, runs = citations(records)
