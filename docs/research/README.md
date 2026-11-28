@@ -46,7 +46,10 @@ Each row starts from a problem an outside researcher brings, not from this base'
 **For an outside reader:** start with a runnable example —
 [tutorial 1](../tutorials/01-index-revision-to-corporate-action.md) rebuilds the point-in-time
 states of a revised Nasdaq-100 announcement from committed fixtures (IX-01) and resolves the
-deleted stock's cash outcome (CA-00), offline, in about ten minutes. The transferable results are distilled in [`../LESSONS.md`](../LESSONS.md),
+deleted stock's cash outcome (CA-00), offline, in about ten minutes;
+[tutorial 2](../tutorials/02-count-every-trial.md) deflates a search by everything it tried, and
+[tutorial 3](../tutorials/03-execution-assumptions.md) checks two execution assumptions against
+committed data. The transferable results are distilled in [`../LESSONS.md`](../LESSONS.md),
 the methods behind every study in [`../METHODS.md`](../METHODS.md), and the vocabulary in
 [`../GLOSSARY.md`](../GLOSSARY.md); all three were written from the committed sources and
 fact-checked by an independent pass (records under [`reviews/2026-10-30-doc-factchecks/`](reviews/2026-10-30-doc-factchecks/README.md)).
