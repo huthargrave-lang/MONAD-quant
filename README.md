@@ -141,7 +141,7 @@ ones. Status is as recorded in the compendium; node IDs resolve with `ctx web <I
 
 Negative results, rigorously proven, are quant knowledge — usually the expensive kind that
 funds keep private. Here they sit beside the positive ones with the same evidence standard.
-Node IDs resolve with `python3 tools/ctx.py web <ID>`. What each result needs to re-run — committed fixtures, a live public fetch, a private snapshot, or archived inputs no clone holds (as for the execution-risk rows) — is in the [reproduction index](docs/REPRODUCE.md).
+Node IDs resolve with `python3 tools/ctx.py web <ID>`. What each result needs to re-run — committed fixtures, a live public fetch, a private snapshot, or archived inputs no clone holds (as for the execution-risk rows) — is in the [reproduction index](docs/REPRODUCE.md), which classifies every study writeup.
 
 | What was established | Why it matters beyond this repo | Nodes |
 |---|---|---|

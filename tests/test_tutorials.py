@@ -121,6 +121,15 @@ class TheReproductionIndexRunsTests(unittest.TestCase):
         self.assertEqual(sorted(missing_tools), [],
                          "tools named by a Reproduce line but absent from the appendix")
 
+    def test_every_writeup_is_classified_somewhere(self):
+        """A reader's question about any study — can I re-run it, with what? — must have an answer
+        in the index: an entry, appendix A (writeups with a Reproduce line) or appendix B (the
+        rest). A new writeup under docs/research/ must be added to one of them."""
+        index = self.INDEX.read_text(encoding="utf-8")
+        missing = [doc.name for doc in sorted((ROOT / "docs" / "research").glob("*.md"))
+                   if "research/{}".format(doc.name) not in index]
+        self.assertEqual(missing, [], "writeups docs/REPRODUCE.md does not classify: {}".format(missing))
+
     def test_every_skipped_block_says_what_it_needs(self):
         """A block the check does not run must tell the reader why, in the visible text."""
         for block in tutorial_check.parse(self.INDEX).blocks:
