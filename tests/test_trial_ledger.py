@@ -608,13 +608,13 @@ class RelativeAgainstABenchmarkTests(unittest.TestCase):
         self.assertTrue(trial_ledger._no_active_variance(pd.Series([0.001]), scale))   # one session
 
     # F366204's tilt and its leave-one-out diagnostics share terms and family; each run's
-    # run_open role says which benchmark run it was judged against.
+    # run_open says whether it is a diagnostic, and a diagnostic has its own benchmark.
     def test_a_leave_one_out_benchmark_is_not_the_searchs_benchmark(self):
         code, out = self._run("TR-20261009T073647Z-1dcde94a#0", "TR-20261009T073545Z-b39f895c",
                               "--prior", "24")
         self.assertEqual(code, 1, out)
-        self.assertIn("recorded as diagnostic: leave out convertibles", out)
-        self.assertIn("TR-20261009T073545Z-b39f895c (search)", out)
+        self.assertIn("is the 'diagnostic: leave out convertibles' diagnostic", out)
+        self.assertIn("TR-20261009T073545Z-b39f895c (not a diagnostic)", out)
 
     def test_diagnostic_runs_are_not_judged_against_the_reference(self):
         code, out = self._run("TR-20261009T073344Z-da2b0d8d#0", "TR-20261009T073545Z-b39f895c",
@@ -630,65 +630,98 @@ class RelativeAgainstABenchmarkTests(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("best        TR-20261009T073646Z-1193e223#0  active Sharpe +0.51", out)
 
-    def test_later_runs_in_another_role_are_not_named(self):
-        """F366204's later runs of its point are a weights diagnostic and three beta controls."""
+    def test_an_exact_replay_of_the_benchmark_judges_as_the_benchmark_does(self):
+        """tools/domain_search.py latest() itself picks F366204's beta-exposure replay of its
+        benchmark when it is the newest; it reproduces the recorded verdict."""
+        code, out = self._run("TR-20261009T114609Z-c92160d2#0", "TR-20261009T073545Z-b39f895c",
+                              "--prior", "24")
+        self.assertEqual(code, 0, out)
+        self.assertIn("best        TR-20261009T073545Z-b39f895c#0  active Sharpe +0.57", out)
+        self.assertIn("SPA         family p 0.05 / 0.06 / 0.05", out)
+        self.assertIn("active DSR  0.9674", out)
+
+    def test_later_diagnostic_runs_are_not_named_but_replays_are(self):
         code, out = self._run("TR-20261009T073344Z-da2b0d8d#0", "TR-20261009T073545Z-b39f895c",
                               "--prior", "24")
         self.assertEqual(code, 0, out)
-        self.assertNotIn("later runs", out)
+        self.assertIn("TR-20261009T083439Z-0e5c4ce9#0", out)     # a beta-exposure replay of the point
+        self.assertNotIn("TR-20261009T073644Z-43f2a862", out)    # the weights diagnostic
 
-    def test_a_member_flat_against_the_benchmark_is_left_out_of_every_statistic(self):
+    @staticmethod
+    def _toy_record(run, t, fam, cls, params, cost=1.0):
+        return trials.TrialRecord(
+            run_id=run, trial=t, family=fam, hypothesis=None, producer="p", code={},
+            spec_hash=f"{run}{t}", status="ok", metrics={}, returns_sha="x", bundle_sha="b",
+            opened_at=run,
+            spec={"params": {"class": cls, "params": params, "cost_multiple": cost},
+                  "data": {"snapshot": "S", "start": "2015-01-01", "end": "2022-01-01"}})
+
+    def _toy(self, runs, series, *argv):
+        """`relative` over a synthetic ledger: ``runs`` maps a run id to (its run_open
+        context, its trial records); ``series`` maps a trial key to its daily returns."""
         import contextlib
         import io
         from unittest import mock
-        import numpy as np
-        import pandas as pd
-        from src.research import trials as ledger
+        records = [r for _, recs in runs.values() for r in recs]
+        with tempfile.TemporaryDirectory() as d:
+            for run_id, (context, _) in runs.items():
+                (Path(d) / f"{run_id}.jsonl").write_text(json.dumps(
+                    {"type": "run_open", "run_id": run_id, "context": context}) + "\n", encoding="utf-8")
+            out = io.StringIO()
+            with mock.patch.object(trials, "LEDGER_DIR", Path(d)), \
+                    mock.patch.object(trials, "iter_trials", side_effect=lambda *a, **k: iter(records)), \
+                    mock.patch.object(trials, "load_returns", side_effect=lambda rs, *a, **k: {
+                        r.key: series[r.key] for r in rs if r.key in series}), \
+                    contextlib.redirect_stdout(out):
+                code = trial_ledger.main(["relative", *argv])
+        return code, out.getvalue()
+
+    def test_a_member_flat_against_the_benchmark_is_left_out_of_every_statistic(self):
         rng = np.random.default_rng(1)
         idx = pd.bdate_range("2015-01-01", periods=2000)
         bench = pd.Series(rng.normal(3e-4, 0.01, len(idx)), index=idx)
-        data = {"snapshot": "S", "start": "2015-01-01", "end": "2022-01-01"}
-
-        def rec(run, t, fam, cls, params):
-            return ledger.TrialRecord(
-                run_id=run, trial=t, family=fam, hypothesis=None, producer="p", code={},
-                spec_hash=f"{run}{t}", status="ok", metrics={}, returns_sha="x",
-                bundle_sha="b", opened_at=run,
-                spec={"params": {"class": cls, "params": params, "cost_multiple": 1.0},
-                      "data": data})
-        ref = rec("TR-20990101T000000Z-aaaaaaaa", 0, "toy_reference.v1", "bench", {})
-        run = "TR-20990101T000001Z-bbbbbbbb"
-        real, low, high = (rec(run, 0, "toy.v1", "tilt", {"k": 1}),
-                           rec(run, 1, "toy.v1", "tilt", {"k": 2}),
-                           rec(run, 2, "toy.v1", "tilt", {"k": 3}))
+        R, A, B = ("TR-20990101T000000Z-aaaaaaaa", "TR-20990101T000001Z-bbbbbbbb",
+                   "TR-20990101T000002Z-cccccccc")
+        ref = self._toy_record(R, 0, "toy_reference.v1", "bench", {})
+        real, low = (self._toy_record(A, 0, "toy.v1", "tilt", {"k": 1}),
+                     self._toy_record(A, 1, "toy.v1", "tilt", {"k": 2}))
+        high = self._toy_record(B, 0, "toy.v1", "tilt", {"k": 3})
         series = {ref.key: bench, real.key: bench + rng.normal(2e-4, 0.002, len(idx)),
                   low.key: bench - 0.00075 + 4e-19 * np.arange(len(idx)),
                   high.key: bench + 0.00075 + 4e-19 * np.arange(len(idx))}
-
-        def judge(records, *extra):
-            out = io.StringIO()
-            with mock.patch.object(ledger, "iter_trials", side_effect=lambda *a, **k: iter(records)), \
-                    mock.patch.object(ledger, "load_returns",
-                                      side_effect=lambda rs, *a, **k: {r.key: series[r.key] for r in rs}), \
-                    mock.patch.object(trial_ledger, "_run_role",
-                                      side_effect=lambda r, c: "reference" if r == ref.run_id else None), \
-                    contextlib.redirect_stdout(out):
-                code = trial_ledger.main(["relative", ref.key, run, "--prior", "0", *extra])
-            return code, out.getvalue()
-        _, alone = judge([ref, real])
-        code, out = judge([ref, real, low, high])
+        runs = {R: ({"role": "reference"}, [ref]), A: ({}, [real, low]),
+                B: ({"prior_search_trials": 9}, [high])}
+        _, alone = self._toy({R: runs[R], A: ({}, [real])}, series, ref.key, A, "--prior", "9")
+        code, out = self._toy(runs, series, ref.key, A, B)
         self.assertEqual(code, 0, out)
         self.assertIn(f"left out as equal to the benchmark up to a constant (no active variance): "
                       f"{low.key}, {high.key}", out)
         self.assertIn(f"best        {real.key}", out)
+        # Every member of B is flat, but B declared the prior search, so it still counts.
+        self.assertIn(f"prior       9 (recorded in {B}'s run_open)", out)
         dsr = lambda text: next(l for l in text.splitlines() if l.startswith("active DSR"))
         self.assertEqual(dsr(out), dsr(alone))
-        code, out = judge([ref, real, low, high], "--candidate", high.key)
+        code, out = self._toy(runs, series, ref.key, A, B, "--candidate", high.key)
         self.assertEqual(code, 1, out)
         self.assertIn(f"REFUSED: {high.key} differs from the benchmark by a constant", out)
-        code, out = judge([ref, low, high])
+        code, out = self._toy({R: runs[R], B: runs[B]}, series, ref.key, B)
         self.assertEqual(code, 1, out)
         self.assertIn("REFUSED: every member differs from the benchmark by a constant", out)
+
+    def test_a_cost_stress_run_is_judged_against_a_reference_runs_benchmark_at_its_cost(self):
+        """tools/domain_search.py stress() reuses an existing 2x benchmark, here one a
+        reference run recorded, and records its own members under the role cost_stress."""
+        rng = np.random.default_rng(2)
+        idx = pd.bdate_range("2015-01-01", periods=1500)
+        bench = pd.Series(rng.normal(3e-4, 0.01, len(idx)), index=idx)
+        R, S = "TR-20990101T000000Z-aaaaaaaa", "TR-20990101T000003Z-dddddddd"
+        ref = self._toy_record(R, 1, "toy_reference.v1", "bench", {}, cost=2.0)
+        member = self._toy_record(S, 0, "toy.v1", "tilt", {"k": 1}, cost=2.0)
+        code, out = self._toy({R: ({"role": "reference"}, [ref]), S: ({"role": "cost_stress"}, [member])},
+                              {ref.key: bench, member.key: bench + rng.normal(1e-4, 0.002, len(idx))},
+                              ref.key, S, "--prior", "0")
+        self.assertEqual(code, 0, out)
+        self.assertIn(f"best        {member.key}", out)
 
     def test_an_unknown_benchmark_is_refused(self):
         code, out = self._run("TR-nothing#0", self.SEARCH)

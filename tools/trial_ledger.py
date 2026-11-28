@@ -133,15 +133,17 @@ def _no_active_variance(active, scale: float) -> bool:
     return not sd > 1e-9 * max(float(scale), 1e-12)     # a NaN (under two sessions) is flat too
 
 
-def _run_role(run_id: str, cache: dict) -> str | None:
-    """The role a run's run_open recorded ('reference', 'cost_stress', 'diagnostic: ...',
-    'beta-exposure control: exact replay of <trial>'), trial keys removed, or None for a
-    search run."""
-    import re
+def _diagnostic(run_id: str, cache: dict) -> str | None:
+    """The diagnostic a run's run_open records ('diagnostic: leave out convertibles',
+    'diagnostic: weights'), or None. A diagnostic changes what is measured (the universe, the
+    weights), so it is judged only against the benchmark run of the same diagnostic. The other
+    roles measure the same thing: 'reference', 'cost_stress' (its cost multiple is checked
+    separately) and 'beta-exposure control: exact replay of ...', which tools/domain_search.py
+    latest() itself picks as a benchmark when it is the newest."""
     if run_id not in cache:
         with open(trials.LEDGER_DIR / f"{run_id}.jsonl", encoding="utf-8") as fh:
             role = (json.loads(fh.readline()).get("context") or {}).get("role")
-        cache[run_id] = None if role is None else re.sub(r"\s*TR-\S+", "", str(role)).strip()
+        cache[run_id] = str(role) if role is not None and str(role).startswith("diagnostic") else None
     return cache[run_id]
 
 
@@ -217,18 +219,18 @@ def cmd_relative(args) -> int:
         print(f"REFUSED: {ref.key} ({ref.family}) is not the recorded benchmark of "
               + ", ".join(foreign))
         return 1
-    # And only against the benchmark run it was judged with: a search run against the
-    # domain's reference run, a diagnostic or control run against the benchmark run of the
-    # same role (a leave-one-out benchmark shares the grid's terms but not its universe).
-    roles = {}
-    bench_role = _run_role(ref.run_id, roles)
-    paired = None if bench_role == "reference" else bench_role
-    unpaired = sorted({r.run_id for r in tried if _run_role(r.run_id, roles) != paired})
+    # A diagnostic is judged only against the benchmark run of the same diagnostic (a
+    # leave-one-out benchmark shares the grid's terms but not its universe), and never stands
+    # in for the domain's benchmark; each run's run_open records whether it is one.
+    diagnostics = {}
+    wanted = _diagnostic(ref.run_id, diagnostics)
+    unpaired = sorted({r.run_id for r in tried if _diagnostic(r.run_id, diagnostics) != wanted})
     if unpaired:
-        print(f"REFUSED: {ref.key}'s run is recorded as {bench_role or 'a search'}, so it is the "
-              f"benchmark of {'search runs' if paired is None else 'runs recorded the same way'}; "
-              "these were judged against another: "
-              + ", ".join(f"{run} ({_run_role(run, roles) or 'search'})" for run in unpaired))
+        print(f"REFUSED: {ref.key}'s run is " + (f"the {wanted!r} diagnostic" if wanted else
+                                                 "not a diagnostic")
+              + ", and a diagnostic is judged only against the benchmark of the same diagnostic: "
+              + ", ".join(f"{run} ({_diagnostic(run, diagnostics) or 'not a diagnostic'})"
+                          for run in unpaired))
         return 1
     # A point re-run later supersedes its earlier runs: report() keeps the latest ok trial per
     # point (its label) on the same terms. A later run elsewhere in the ledger is named.
@@ -241,7 +243,7 @@ def cmd_relative(args) -> int:
     members = list(latest.values())
     later = sorted({o.key for m in members for o in everything
                     if o.status == "ok" and o.run_id > m.run_id and o.key not in by_key_members(members)
-                    and point(o) == point(m) and _run_role(o.run_id, roles) == paired})
+                    and point(o) == point(m) and _diagnostic(o.run_id, diagnostics) == wanted})
     # A spec that only ever errored or was abandoned is a result nobody saw: it still counts
     # toward the DSR's N, as in tools/domain_search.py report() (never the benchmark's own).
     unknown = ({r.spec_hash for r in tried if r.status != "ok"}
@@ -278,9 +280,10 @@ def cmd_relative(args) -> int:
     active = {k: a for k, a in active.items() if k not in flat}
     prior, prior_note = args.prior, "given"
     if prior is None:
-        # The prior search each run declared when its grid was frozen, from its run_open row.
+        # The prior search each run declared when its grid was frozen, from its run_open row:
+        # every run given, whether or not its members have a series or variance.
         declared = {}
-        for run_id in sorted({by_key[k].run_id for k in active}):
+        for run_id in sorted({r.run_id for r in tried}):
             with open(trials.LEDGER_DIR / f"{run_id}.jsonl", encoding="utf-8") as fh:
                 ctx = (json.loads(fh.readline()).get("context") or {})
             if isinstance(ctx.get("prior_search_trials"), int):
