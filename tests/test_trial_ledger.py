@@ -541,6 +541,7 @@ class RelativeAgainstABenchmarkTests(unittest.TestCase):
         code, out = self._run(self.BENCHMARK, self.SEARCH, "--candidate", "TR-20261006T012346Z-0af751b2#0")
         self.assertEqual(code, 1)
         self.assertIn("not a member", out)
+        self.assertNotIn("superseded", out)   # it was never a member, so it was not superseded
 
     def test_the_prior_each_run_declared_is_read_from_the_ledger(self):
         code, out = self._run(self.BENCHMARK, self.SEARCH)
@@ -570,13 +571,31 @@ class RelativeAgainstABenchmarkTests(unittest.TestCase):
         code, out = self._run("TR-20261009T073344Z-da2b0d8d#0", "TR-20261009T073345Z-a23cff09",
                               "TR-20261009T073545Z-b39f895c")
         self.assertEqual(code, 0, out)
-        self.assertIn("1 superseded re-run(s) of the same spec left out", out)
+        self.assertIn("1 superseded re-run(s) of the same point left out", out)
         self.assertIn("best        TR-20261009T073545Z-b39f895c#0  active Sharpe +0.57", out)
 
     def test_another_familys_benchmark_is_refused(self):
         code, out = self._run("TR-20261008T153153Z-6f16b963#0", "TR-20261008T153036Z-4d90226a")
         self.assertEqual(code, 1, out)
         self.assertIn("is not the recorded benchmark of", out)
+
+    def test_a_benchmark_outside_a_reference_family_is_refused(self):
+        """Hourly families carry no .vN suffix; one grid point is not another's benchmark."""
+        code, out = self._run("TR-20260923T034707Z-49728e9d#0", "TR-20260923T034707Z-49728e9d#3")
+        self.assertEqual(code, 1, out)
+        self.assertIn("not a trial of a recorded *_reference family", out)
+
+    def test_a_reference_family_run_given_as_a_member_is_refused(self):
+        """The benchmark's own aborted earlier attempt must not join N as an unknown result."""
+        code, out = self._run("TR-20261009T073344Z-da2b0d8d#0", "TR-20261009T073545Z-b39f895c",
+                              "TR-20261009T073311Z-e33a7969")
+        self.assertEqual(code, 1, out)
+        self.assertIn("is not the recorded benchmark of cef_etf_tilt_reference.v1", out)
+
+    def test_a_constant_difference_has_no_active_variance(self):
+        import pandas as pd
+        self.assertTrue(trial_ledger._no_active_variance(pd.Series([-0.00075] * 50) + 4e-19 * pd.Series(range(50))))
+        self.assertFalse(trial_ledger._no_active_variance(pd.Series([0.001, -0.002, 0.0005, 0.003])))
 
     def test_an_unknown_benchmark_is_refused(self):
         code, out = self._run("TR-nothing#0", self.SEARCH)

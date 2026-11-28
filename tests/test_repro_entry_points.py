@@ -141,17 +141,37 @@ class RunGuardedTests(unittest.TestCase):
             data_cache.run_guarded(main)
 
     def test_a_garbled_or_truncated_store_file_is_unavailable(self):
-        """Bytes that are not a whole gzip stream are an altered file: exit 2, not BadGzipFile."""
+        """Bytes that are not a whole gzip stream are an altered file: exit 2, not BadGzipFile.
+        Exercised through data_store.read itself, the path every loader takes."""
         sys.path.insert(0, str(ROOT))
         import gzip
         from src.research import data_store
-        with tempfile.TemporaryDirectory() as tmp:
-            for name, raw in (("garbled", b"x"), ("truncated", gzip.compress(b"a,b\n1,2\n" * 50)[:20])):
-                with self.subTest(file=name):
-                    path = Path(tmp) / "DS-{}.csv.gz".format(name)
-                    path.write_bytes(raw)
-                    with self.assertRaises(data_store.SnapshotUnavailableError):
-                        data_store._gunzip(path)
+        sha = "ab" * 32
+        for name, raw in (("garbled", b"x"), ("truncated", gzip.compress(b"a,b\n1,2\n" * 50)[:20])):
+            with self.subTest(file=name), tempfile.TemporaryDirectory() as data, \
+                    tempfile.TemporaryDirectory() as private:
+                (Path(data) / data_store.observations_name("DS", sha)).write_bytes(raw)
+                with self.assertRaises(data_store.SnapshotUnavailableError):
+                    data_store.read("DS", sha, data_dir=data, private_dir=private)
+
+    def test_an_empty_vendor_reply_is_unavailable(self):
+        sys.path.insert(0, str(ROOT))
+        if not HAVE_PANDAS:
+            self.skipTest("needs pandas")
+        import pandas as pd
+        from src.research import daily_data, data_store
+
+        class _Empty:
+            def __init__(self, *a, **k):
+                pass
+
+            def history(self, *a, **k):
+                return pd.DataFrame()
+        fake = type(sys)("yfinance")
+        fake.Ticker = _Empty
+        with mock.patch.dict(sys.modules, {"yfinance": fake}):
+            with self.assertRaises(data_store.SnapshotUnavailableError):
+                daily_data.yahoo_raw("SPY", "2020-01-01", "2020-02-01")
 
     def test_an_altered_cef_etf_inputs_file_is_unavailable(self):
         sys.path.insert(0, str(ROOT))

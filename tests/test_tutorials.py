@@ -128,8 +128,9 @@ class TheReproductionIndexRunsTests(unittest.TestCase):
         index = self.INDEX.read_text(encoding="utf-8")
         # The data-set table also links writeups, but naming a data set is not classifying a
         # writeup: search only the entries and the two appendices.
-        table = index.index("### What each private data set unlocks")
-        index = index[:table] + index[index.index("## Summary", table):]
+        entries_and_appendices = index[index.index("## Point-in-time events and corporate actions"):
+                                       index.index("## Clean up")]
+        index = entries_and_appendices
         missing = [doc.name for doc in sorted((ROOT / "docs" / "research").glob("*.md"))
                    if "research/{}".format(doc.name) not in index]
         self.assertEqual(missing, [], "writeups docs/REPRODUCE.md does not classify: {}".format(missing))

@@ -93,6 +93,18 @@ def citations(records) -> tuple[collections.Counter, dict]:
     return n, runs
 
 
+def _citing_keys(records) -> dict:
+    """{sha: set of trial keys citing it}: a trial citing a snapshot and a NAV panel counts
+    once per data set, but once overall in the summary's distinct count."""
+    keys = collections.defaultdict(set)
+    for r in records:
+        d = (r.spec or {}).get("data") or {}
+        for k in ("snapshot", "nav_panel"):
+            if d.get(k):
+                keys[d[k]].add(getattr(r, "key", id(r)))
+    return keys
+
+
 def _manifests(data_dir: Path):
     for man in sorted(Path(data_dir).glob("*-*.json")):
         m = _NAME.match(man.name)
@@ -108,6 +120,7 @@ def inventory(data_dir: Path = DATA_DIR, records=None, store: Path | None = None
     if store is None and data_store.is_committed_store(data_dir):
         store = PRIVATE_DATA_DIR
     n, runs = citations(records)
+    keys = _citing_keys(records)
     rows = []
     for prefix, sha, man in _manifests(data_dir):
         manifest = json.loads(man.read_text(encoding="utf-8"))
@@ -127,6 +140,7 @@ def inventory(data_dir: Path = DATA_DIR, records=None, store: Path | None = None
             "publicly_redistributed_restricted": bool(vendors) and bool(obs) and not private,
             "private_but_committed": private and bool(obs),
             "trials": int(n.get(sha, 0)), "runs": sorted(runs.get(sha, ())),
+            "trial_keys": sorted(keys.get(sha, ())),
             "sources": data_store.sources_of(manifest),
         })
     return rows
@@ -143,6 +157,7 @@ def summary(rows: list[dict]) -> dict:
             "private_present": sum(1 for r in private if r["private_present"]),
             "private_bytes": sum(r["private_bytes"] for r in private),
             "trials_citing_private": sum(r["trials"] for r in private),
+            "distinct_trials_citing_private": len(set().union(*(set(r.get("trial_keys", ())) for r in private))),
             "private_but_committed": sum(1 for r in rows if r["private_but_committed"])}
 
 
@@ -461,7 +476,8 @@ def _print_inventory(rows, restricted_only: bool) -> None:
     print(f"\n{s['data_sets']} data sets, {s['bytes'] / 1e6:.1f} MB committed; restricted and "
           f"public: {s['restricted_public_data_sets']} ({s['restricted_public_bytes'] / 1e6:.1f} MB), "
           f"cited by {s['trials_citing_restricted_public']} trials")
-    print(f"private: {s['private_data_sets']} data sets cited by {s['trials_citing_private']} trials; "
+    print(f"private: {s['private_data_sets']} data sets cited by {s['distinct_trials_citing_private']} trials "
+          f"({s['trials_citing_private']} citations); "
           f"{s['private_present']} in the local store ({s['private_bytes'] / 1e6:.1f} MB), "
           f"{s['private_data_sets'] - s['private_present']} absent")
 
