@@ -1,0 +1,1081 @@
+design_key,design,V_mps,TSR,Cp,Cq,torque_Nm,thrust_N,rpm,shaft_power_W
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,0.1,0.00707,0.07072,0.018641,0.8348,3.76,0.00734
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,0.2,0.01429,0.07145,0.018833,0.8344,7.52,0.01483
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,0.4,0.02987,0.07467,0.019681,0.8531,15.04,0.03099
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,0.6,0.04783,0.07972,0.021012,0.89,22.56,0.04963
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,0.8,0.06924,0.08654,0.022812,0.9435,30.08,0.07185
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,1.0,0.0952,0.0952,0.025094,1.0162,37.6,0.0988
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,1.2,0.12646,0.10538,0.027778,1.1113,45.11,0.13123
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,1.4,0.16018,0.11442,0.030158,1.2223,52.63,0.16623
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,1.6,0.17868,0.11168,0.029436,1.2904,60.15,0.18543
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,1.8,0.18859,0.10477,0.027616,1.3192,67.67,0.19571
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,2.0,0.19935,0.09968,0.026273,1.3373,75.19,0.20687
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,2.2,0.20878,0.0949,0.025014,1.359,82.71,0.21666
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,2.4,0.21668,0.09028,0.023798,1.3879,90.23,0.22486
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,2.6,0.21929,0.08434,0.022231,1.3967,97.75,0.22756
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,2.8,0.21501,0.07679,0.020241,1.3805,105.27,0.22313
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,3.0,0.20333,0.06778,0.017865,1.3425,112.79,0.211
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,3.2,0.18454,0.05767,0.015201,1.2893,120.31,0.1915
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,3.4,0.15917,0.04682,0.01234,1.2262,127.83,0.16518
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,3.6,0.12621,0.03506,0.009241,1.1544,135.34,0.13097
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,3.8,0.08486,0.02233,0.005886,1.0728,142.86,0.08806
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,4.0,0.03683,0.00921,0.002427,0.9807,150.38,0.03822
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,4.2,-0.02105,-0.00501,-0.001321,0.8756,157.9,-0.02184
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,4.4,-0.09213,-0.02094,-0.005519,0.7529,165.42,-0.09561
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,4.6,-0.17362,-0.03774,-0.009949,0.6201,172.94,-0.18017
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,4.8,-0.26543,-0.0553,-0.014576,0.4787,180.46,-0.27545
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,5.0,-0.40564,-0.08113,-0.021384,0.228,187.98,-0.42094
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,5.2,-0.57703,-0.11097,-0.029249,-0.0965,195.5,-0.5988
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,5.4,-0.76955,-0.14251,-0.037563,-0.4554,203.02,-0.79859
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,5.6,-0.98432,-0.17577,-0.046331,-0.8468,210.54,-1.02147
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,5.8,-1.22648,-0.21146,-0.055738,-1.276,218.05,-1.27276
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,6.0,-1.49428,-0.24905,-0.065645,-1.7297,225.57,-1.55067
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,6.2,-1.78908,-0.28856,-0.07606,-2.2081,233.09,-1.85659
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,6.4,-2.12,-0.33125,-0.087312,-2.6674,240.61,-2.2
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,6.6,-2.48823,-0.37701,-0.099373,-3.1705,248.13,-2.58213
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,6.8,-2.86392,-0.42117,-0.111013,-3.6799,255.65,-2.972
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.4,7.0,-3.24229,-0.46318,-0.122089,-4.1579,263.17,-3.36465
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,0.1,0.00707,0.07072,0.029127,1.3044,4.7,0.01433
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,0.2,0.01429,0.07145,0.029427,1.3038,9.4,0.02896
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,0.4,0.02987,0.07467,0.030752,1.333,18.8,0.06053
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,0.6,0.04786,0.07976,0.03285,1.3906,28.2,0.097
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,0.8,0.06961,0.08701,0.035837,1.4752,37.6,0.14109
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,1.0,0.09654,0.09654,0.039758,1.5919,46.99,0.19566
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,1.2,0.12902,0.10751,0.04428,1.7463,56.39,0.26149
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,1.4,0.16806,0.12004,0.049441,1.9399,65.79,0.34063
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,1.6,0.2005,0.12531,0.051609,2.1045,75.19,0.40637
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,1.8,0.21317,0.11843,0.048775,2.1773,84.59,0.43206
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,2.0,0.22949,0.11474,0.047257,2.2567,93.99,0.46513
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,2.2,0.2448,0.11127,0.045828,2.3186,103.39,0.49617
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,2.4,0.25303,0.10543,0.043422,2.3444,112.79,0.51285
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,2.6,0.25472,0.09797,0.040349,2.3374,122.19,0.51628
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,2.8,0.2499,0.08925,0.036758,2.303,131.58,0.50651
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,3.0,0.23944,0.07981,0.032872,2.2475,140.98,0.48531
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,3.2,0.22417,0.07005,0.028851,2.1738,150.38,0.45435
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,3.4,0.20291,0.05968,0.024579,2.0828,159.78,0.41125
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,3.6,0.17462,0.04851,0.019978,1.9763,169.18,0.35393
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,3.8,0.13925,0.03665,0.015093,1.8565,178.58,0.28224
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,4.0,0.09397,0.02349,0.009675,1.7213,187.98,0.19045
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,4.2,0.04015,0.00956,0.003937,1.5721,197.38,0.08138
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,4.4,-0.02226,-0.00506,-0.002084,1.4062,206.78,-0.04512
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,4.6,-0.09366,-0.02036,-0.008386,1.2152,216.18,-0.18984
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,4.8,-0.17225,-0.03589,-0.01478,1.0031,225.57,-0.34912
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,5.0,-0.26435,-0.05287,-0.021775,0.7561,234.97,-0.5358
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,5.2,-0.40562,-0.078,-0.032126,0.3318,244.37,-0.82211
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,5.4,-0.58033,-0.10747,-0.044261,-0.1933,253.77,-1.17622
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,5.6,-0.77928,-0.13916,-0.057312,-0.7856,263.17,-1.57946
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,5.8,-1.00291,-0.17292,-0.071216,-1.4306,272.57,-2.03274
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,6.0,-1.25399,-0.209,-0.086077,-2.1425,281.97,-2.54163
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,6.2,-1.5324,-0.24716,-0.101794,-2.8883,291.37,-3.10591
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,6.4,-1.83842,-0.28725,-0.118305,-3.6423,300.77,-3.72616
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,6.6,-2.17125,-0.32898,-0.13549,-4.4564,310.16,-4.40076
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,6.8,-2.51126,-0.3693,-0.152098,-5.1809,319.56,-5.08989
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.5,7.0,-2.87276,-0.41039,-0.169022,-5.8924,328.96,-5.82259
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,0.1,0.00708,0.07076,0.041965,1.8783,5.64,0.02478
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,0.2,0.0143,0.07152,0.042418,1.8773,11.28,0.0501
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,0.4,0.02995,0.07488,0.044411,1.9194,22.56,0.10491
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,0.6,0.04818,0.0803,0.047623,2.0032,33.84,0.16874
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,0.8,0.07031,0.08789,0.052125,2.1268,45.11,0.24626
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,1.0,0.0982,0.0982,0.058237,2.2988,56.39,0.34392
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,1.2,0.13761,0.11468,0.068011,2.5405,67.67,0.48196
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,1.4,0.18767,0.13405,0.0795,2.8871,78.95,0.65729
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,1.6,0.22618,0.14136,0.083839,3.2044,90.23,0.79218
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,1.8,0.24438,0.13577,0.08052,3.357,101.51,0.85592
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,2.0,0.25902,0.12951,0.076808,3.4574,112.79,0.90718
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,2.2,0.27025,0.12284,0.072854,3.5177,124.07,0.94653
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,2.4,0.2763,0.11513,0.068277,3.5362,135.34,0.96771
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,2.6,0.27769,0.1068,0.063341,3.517,146.62,0.97256
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,2.8,0.27461,0.09808,0.058165,3.464,157.9,0.96179
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,3.0,0.26688,0.08896,0.052758,3.3828,169.18,0.9347
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,3.2,0.25386,0.07933,0.047049,3.2793,180.46,0.88911
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,3.4,0.23491,0.06909,0.040976,3.157,191.74,0.82275
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,3.6,0.20957,0.05821,0.034525,3.0147,203.02,0.73399
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,3.8,0.17595,0.0463,0.02746,2.8509,214.3,0.61623
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,4.0,0.13481,0.0337,0.019988,2.6684,225.57,0.47216
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,4.2,0.08635,0.02056,0.012193,2.4668,236.85,0.30241
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,4.4,0.03189,0.00725,0.004298,2.2408,248.13,0.11168
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,4.6,-0.03021,-0.00657,-0.003895,1.9826,259.41,-0.10582
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,4.8,-0.10155,-0.02116,-0.012547,1.6912,270.69,-0.35565
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,5.0,-0.1808,-0.03616,-0.021445,1.3769,281.97,-0.63322
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,5.2,-0.28523,-0.05485,-0.032531,0.9448,293.25,-0.99897
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,5.4,-0.4418,-0.08181,-0.048522,0.251,304.52,-1.54734
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,5.6,-0.62645,-0.11187,-0.066344,-0.5628,315.8,-2.19407
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,5.8,-0.83512,-0.14399,-0.085394,-1.4564,327.08,-2.9249
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,6.0,-1.06682,-0.1778,-0.105449,-2.4337,338.36,-3.7364
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,6.2,-1.32194,-0.21322,-0.126451,-3.4508,349.64,-4.62991
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,6.4,-1.60185,-0.25029,-0.148438,-4.5277,360.92,-5.61025
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,6.6,-1.90395,-0.28848,-0.171086,-5.6672,372.2,-6.66833
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,6.8,-2.22508,-0.32722,-0.194062,-6.7502,383.48,-7.79303
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.6,7.0,-2.57551,-0.36793,-0.218207,-7.9195,394.75,-9.02038
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,0.1,0.00708,0.07085,0.057191,2.5561,6.58,0.0394
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,0.2,0.01433,0.07167,0.057858,2.5548,13.16,0.07973
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,0.4,0.03007,0.07518,0.060691,2.6126,26.32,0.16726
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,0.6,0.04849,0.08081,0.065233,2.7276,39.48,0.26966
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,0.8,0.07183,0.08978,0.072476,2.8961,52.63,0.39947
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,1.0,0.10461,0.10461,0.084443,3.1386,65.79,0.58179
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,1.2,0.15147,0.12622,0.10189,3.5295,78.95,0.8424
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,1.4,0.21236,0.15168,0.122443,4.1591,92.11,1.18104
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,1.6,0.25064,0.15665,0.126453,4.6338,105.27,1.39397
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,1.8,0.26642,0.14801,0.11948,4.8086,118.43,1.48174
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,2.0,0.27847,0.13924,0.112396,4.9085,131.58,1.54876
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,2.2,0.28782,0.13083,0.105608,4.9647,144.74,1.60075
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,2.4,0.29375,0.1224,0.098801,4.9759,157.9,1.63372
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,2.6,0.29581,0.11377,0.091841,4.9402,171.06,1.64517
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,2.8,0.29389,0.10496,0.084727,4.864,184.22,1.6345
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,3.0,0.28722,0.09574,0.077284,4.7539,197.38,1.59741
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,3.2,0.27571,0.08616,0.069551,4.6165,210.54,1.5334
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,3.4,0.25857,0.07605,0.061391,4.4525,223.69,1.43809
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,3.6,0.23445,0.06513,0.052572,4.2625,236.85,1.30394
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,3.8,0.2029,0.0534,0.043102,4.0487,250.01,1.12846
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,4.0,0.16469,0.04117,0.033235,3.8096,263.17,0.91594
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,4.2,0.12108,0.02883,0.023271,3.5419,276.33,0.6734
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,4.4,0.07228,0.01643,0.013261,3.2429,289.49,0.40199
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,4.6,0.01671,0.00363,0.002933,2.9151,302.65,0.09296
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,4.8,-0.04756,-0.00991,-0.007998,2.5427,315.8,-0.26449
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,5.0,-0.12005,-0.02401,-0.019382,2.1343,328.96,-0.66768
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,5.2,-0.20297,-0.03903,-0.031509,1.6806,342.12,-1.12886
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,5.4,-0.33716,-0.06244,-0.0504,0.8754,355.28,-1.87513
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,5.6,-0.50648,-0.09044,-0.073008,-0.1518,368.44,-2.81683
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,5.8,-0.69978,-0.12065,-0.097393,-1.3003,381.6,-3.89189
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,6.0,-0.91535,-0.15256,-0.12315,-2.5652,394.75,-5.09084
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,6.2,-1.1572,-0.18665,-0.150666,-3.9305,407.91,-6.43592
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,6.4,-1.42327,-0.22239,-0.179516,-5.4216,421.07,-7.91567
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,6.6,-1.71069,-0.25919,-0.20923,-6.9766,434.23,-9.51418
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,6.8,-2.01862,-0.29686,-0.239631,-8.5271,447.39,-11.22681
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.7,7.0,-2.35164,-0.33595,-0.271187,-10.194,460.55,-13.07892
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,0.1,0.00709,0.07094,0.07479,3.3381,7.52,0.05889
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,0.2,0.01436,0.07182,0.075721,3.3364,15.04,0.11925
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,0.4,0.03025,0.07563,0.079742,3.4106,30.08,0.25115
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,0.6,0.04956,0.08261,0.087096,3.5562,45.11,0.41148
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,0.8,0.07529,0.09412,0.099231,3.7778,60.15,0.62508
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,1.0,0.11181,0.11181,0.117888,4.1174,75.19,0.92825
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,1.2,0.17034,0.14195,0.149663,4.8125,90.23,1.41414
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,1.4,0.23703,0.16931,0.17851,5.8226,105.27,1.96783
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,1.6,0.26718,0.16699,0.176063,6.3447,120.31,2.21812
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,1.8,0.28063,0.15591,0.164379,6.5074,135.34,2.32978
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,2.0,0.29204,0.14602,0.153954,6.6094,150.38,2.42447
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,2.2,0.30094,0.13679,0.144226,6.6654,165.42,2.49841
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,2.4,0.30692,0.12788,0.134833,6.6664,180.46,2.54802
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,2.6,0.30938,0.11899,0.125457,6.608,195.5,2.56841
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,2.8,0.308,0.11,0.115976,6.5041,210.54,2.55695
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,3.0,0.30274,0.10091,0.106398,6.3629,225.57,2.51333
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,3.2,0.29223,0.09132,0.096285,6.1798,240.61,2.42609
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,3.4,0.27573,0.0811,0.085503,5.9591,255.65,2.28907
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,3.6,0.25206,0.07002,0.073822,5.7147,270.69,2.09259
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,3.8,0.22263,0.05859,0.061771,5.4445,285.73,1.84827
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,4.0,0.18823,0.04706,0.049614,5.1448,300.77,1.56264
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,4.2,0.14936,0.03556,0.037494,4.8054,315.8,1.23996
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,4.4,0.10489,0.02384,0.025135,4.4324,330.84,0.8708
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,4.6,0.05446,0.01184,0.012483,4.0275,345.88,0.45215
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,4.8,-0.00434,-0.0009,-0.000953,3.5684,360.92,-0.03602
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,5.0,-0.07268,-0.01454,-0.015325,3.0517,375.96,-0.60336
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,5.2,-0.15004,-0.02885,-0.030421,2.4909,390.99,-1.24559
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,5.4,-0.26132,-0.04839,-0.051021,1.6347,406.03,-2.16941
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,5.6,-0.41602,-0.07429,-0.078326,0.3968,421.07,-3.45374
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,5.8,-0.59828,-0.10315,-0.108757,-1.0513,436.11,-4.96684
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,6.0,-0.80197,-0.13366,-0.140925,-2.6482,451.15,-6.65785
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,6.2,-1.03085,-0.16627,-0.1753,-4.4029,466.19,-8.55797
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,6.4,-1.2824,-0.20037,-0.211263,-6.3104,481.22,-10.64635
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,6.6,-1.55475,-0.23557,-0.248369,-8.2846,496.26,-12.90737
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,6.8,-1.85036,-0.27211,-0.286899,-10.3508,511.3,-15.36152
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.8,7.0,-2.17087,-0.31012,-0.326976,-12.6007,526.34,-18.02232
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,0.1,0.00712,0.07122,0.095033,4.2185,8.46,0.08418
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,0.2,0.01447,0.07235,0.096549,4.2141,16.92,0.17105
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,0.4,0.03079,0.07698,0.10272,4.3035,33.84,0.36397
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,0.6,0.05113,0.08521,0.113709,4.4878,50.75,0.60436
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,0.8,0.07897,0.09872,0.131726,4.7812,67.67,0.93349
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,1.0,0.12322,0.12322,0.16443,5.32,84.59,1.45656
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,1.2,0.1897,0.15808,0.210944,6.4044,101.51,2.24232
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,1.4,0.25572,0.18266,0.243737,7.8185,118.43,3.02272
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,1.6,0.27688,0.17305,0.230921,8.2774,135.34,3.2729
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,1.8,0.2902,0.16122,0.215132,8.4448,152.26,3.43026
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,2.0,0.30168,0.15084,0.201281,8.5613,169.18,3.566
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,2.2,0.3105,0.14114,0.188332,8.6123,186.1,3.67025
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,2.4,0.31636,0.13182,0.175898,8.5901,203.02,3.73957
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,2.6,0.31947,0.12287,0.163959,8.5147,219.93,3.77623
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,2.8,0.31888,0.11389,0.151971,8.3823,236.85,3.76936
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,3.0,0.31407,0.10469,0.139697,8.1917,253.77,3.71242
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,3.2,0.30376,0.09493,0.126668,7.9516,270.69,3.5906
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,3.4,0.28791,0.08468,0.112995,7.6763,287.61,3.40321
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,3.6,0.26591,0.07387,0.098566,7.3791,304.52,3.14324
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,3.8,0.23924,0.06296,0.084009,7.0522,321.44,2.82787
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,4.0,0.20843,0.05211,0.069532,6.6847,338.36,2.46373
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,4.2,0.17269,0.04112,0.054867,6.2682,355.28,2.0413
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,4.4,0.13107,0.02979,0.039751,5.8074,372.2,1.54936
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,4.6,0.08322,0.01809,0.024142,5.3032,389.12,0.98376
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,4.8,0.02778,0.00579,0.007724,4.7445,406.03,0.32841
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,5.0,-0.0372,-0.00744,-0.009929,4.1091,422.95,-0.43975
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,5.2,-0.11027,-0.0212,-0.028296,3.4162,439.87,-1.30339
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,5.4,-0.2033,-0.03765,-0.050239,2.5191,456.79,-2.40315
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,5.6,-0.3453,-0.06166,-0.08228,1.0628,473.71,-4.0816
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,5.8,-0.51805,-0.08932,-0.119188,-0.7059,490.62,-6.12363
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,6.0,-0.71236,-0.11873,-0.158428,-2.6667,507.54,-8.42041
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,6.2,-0.93162,-0.15026,-0.200508,-4.84,524.46,-11.01214
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,6.4,-1.17251,-0.1832,-0.244467,-7.2023,541.38,-13.85957
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,6.6,-1.43734,-0.21778,-0.290604,-9.7028,558.3,-16.99002
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,6.8,-1.72542,-0.25374,-0.338588,-12.3842,575.21,-20.39527
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",0.9,7.0,-2.03425,-0.29061,-0.387786,-15.2249,592.13,-24.04581
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,0.1,0.00716,0.07161,0.117964,5.1989,9.4,0.11611
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,0.2,0.01461,0.07304,0.12033,5.1905,18.8,0.23687
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,0.4,0.03137,0.07841,0.129179,5.2967,37.6,0.50858
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,0.6,0.05282,0.08803,0.14502,5.5301,56.39,0.85642
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,0.8,0.08469,0.10586,0.174395,5.9495,75.19,1.37319
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,1.0,0.13593,0.13593,0.223926,6.768,93.99,2.20399
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,1.2,0.20921,0.17434,0.287215,8.3808,112.79,3.3923
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,1.4,0.26696,0.19069,0.31414,10.0701,131.58,4.3287
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,1.6,0.28313,0.17696,0.291518,10.4267,150.38,4.59084
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,1.8,0.29712,0.16507,0.27193,10.628,169.18,4.81766
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,2.0,0.30845,0.15422,0.254069,10.7446,187.98,5.00136
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,2.2,0.31719,0.14418,0.237516,10.7809,206.78,5.14306
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,2.4,0.32366,0.13486,0.22217,10.7517,225.57,5.2481
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,2.6,0.32692,0.12574,0.207142,10.6476,244.37,5.30088
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,2.8,0.3266,0.11664,0.192158,10.474,263.17,5.29569
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,3.0,0.32216,0.10739,0.17691,10.2338,281.97,5.22373
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,3.2,0.3127,0.09772,0.160983,9.9403,300.77,5.07033
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,3.4,0.29776,0.08758,0.144275,9.6146,319.56,4.82811
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,3.6,0.27771,0.07714,0.127086,9.266,338.36,4.50304
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,3.8,0.25335,0.06667,0.109834,8.8748,357.16,4.10798
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,4.0,0.22453,0.05613,0.092472,8.4182,375.96,3.64064
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,4.2,0.19041,0.04534,0.074685,7.9067,394.75,3.08738
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,4.4,0.15088,0.03429,0.05649,7.3476,413.55,2.44641
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,4.6,0.10579,0.023,0.037885,6.7435,432.35,1.71527
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,4.8,0.05376,0.0112,0.01845,6.0824,451.15,0.87165
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,5.0,-0.00755,-0.00151,-0.002487,5.3211,469.95,-0.12238
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,5.2,-0.07726,-0.01486,-0.024477,4.4788,488.74,-1.25277
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,5.4,-0.15977,-0.02959,-0.048743,3.4951,507.54,-2.59067
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,5.6,-0.29114,-0.05199,-0.085648,1.8231,526.34,-4.72078
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,5.8,-0.45658,-0.07872,-0.129684,-0.2908,545.14,-7.40325
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,6.0,-0.64431,-0.10739,-0.176907,-2.6619,563.93,-10.44726
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,6.2,-0.85598,-0.13806,-0.227444,-5.301,582.73,-13.87944
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,6.4,-1.0879,-0.16998,-0.280034,-8.1603,601.53,-17.63996
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,6.6,-1.34299,-0.20348,-0.335219,-11.217,620.33,-21.77603
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,6.8,-1.62014,-0.23826,-0.392506,-14.4959,639.13,-26.27007
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.0,7.0,-1.91573,-0.27368,-0.450855,-17.9181,657.92,-31.06282
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,0.1,0.0073,0.07296,0.187817,8.0861,11.75,0.23107
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,0.2,0.01509,0.07546,0.194231,8.0683,23.5,0.47793
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,0.4,0.03355,0.08388,0.215916,8.2492,46.99,1.06258
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,0.6,0.05926,0.09876,0.254226,8.6908,70.49,1.87667
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,0.8,0.09897,0.12371,0.318445,9.5298,93.99,3.1343
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,1.0,0.16182,0.16182,0.416541,11.3988,117.49,5.12477
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,1.2,0.23657,0.19714,0.507452,14.2391,140.98,7.49191
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,1.4,0.27564,0.19689,0.506807,16.1802,164.48,8.72945
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,1.6,0.2921,0.18256,0.469929,16.7489,187.98,9.25058
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,1.8,0.30628,0.17016,0.437999,17.0037,211.48,9.69979
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,2.0,0.31817,0.15909,0.409503,17.1509,234.97,10.07634
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,2.2,0.32743,0.14883,0.383103,17.1719,258.47,10.36943
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,2.4,0.33426,0.13928,0.358506,17.0994,281.97,10.58581
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,2.6,0.33824,0.13009,0.33487,16.9322,305.46,10.71188
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,2.8,0.3394,0.12121,0.312012,16.6777,328.96,10.74844
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,3.0,0.33626,0.11209,0.288523,16.312,352.46,10.64922
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,3.2,0.32851,0.10266,0.264252,15.8677,375.96,10.4036
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,3.4,0.31531,0.09274,0.238715,15.3887,399.45,9.98562
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,3.6,0.29809,0.0828,0.213142,14.8561,422.95,9.44036
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,3.8,0.27706,0.07291,0.187677,14.254,446.45,8.77428
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,4.0,0.25198,0.063,0.162154,13.5677,469.95,7.98003
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,4.2,0.22215,0.05289,0.136152,12.807,493.44,7.03544
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,4.4,0.18704,0.04251,0.109421,11.967,516.94,5.92336
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,4.6,0.14542,0.03161,0.081372,11.0312,540.44,4.60522
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,4.8,0.09733,0.02028,0.052195,10.0081,563.93,3.08236
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,5.0,0.04168,0.00834,0.021458,8.8669,587.43,1.32
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,5.2,-0.02229,-0.00429,-0.011032,7.5916,610.93,-0.70578
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,5.4,-0.09394,-0.0174,-0.044781,6.2089,634.43,-2.97509
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,5.6,-0.19988,-0.03569,-0.091874,4.0904,657.92,-6.32989
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,5.8,-0.34827,-0.06005,-0.154564,1.041,681.42,-11.02942
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,6.0,-0.52079,-0.0868,-0.223423,-2.4775,704.92,-16.49286
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,6.2,-0.7144,-0.11523,-0.2966,-6.3746,728.42,-22.62453
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,6.4,-0.92812,-0.14502,-0.373289,-10.6202,751.91,-29.39283
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,6.6,-1.16496,-0.17651,-0.454346,-15.2256,775.41,-36.89328
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,6.8,-1.42322,-0.2093,-0.538744,-20.1896,798.91,-45.07211
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.25,7.0,-1.70102,-0.243,-0.625506,-25.4,822.4,-53.86987
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,0.1,0.00746,0.07457,0.276418,11.6021,14.1,0.4081
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,0.2,0.01564,0.07821,0.289912,11.5754,28.2,0.85604
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,0.4,0.03581,0.08952,0.33182,11.8661,56.39,1.95957
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,0.6,0.06484,0.10806,0.400559,12.6006,84.59,3.54826
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,0.8,0.10745,0.13431,0.497841,13.9947,112.79,5.88001
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,1.0,0.17064,0.17064,0.632497,16.8542,140.98,9.33805
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,1.2,0.24791,0.20659,0.765767,21.3825,169.18,13.56674
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,1.4,0.27892,0.19923,0.738465,23.4959,197.38,15.26355
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,1.6,0.29612,0.18507,0.686002,24.3439,225.57,16.20476
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,1.8,0.31064,0.17258,0.639696,24.7055,253.77,16.9998
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,2.0,0.32286,0.16143,0.598369,24.8885,281.97,17.66837
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,2.2,0.33282,0.15128,0.560744,24.923,310.16,18.21314
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,2.4,0.3405,0.14187,0.525876,24.8481,338.36,18.63339
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,2.6,0.34509,0.13273,0.49198,24.6132,366.56,18.88506
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,2.8,0.34663,0.1238,0.458873,24.228,394.75,18.96914
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,3.0,0.34422,0.11474,0.425308,23.6985,422.95,18.83745
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,3.2,0.3375,0.10547,0.390938,23.0795,451.15,18.46953
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,3.4,0.3261,0.09591,0.355513,22.4226,479.34,17.84563
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,3.6,0.31089,0.08636,0.320099,21.6853,507.54,17.01311
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,3.8,0.2919,0.07681,0.284727,20.8197,535.74,15.97385
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,4.0,0.26875,0.06719,0.249043,19.8339,563.93,14.70729
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,4.2,0.24106,0.0574,0.212748,18.7433,592.13,13.19207
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,4.4,0.20828,0.04734,0.175461,17.542,620.33,11.39804
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,4.6,0.16972,0.0369,0.136758,16.2214,648.53,9.28769
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,4.8,0.12552,0.02615,0.096926,14.7938,676.72,6.86874
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,5.0,0.07514,0.01503,0.055703,13.2417,704.92,4.11192
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,5.2,0.01615,0.00311,0.01151,11.4771,733.12,0.8836
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,5.4,-0.05156,-0.00955,-0.035389,9.5228,761.31,-2.82135
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,5.6,-0.14359,-0.02564,-0.09504,6.8445,789.51,-7.85761
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,5.8,-0.28084,-0.04842,-0.179482,2.7187,817.71,-15.369
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,6.0,-0.44618,-0.07436,-0.27564,-2.2276,845.9,-24.41694
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,6.2,-0.63282,-0.10207,-0.378329,-7.7501,874.1,-34.63053
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,6.4,-0.83945,-0.13116,-0.486182,-13.7838,902.3,-45.93844
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,6.6,-1.0678,-0.16179,-0.599694,-20.3618,930.49,-58.43472
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,6.8,-1.31561,-0.19347,-0.717135,-27.4361,958.69,-71.99587
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",1.5,7.0,-1.58307,-0.22615,-0.838272,-34.943,986.89,-86.63247
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,0.1,0.00763,0.07634,0.503026,20.5587,18.8,0.99021
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,0.2,0.01621,0.08107,0.534226,20.5154,37.6,2.10325
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,0.4,0.03788,0.0947,0.62405,21.0994,75.19,4.91378
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,0.6,0.06887,0.11478,0.756343,22.5739,112.79,8.93319
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,0.8,0.11479,0.14349,0.945566,25.5244,150.38,14.89081
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,1.0,0.17779,0.17779,1.171562,30.6415,187.98,23.06225
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,1.2,0.25315,0.21096,1.390138,38.578,225.57,32.8379
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,1.4,0.28196,0.2014,1.327144,42.049,263.17,36.57483
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,1.6,0.2999,0.18744,1.235156,43.5888,300.77,38.90255
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,1.8,0.31501,0.175,1.153216,44.2027,338.36,40.86197
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,2.0,0.32782,0.16391,1.080098,44.5023,375.96,42.52356
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,2.2,0.33845,0.15384,1.013743,44.5667,413.55,43.90227
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,2.4,0.34657,0.1444,0.951567,44.3951,451.15,44.95591
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,2.6,0.35186,0.13533,0.891774,43.97,488.74,45.642
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,2.8,0.35419,0.1265,0.833576,43.3229,526.34,45.94514
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,3.0,0.35267,0.11756,0.774645,42.4198,563.93,45.74678
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,3.2,0.34703,0.10845,0.714624,41.3405,601.53,45.01571
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,3.4,0.33764,0.09931,0.654385,40.1872,639.13,43.79743
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,3.6,0.32493,0.09026,0.594764,38.8961,676.72,42.14866
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,3.8,0.30874,0.08125,0.535389,37.3893,714.32,40.04876
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,4.0,0.28844,0.07211,0.475181,35.6779,751.91,37.41581
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,4.2,0.26361,0.06276,0.413595,33.7743,789.51,34.19483
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,4.4,0.2336,0.05309,0.349851,31.6647,827.1,30.30207
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,4.6,0.19802,0.04305,0.283663,29.3436,864.7,25.68598
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,4.8,0.15676,0.03266,0.215207,26.8141,902.3,20.33449
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,5.0,0.10971,0.02194,0.144593,24.0749,939.89,14.23159
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,5.2,0.05446,0.01047,0.069017,20.9731,977.49,7.06476
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,5.4,-0.00944,-0.00175,-0.011523,17.5086,1015.08,-1.22493
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,5.6,-0.08836,-0.01578,-0.103975,13.3025,1052.68,-11.46182
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,5.8,-0.21527,-0.03712,-0.244576,6.2963,1090.27,-27.92409
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,6.0,-0.37102,-0.06184,-0.40748,-2.2668,1127.87,-48.12751
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,6.2,-0.54629,-0.08811,-0.580617,-11.7833,1165.47,-70.86266
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,6.4,-0.74039,-0.11569,-0.762326,-22.133,1203.06,-96.04113
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,6.6,-0.95498,-0.14469,-0.953482,-33.4131,1240.66,-123.87755
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,6.8,-1.18807,-0.17472,-1.151319,-45.4927,1278.25,-154.1136
+new,"new low-flow design (B3 naca4412, TSR_d 1.5, arrangement A)",2.0,7.0,-1.44145,-0.20592,-1.356942,-58.408,1315.85,-186.9802
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,0.1,0.00351,0.03509,0.009251,0.5051,3.76,0.00364
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,0.2,0.00719,0.03596,0.009477,0.5112,7.52,0.00746
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,0.4,0.01545,0.03862,0.010179,0.5348,15.04,0.01603
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,0.6,0.02547,0.04246,0.011191,0.5711,22.56,0.02644
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,0.8,0.03793,0.04742,0.012499,0.6193,30.08,0.03937
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,1.0,0.05356,0.05356,0.014116,0.6802,37.6,0.05558
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,1.2,0.07281,0.06067,0.015992,0.7553,45.11,0.07555
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,1.4,0.09494,0.06782,0.017876,0.8449,52.63,0.09853
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,1.6,0.11483,0.07177,0.018917,0.9338,60.15,0.11916
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,1.8,0.12198,0.06776,0.017862,0.979,67.67,0.12658
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,2.0,0.12727,0.06363,0.016773,1.0109,75.19,0.13207
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,2.2,0.13043,0.05929,0.015628,1.0312,82.71,0.13536
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,2.4,0.12974,0.05406,0.014249,1.0354,90.23,0.13463
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,2.6,0.1339,0.0515,0.013574,1.0605,97.75,0.13895
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,2.8,0.14161,0.05057,0.013331,1.113,105.27,0.14695
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,3.0,0.14525,0.04842,0.012762,1.153,112.79,0.15073
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,3.2,0.14218,0.04443,0.011711,1.1732,120.31,0.14754
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,3.4,0.13325,0.03919,0.01033,1.1675,127.83,0.13828
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,3.6,0.11969,0.03325,0.008763,1.1423,135.34,0.12421
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,3.8,0.10301,0.02711,0.007145,1.1128,142.86,0.10689
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,4.0,0.08291,0.02073,0.005464,1.0808,150.38,0.08604
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,4.2,0.05962,0.0142,0.003742,1.0463,157.9,0.06187
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,4.4,0.0318,0.00723,0.001905,1.0104,165.42,0.033
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,4.6,-0.00362,-0.00079,-0.000208,0.9717,172.94,-0.00376
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,4.8,-0.04385,-0.00913,-0.002408,0.9268,180.46,-0.0455
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,5.0,-0.08896,-0.01779,-0.00469,0.8753,187.98,-0.09231
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,5.2,-0.14056,-0.02703,-0.007125,0.8113,195.5,-0.14586
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,5.4,-0.19905,-0.03686,-0.009716,0.7404,203.02,-0.20656
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,5.6,-0.26276,-0.04692,-0.012368,0.667,210.54,-0.27267
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,5.8,-0.33187,-0.05722,-0.015082,0.5915,218.05,-0.34439
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,6.0,-0.40649,-0.06775,-0.017857,0.5143,225.57,-0.42183
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,6.2,-0.48661,-0.07849,-0.020688,0.4357,233.09,-0.50497
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,6.4,-0.57092,-0.08921,-0.023513,0.3505,240.61,-0.59246
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,6.6,-0.66435,-0.10066,-0.026532,0.2493,248.13,-0.68942
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,6.8,-0.77265,-0.11363,-0.02995,0.1176,255.65,-0.80181
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.4,7.0,-0.90164,-0.12881,-0.033951,-0.062,263.17,-0.93566
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,0.1,0.00351,0.03509,0.014454,0.7892,4.7,0.00711
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,0.2,0.00719,0.03596,0.014808,0.7987,9.4,0.01458
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,0.4,0.01545,0.03862,0.015904,0.8356,18.8,0.03131
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,0.6,0.02548,0.04246,0.017487,0.8923,28.2,0.05164
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,0.8,0.03796,0.04745,0.019544,0.9678,37.6,0.07694
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,1.0,0.05372,0.05372,0.022123,1.0634,46.99,0.10888
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,1.2,0.0736,0.06133,0.025259,1.1832,56.39,0.14917
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,1.4,0.09706,0.06933,0.028552,1.3291,65.79,0.19672
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,1.6,0.11863,0.07414,0.030536,1.4767,75.19,0.24044
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,1.8,0.1291,0.07172,0.029538,1.565,84.59,0.26166
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,2.0,0.1421,0.07105,0.029262,1.6484,93.99,0.28801
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,2.2,0.15039,0.06836,0.028154,1.7057,103.39,0.30481
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,2.4,0.16178,0.06741,0.027762,1.7904,112.79,0.32789
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,2.6,0.17366,0.06679,0.027509,1.8911,122.19,0.35198
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,2.8,0.17987,0.06424,0.026457,1.9399,131.58,0.36456
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,3.0,0.18071,0.06024,0.024809,1.9613,140.98,0.36627
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,3.2,0.17724,0.05539,0.022811,1.9611,150.38,0.35923
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,3.4,0.17017,0.05005,0.020613,1.946,159.78,0.3449
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,3.6,0.16008,0.04447,0.018314,1.9263,169.18,0.32446
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,3.8,0.14677,0.03862,0.015907,1.9021,178.58,0.29747
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,4.0,0.12959,0.0324,0.013343,1.8726,187.98,0.26265
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,4.2,0.10865,0.02587,0.010654,1.825,197.38,0.22022
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,4.4,0.08407,0.01911,0.007869,1.7702,206.78,0.17039
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,4.6,0.0559,0.01215,0.005005,1.7098,216.18,0.11329
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,4.8,0.02092,0.00436,0.001795,1.6399,225.57,0.0424
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,5.0,-0.02044,-0.00409,-0.001684,1.564,234.97,-0.04143
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,5.2,-0.06654,-0.0128,-0.00527,1.486,244.37,-0.13487
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,5.4,-0.1174,-0.02174,-0.008954,1.405,253.77,-0.23794
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,5.6,-0.17244,-0.03079,-0.012682,1.3089,263.17,-0.3495
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,5.8,-0.22998,-0.03965,-0.016331,1.1999,272.57,-0.46613
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,6.0,-0.29133,-0.04855,-0.019997,1.0845,281.97,-0.59047
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,6.2,-0.35697,-0.05758,-0.023713,0.9648,291.37,-0.72352
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,6.4,-0.42692,-0.06671,-0.027473,0.8413,300.77,-0.8653
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,6.6,-0.50121,-0.07594,-0.031276,0.7145,310.16,-1.01586
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,6.8,-0.58153,-0.08552,-0.035221,0.5777,319.56,-1.17866
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.5,7.0,-0.67653,-0.09665,-0.039804,0.3956,328.96,-1.37121
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,0.1,0.00351,0.0351,0.020816,1.1364,5.64,0.01229
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,0.2,0.00719,0.03597,0.021331,1.1501,11.28,0.02519
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,0.4,0.01546,0.03865,0.022924,1.2034,22.56,0.05415
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,0.6,0.02554,0.04256,0.025241,1.2853,33.84,0.08944
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,0.8,0.03817,0.04771,0.028297,1.3946,45.11,0.13369
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,1.0,0.05438,0.05438,0.032251,1.5346,56.39,0.19046
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,1.2,0.07495,0.06245,0.03704,1.7113,67.67,0.26249
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,1.4,0.10008,0.07148,0.042394,1.9301,78.95,0.3505
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,1.6,0.12997,0.08123,0.048175,2.1811,90.23,0.45519
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,1.8,0.15568,0.08649,0.051293,2.41,101.51,0.54524
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,2.0,0.15914,0.07957,0.047191,2.4946,112.79,0.55737
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,2.2,0.17689,0.0804,0.047685,2.6581,124.07,0.61953
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,2.4,0.19086,0.07953,0.047164,2.7901,135.34,0.66846
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,2.6,0.19855,0.07637,0.04529,2.8722,146.62,0.6954
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,2.8,0.20229,0.07225,0.042846,2.9224,157.9,0.70848
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,3.0,0.20245,0.06748,0.040023,2.9458,169.18,0.70906
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,3.2,0.19943,0.06232,0.036961,2.953,180.46,0.69847
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,3.4,0.19444,0.05719,0.033916,2.9479,191.74,0.681
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,3.6,0.18774,0.05215,0.030929,2.9248,203.02,0.65755
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,3.8,0.17778,0.04678,0.027746,2.8883,214.3,0.62265
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,4.0,0.16357,0.04089,0.024252,2.8412,225.57,0.57288
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,4.2,0.14604,0.03477,0.020622,2.7868,236.85,0.51148
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,4.4,0.12417,0.02822,0.016737,2.7235,248.13,0.43489
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,4.6,0.0961,0.02089,0.012389,2.6452,259.41,0.33656
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,4.8,0.06382,0.0133,0.007886,2.5554,270.69,0.22353
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,5.0,0.0276,0.00552,0.003273,2.4574,281.97,0.09665
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,5.2,-0.01251,-0.00241,-0.001427,2.351,293.25,-0.04382
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,5.4,-0.05485,-0.01016,-0.006025,2.2325,304.52,-0.19212
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,5.6,-0.09981,-0.01782,-0.01057,2.105,315.8,-0.34956
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,5.8,-0.15007,-0.02587,-0.015345,1.9616,327.08,-0.52561
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,6.0,-0.20464,-0.03411,-0.020228,1.8079,338.36,-0.71672
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,6.2,-0.26335,-0.04248,-0.025191,1.6458,349.64,-0.92234
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,6.4,-0.32623,-0.05097,-0.030231,1.4749,360.92,-1.14259
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,6.6,-0.39346,-0.05962,-0.035356,1.2954,372.2,-1.37805
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,6.8,-0.46559,-0.06847,-0.040607,1.1066,383.48,-1.63067
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.6,7.0,-0.5441,-0.07773,-0.046098,0.9042,394.75,-1.90564
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,0.1,0.00351,0.03511,0.028345,1.5467,6.58,0.01953
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,0.2,0.0072,0.036,0.029062,1.5653,13.16,0.04005
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,0.4,0.0155,0.03874,0.031273,1.6381,26.32,0.08619
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,0.6,0.02566,0.04277,0.034523,1.75,39.48,0.14271
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,0.8,0.03853,0.04816,0.038879,1.9004,52.63,0.21429
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,1.0,0.05533,0.05533,0.044666,2.0938,65.79,0.30774
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,1.2,0.0779,0.06492,0.052405,2.3422,78.95,0.43327
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,1.4,0.1099,0.0785,0.063367,2.6703,92.11,0.61122
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,1.6,0.1501,0.09381,0.075727,3.1168,105.27,0.83479
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,1.8,0.17073,0.09485,0.076568,3.4318,118.43,0.94956
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,2.0,0.18641,0.09321,0.075239,3.6561,131.58,1.03675
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,2.2,0.19936,0.09062,0.073151,3.832,144.74,1.10878
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,2.4,0.20792,0.08663,0.069934,3.9566,157.9,1.15639
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,2.6,0.21349,0.08211,0.066282,4.045,171.06,1.18733
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,2.8,0.21634,0.07726,0.06237,4.1019,184.22,1.2032
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,3.0,0.21783,0.07261,0.058614,4.1382,197.38,1.21151
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,3.2,0.21723,0.06788,0.054798,4.1496,210.54,1.20814
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,3.4,0.2147,0.06315,0.050974,4.1387,223.69,1.19407
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,3.6,0.20924,0.05812,0.046919,4.1104,236.85,1.16373
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,3.8,0.20014,0.05267,0.042516,4.0717,250.01,1.11311
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,4.0,0.18797,0.04699,0.037935,4.0175,263.17,1.04544
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,4.2,0.17211,0.04098,0.033078,3.9456,276.33,0.95719
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,4.4,0.15105,0.03433,0.027712,3.8606,289.49,0.84008
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,4.6,0.12602,0.02739,0.022114,3.7651,302.65,0.70085
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,4.8,0.09738,0.02029,0.016376,3.6581,315.8,0.54157
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,5.0,0.06454,0.01291,0.01042,3.5296,328.96,0.35894
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,5.2,0.02975,0.00572,0.004618,3.385,342.12,0.16544
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,5.4,-0.00786,-0.00146,-0.001176,3.2267,355.28,-0.04374
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,5.6,-0.04893,-0.00874,-0.007053,3.0567,368.44,-0.2721
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,5.8,-0.09354,-0.01613,-0.013018,2.8754,381.6,-0.52022
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,6.0,-0.14166,-0.02361,-0.019059,2.6836,394.75,-0.78786
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,6.2,-0.19355,-0.03122,-0.025199,2.4806,407.91,-1.07643
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,6.4,-0.24927,-0.03895,-0.031441,2.2666,421.07,-1.38636
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,6.6,-0.31013,-0.04699,-0.037931,2.0403,434.23,-1.72483
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,6.8,-0.37494,-0.05514,-0.044509,1.805,447.39,-2.08526
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.7,7.0,-0.44358,-0.06337,-0.051153,1.5613,460.55,-2.46704
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,0.1,0.00351,0.03514,0.037048,2.0201,7.52,0.02917
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,0.2,0.00721,0.03605,0.03801,2.0444,15.04,0.05986
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,0.4,0.01555,0.03887,0.040986,2.1397,30.08,0.12909
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,0.6,0.02587,0.04312,0.04546,2.2866,45.11,0.21477
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,0.8,0.03919,0.04899,0.05165,2.4847,60.15,0.32535
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,1.0,0.05741,0.05741,0.060531,2.741,75.19,0.47662
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,1.2,0.08407,0.07006,0.073868,3.0817,90.23,0.69797
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,1.4,0.12247,0.08748,0.092232,3.5896,105.27,1.01673
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,1.6,0.17119,0.107,0.112811,4.3714,120.31,1.42124
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,1.8,0.18825,0.10458,0.110264,4.7352,135.34,1.5628
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,2.0,0.20275,0.10137,0.106882,5.0115,150.38,1.68318
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,2.2,0.21196,0.09634,0.101579,5.1841,165.42,1.75964
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,2.4,0.21916,0.09131,0.096277,5.3237,180.46,1.8194
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,2.6,0.22485,0.08648,0.091181,5.4297,195.5,1.86669
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,2.8,0.22856,0.08163,0.086065,5.4981,210.54,1.8975
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,3.0,0.2304,0.0768,0.080974,5.5317,225.57,1.91277
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,3.2,0.23084,0.07214,0.076058,5.5404,240.61,1.91643
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,3.4,0.22889,0.06732,0.07098,5.5265,255.65,1.90026
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,3.6,0.22409,0.06225,0.06563,5.4992,270.69,1.86038
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,3.8,0.21665,0.05701,0.060111,5.4517,285.73,1.79859
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,4.0,0.20613,0.05153,0.054334,5.3827,300.77,1.7113
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,4.2,0.1909,0.04545,0.047922,5.2967,315.8,1.58483
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,4.4,0.1705,0.03875,0.040857,5.1872,330.84,1.41551
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,4.6,0.14701,0.03196,0.033696,5.0643,345.88,1.22049
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,4.8,0.12085,0.02518,0.026545,4.9264,360.92,1.00326
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,5.0,0.09291,0.01858,0.019592,4.7694,375.96,0.77134
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,5.2,0.0627,0.01206,0.012714,4.5939,390.99,0.52056
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,5.4,0.02946,0.00546,0.005753,4.4042,406.03,0.24461
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,5.6,-0.00683,-0.00122,-0.001285,4.2005,421.07,-0.05667
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,5.8,-0.04625,-0.00797,-0.008408,3.9835,436.11,-0.38397
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,6.0,-0.08897,-0.01483,-0.015633,3.7532,451.15,-0.73858
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,6.2,-0.13553,-0.02186,-0.023047,3.5095,466.19,-1.12512
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,6.4,-0.18717,-0.02925,-0.030835,3.2469,481.22,-1.55387
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,6.6,-0.24461,-0.03706,-0.039075,2.957,496.26,-2.03069
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,6.8,-0.30604,-0.04501,-0.047451,2.652,511.3,-2.5407
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.8,7.0,-0.37149,-0.05307,-0.055954,2.3318,526.34,-3.08409
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,0.1,0.00352,0.03518,0.04695,2.5562,8.46,0.04159
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,0.2,0.00723,0.03616,0.048248,2.5867,16.92,0.08548
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,0.4,0.01566,0.03915,0.052242,2.7075,33.84,0.18511
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,0.6,0.02622,0.04371,0.058321,2.8939,50.75,0.30997
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,0.8,0.04032,0.05039,0.067246,3.1456,67.67,0.47655
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,1.0,0.06086,0.06086,0.081208,3.4794,84.59,0.71936
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,1.2,0.09157,0.0763,0.101821,3.961,101.51,1.08235
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,1.4,0.14064,0.10046,0.134049,4.8253,118.43,1.66242
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,1.6,0.18583,0.11614,0.15498,5.8474,135.34,2.19656
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,1.8,0.202,0.11222,0.14975,6.3004,152.26,2.38775
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,2.0,0.21256,0.10628,0.141821,6.547,169.18,2.51259
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,2.2,0.22092,0.10042,0.133997,6.7394,186.1,2.61135
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,2.4,0.22855,0.09523,0.127074,6.9105,203.02,2.70157
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,2.6,0.23427,0.0901,0.120235,7.0319,219.93,2.76919
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,2.8,0.23795,0.08498,0.113402,7.1025,236.85,2.81274
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,3.0,0.23981,0.07994,0.106668,7.1225,253.77,2.83468
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,3.2,0.24029,0.07509,0.1002,7.1224,270.69,2.84032
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,3.4,0.23905,0.07031,0.093819,7.1168,287.61,2.82565
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,3.6,0.23556,0.06543,0.087315,7.0863,304.52,2.78447
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,3.8,0.22879,0.06021,0.080342,7.0167,321.44,2.70442
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,4.0,0.21791,0.05448,0.072694,6.9203,338.36,2.57577
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,4.2,0.2027,0.04826,0.064402,6.8136,355.28,2.39605
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,4.4,0.18459,0.04195,0.05598,6.6918,372.2,2.18188
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,4.6,0.16397,0.03565,0.047566,6.5535,389.12,1.93822
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,4.8,0.14159,0.0295,0.039361,6.394,406.03,1.67361
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,5.0,0.11762,0.02352,0.031391,6.2076,422.95,1.39034
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,5.2,0.09098,0.0175,0.023347,6.0043,439.87,1.07541
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,5.4,0.06161,0.01141,0.015224,5.7843,456.79,0.72822
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,5.6,0.02928,0.00523,0.006976,5.5469,473.71,0.34605
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,5.8,-0.00815,-0.00141,-0.001876,5.2752,490.62,-0.09639
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,6.0,-0.04979,-0.0083,-0.011074,4.982,507.54,-0.58858
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,6.2,-0.09553,-0.01541,-0.02056,4.6683,524.46,-1.12919
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,6.4,-0.14481,-0.02263,-0.030193,4.3358,541.38,-1.71172
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,6.6,-0.1976,-0.02994,-0.03995,3.9852,558.3,-2.33568
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,6.8,-0.25394,-0.03734,-0.049832,3.6164,575.21,-3.00166
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",0.9,7.0,-0.31375,-0.04482,-0.05981,3.2305,592.13,-3.70868
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,0.1,0.00353,0.03526,0.058084,3.1546,9.4,0.05717
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,0.2,0.00726,0.03631,0.059821,3.1918,18.8,0.11776
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,0.4,0.01581,0.03952,0.065104,3.3406,37.6,0.25632
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,0.6,0.02673,0.04456,0.073403,3.5702,56.39,0.43349
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,0.8,0.04208,0.0526,0.086648,3.8859,75.19,0.68227
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,1.0,0.06497,0.06497,0.10704,4.3264,93.99,1.05354
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,1.2,0.1018,0.08483,0.139753,5.042,112.79,1.65062
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,1.4,0.15768,0.11263,0.18554,6.3416,131.58,2.55665
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,1.6,0.1964,0.12275,0.202217,7.5405,150.38,3.18452
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,1.8,0.21036,0.11687,0.192531,8.0344,169.18,3.41098
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,2.0,0.21933,0.10967,0.180665,8.268,187.98,3.5564
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,2.2,0.22845,0.10384,0.171068,8.5153,206.78,3.70423
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,2.4,0.23625,0.09844,0.162169,8.7186,225.57,3.83076
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,2.6,0.24161,0.09293,0.15309,8.8444,244.37,3.91765
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,2.8,0.24463,0.08737,0.14393,8.8856,263.17,3.96657
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,3.0,0.24683,0.08228,0.135541,8.9055,281.97,4.0022
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,3.2,0.24783,0.07745,0.127589,8.9191,300.77,4.01854
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,3.4,0.24672,0.07256,0.119544,8.8978,319.56,4.00047
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,3.6,0.24298,0.06749,0.11119,8.8315,338.36,3.93979
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,3.8,0.2364,0.06221,0.102487,8.7457,357.16,3.83318
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,4.0,0.22649,0.05662,0.093281,8.6439,375.96,3.6725
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,4.2,0.21289,0.05069,0.083505,8.532,394.75,3.45197
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,4.4,0.19695,0.04476,0.073739,8.4017,413.55,3.19343
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,4.6,0.17938,0.039,0.064241,8.2481,432.35,2.90854
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,4.8,0.16041,0.03342,0.055055,8.0625,451.15,2.60101
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,5.0,0.13923,0.02785,0.045874,7.852,469.95,2.25759
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,5.2,0.11386,0.0219,0.036071,7.6007,488.74,1.84616
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,5.4,0.08511,0.01576,0.025966,7.3226,507.54,1.38006
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,5.6,0.05342,0.00954,0.015714,7.0239,526.34,0.86612
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,5.8,0.01846,0.00318,0.005244,6.7035,545.14,0.29937
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,6.0,-0.02046,-0.00341,-0.005617,6.3559,563.93,-0.33172
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,6.2,-0.06254,-0.01009,-0.016618,5.9861,582.73,-1.01411
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,6.4,-0.10776,-0.01684,-0.027738,5.5946,601.53,-1.7473
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,6.6,-0.15615,-0.02366,-0.038976,5.1817,620.33,-2.53191
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,6.8,-0.20844,-0.03065,-0.050497,4.7405,639.13,-3.37974
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.0,7.0,-0.26715,-0.03816,-0.062872,4.2489,657.92,-4.33172
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,0.1,0.00355,0.03555,0.091505,4.9195,11.75,0.11258
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,0.2,0.00739,0.03695,0.095101,4.9751,23.5,0.23401
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,0.4,0.01646,0.04114,0.1059,5.2064,46.99,0.52116
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,0.6,0.0289,0.04817,0.123992,5.577,70.49,0.9153
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,0.8,0.04785,0.05981,0.153948,6.1357,93.99,1.51523
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,1.0,0.07864,0.07864,0.202419,7.0271,117.49,2.4904
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,1.2,0.12921,0.10768,0.277171,8.7067,140.98,4.09209
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,1.4,0.19002,0.13573,0.349378,11.4172,164.48,6.01783
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,1.6,0.2098,0.13113,0.33753,12.5363,187.98,6.6443
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,1.8,0.22104,0.1228,0.316096,13.0662,211.48,7.00015
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,2.0,0.23211,0.11605,0.298729,13.5128,234.97,7.35061
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,2.2,0.24049,0.10931,0.281378,13.8059,258.47,7.61603
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,2.4,0.24715,0.10298,0.265081,14.0175,281.97,7.82719
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,2.6,0.25241,0.09708,0.249889,14.1456,305.46,7.99349
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,2.8,0.25577,0.09135,0.235129,14.181,328.96,8.09993
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,3.0,0.25787,0.08596,0.221256,14.1904,352.46,8.16642
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,3.2,0.2587,0.08085,0.208101,14.1723,375.96,8.19296
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,3.4,0.25823,0.07595,0.195498,14.1145,399.45,8.17784
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,3.6,0.25596,0.0711,0.183017,14.0357,422.95,8.10607
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,3.8,0.25143,0.06616,0.170312,13.9433,446.45,7.96244
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,4.0,0.24364,0.06091,0.156788,13.8479,469.95,7.71597
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,4.2,0.23305,0.05549,0.142829,13.6921,493.44,7.38043
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,4.4,0.22054,0.05012,0.129022,13.495,516.94,6.98448
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,4.6,0.20628,0.04484,0.115431,13.2494,540.44,6.53277
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,4.8,0.18998,0.03958,0.101882,12.9651,563.93,6.01663
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,5.0,0.17144,0.03429,0.088258,12.6525,587.43,5.42924
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,5.2,0.15063,0.02897,0.074565,12.3126,610.93,4.77037
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,5.4,0.12722,0.02356,0.060645,11.9379,634.43,4.0291
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,5.6,0.09887,0.01766,0.045446,11.4777,657.92,3.1311
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,5.8,0.06676,0.01151,0.029629,10.9663,681.42,2.11427
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,6.0,0.03147,0.00525,0.013502,10.4175,704.92,0.99668
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,6.2,-0.00703,-0.00113,-0.002918,9.8323,728.42,-0.22262
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,6.4,-0.04877,-0.00762,-0.019616,9.2116,751.91,-1.54458
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,6.6,-0.09382,-0.01421,-0.03659,8.556,775.41,-2.97114
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,6.8,-0.14218,-0.02091,-0.053823,7.8664,798.91,-4.50287
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.25,7.0,-0.19398,-0.02771,-0.071332,7.1421,822.4,-6.14326
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,0.1,0.0036,0.03602,0.133511,7.0661,14.1,0.19711
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,0.2,0.00757,0.03785,0.140296,7.1425,28.2,0.41426
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,0.4,0.01734,0.04334,0.160653,7.4848,56.39,0.94874
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,0.6,0.03165,0.05274,0.195497,8.0644,84.59,1.73176
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,0.8,0.05456,0.0682,0.252782,9.0013,112.79,2.98561
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,1.0,0.0923,0.0923,0.342108,10.6831,140.98,5.0508
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,1.2,0.14592,0.1216,0.450716,13.5451,169.18,7.98513
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,1.4,0.19608,0.14006,0.519153,16.9099,197.38,10.73052
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,1.6,0.21492,0.13432,0.497891,18.4206,225.57,11.76121
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,1.8,0.227,0.12611,0.467442,19.2137,253.77,12.42218
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,2.0,0.23746,0.11873,0.440087,19.7558,281.97,12.99468
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,2.2,0.246,0.11182,0.414481,20.1544,310.16,13.46247
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,2.4,0.25255,0.10523,0.390051,20.389,338.36,13.82071
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,2.6,0.25772,0.09912,0.367415,20.5209,366.56,14.10353
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,2.8,0.26181,0.0935,0.34659,20.6064,394.75,14.32755
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,3.0,0.2647,0.08823,0.327052,20.6546,422.95,14.48555
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,3.2,0.26646,0.08327,0.308655,20.6537,451.15,14.58211
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,3.4,0.26655,0.0784,0.290588,20.5543,479.34,14.58661
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,3.6,0.26473,0.07354,0.27257,20.4271,507.54,14.48701
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,3.8,0.2605,0.06855,0.254103,20.281,535.74,14.25577
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,4.0,0.25358,0.0634,0.234985,20.1267,563.93,13.87704
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,4.2,0.24518,0.05838,0.216383,19.9325,592.13,13.41746
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,4.4,0.23528,0.05347,0.198206,19.6915,620.33,12.87559
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,4.6,0.22331,0.04855,0.17994,19.3563,648.53,12.22035
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,4.8,0.2087,0.04348,0.161163,18.9518,676.72,11.42097
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,5.0,0.19164,0.03833,0.142068,18.491,704.92,10.48729
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,5.2,0.172,0.03308,0.122605,17.9734,733.12,9.41262
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,5.4,0.14953,0.02769,0.10264,17.3952,761.31,8.18294
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,5.6,0.12386,0.02212,0.081986,16.7521,789.51,6.77835
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,5.8,0.09527,0.01643,0.060882,16.0544,817.71,5.21333
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,6.0,0.06393,0.01066,0.039495,15.3088,845.9,3.4986
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,6.2,0.02987,0.00482,0.017857,14.5169,874.1,1.63456
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,6.4,-0.00698,-0.00109,-0.004044,13.6785,902.3,-0.38215
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,6.6,-0.04662,-0.00706,-0.026181,12.7953,930.49,-2.55108
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,6.8,-0.08979,-0.0132,-0.048943,11.8517,958.69,-4.91362
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",1.5,7.0,-0.13903,-0.01986,-0.07362,10.7943,986.89,-7.60836
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,0.1,0.00371,0.0371,0.244444,12.5096,18.8,0.48119
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,0.2,0.00798,0.03991,0.262985,12.6418,37.6,1.03537
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,0.4,0.01925,0.04813,0.317182,13.3003,75.19,2.4975
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,0.6,0.03697,0.06162,0.406045,14.5725,112.79,4.79581
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,0.8,0.06433,0.08042,0.529908,16.8588,150.38,8.345
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,1.0,0.10372,0.10372,0.683502,20.1827,187.98,13.45476
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,1.2,0.1548,0.129,0.850057,25.1276,225.57,20.08009
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,1.4,0.19983,0.14273,0.940565,30.4258,263.17,25.92108
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,1.6,0.21908,0.13692,0.902269,33.171,300.77,28.41792
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,1.8,0.23163,0.12868,0.847974,34.5524,338.36,30.04632
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,2.0,0.24209,0.12105,0.797654,35.4404,375.96,31.40372
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,2.2,0.25098,0.11408,0.751769,36.0759,413.55,32.55693
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,2.4,0.2585,0.10771,0.709745,36.5043,451.15,33.53126
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,2.6,0.26452,0.10174,0.670419,36.7933,488.74,34.3128
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,2.8,0.2692,0.09614,0.633543,36.9808,526.34,34.91968
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,3.0,0.27251,0.09084,0.598571,37.05,563.93,35.34866
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,3.2,0.27458,0.08581,0.565433,36.9881,601.53,35.61782
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,3.4,0.27518,0.08094,0.533336,36.7887,639.13,35.69572
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,3.6,0.2742,0.07617,0.501919,36.5801,676.72,35.56903
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,3.8,0.27108,0.07134,0.470085,36.3513,714.32,35.16386
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,4.0,0.26598,0.0665,0.438179,36.0739,751.91,34.5023
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,4.2,0.2594,0.06176,0.406987,35.7027,789.51,33.64854
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,4.4,0.2513,0.05711,0.37636,35.2294,827.1,32.59815
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,4.6,0.2417,0.05254,0.346248,34.6492,864.7,31.35317
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,4.8,0.23016,0.04795,0.31597,33.9788,902.3,29.85541
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,5.0,0.21656,0.04331,0.285413,33.2162,939.89,28.09184
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,5.2,0.19981,0.03843,0.253211,32.3254,977.49,25.91926
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,5.4,0.18005,0.03334,0.219717,31.3151,1015.08,23.35572
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,5.6,0.15713,0.02806,0.184898,30.1882,1052.68,20.38245
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,5.8,0.13129,0.02264,0.149169,28.9508,1090.27,17.03108
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,6.0,0.10244,0.01707,0.112511,27.6029,1127.87,13.2887
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,6.2,0.07047,0.01137,0.074896,26.1442,1165.47,9.14082
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,6.4,0.03526,0.00551,0.036307,24.5746,1203.06,4.57409
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,6.6,-0.00334,-0.00051,-0.003331,22.8922,1240.66,-0.43271
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,6.8,-0.04539,-0.00667,-0.043981,21.0987,1278.25,-5.88726
+v31,"previous 1-2 m/s design (v3.1 blade, arrangement B)",2.0,7.0,-0.09099,-0.013,-0.085654,19.1944,1315.85,-11.80275
+orig,original 8-in rev-2 blade on the A hub,0.4,0.1,0.00507,0.05068,0.013357,0.7608,3.76,0.00526
+orig,original 8-in rev-2 blade on the A hub,0.4,0.2,0.01021,0.05105,0.013457,0.7612,7.52,0.0106
+orig,original 8-in rev-2 blade on the A hub,0.4,0.4,0.02119,0.05297,0.013961,0.7782,15.04,0.02199
+orig,original 8-in rev-2 blade on the A hub,0.4,0.6,0.03354,0.0559,0.014734,0.8081,22.56,0.0348
+orig,original 8-in rev-2 blade on the A hub,0.4,0.8,0.04785,0.05981,0.015766,0.8494,30.08,0.04966
+orig,original 8-in rev-2 blade on the A hub,0.4,1.0,0.06455,0.06455,0.017016,0.9008,37.6,0.06699
+orig,original 8-in rev-2 blade on the A hub,0.4,1.2,0.08431,0.07026,0.018519,0.9639,45.11,0.08749
+orig,original 8-in rev-2 blade on the A hub,0.4,1.4,0.10719,0.07656,0.020181,1.0397,52.63,0.11123
+orig,original 8-in rev-2 blade on the A hub,0.4,1.6,0.13119,0.08199,0.021613,1.1249,60.15,0.13614
+orig,original 8-in rev-2 blade on the A hub,0.4,1.8,0.15087,0.08381,0.022092,1.205,67.67,0.15656
+orig,original 8-in rev-2 blade on the A hub,0.4,2.0,0.15529,0.07764,0.020466,1.2468,75.19,0.16115
+orig,original 8-in rev-2 blade on the A hub,0.4,2.2,0.15258,0.06936,0.018281,1.2641,82.71,0.15834
+orig,original 8-in rev-2 blade on the A hub,0.4,2.4,0.14806,0.06169,0.016261,1.2735,90.23,0.15364
+orig,original 8-in rev-2 blade on the A hub,0.4,2.6,0.1395,0.05365,0.014142,1.2705,97.75,0.14476
+orig,original 8-in rev-2 blade on the A hub,0.4,2.8,0.1243,0.04439,0.011702,1.246,105.27,0.12899
+orig,original 8-in rev-2 blade on the A hub,0.4,3.0,0.10603,0.03534,0.009316,1.2119,112.79,0.11003
+orig,original 8-in rev-2 blade on the A hub,0.4,3.2,0.08811,0.02754,0.007258,1.1887,120.31,0.09144
+orig,original 8-in rev-2 blade on the A hub,0.4,3.4,0.07712,0.02268,0.005979,1.1948,127.83,0.08003
+orig,original 8-in rev-2 blade on the A hub,0.4,3.6,0.07565,0.02101,0.005539,1.2343,135.34,0.07851
+orig,original 8-in rev-2 blade on the A hub,0.4,3.8,0.07275,0.01915,0.005047,1.2643,142.86,0.0755
+orig,original 8-in rev-2 blade on the A hub,0.4,4.0,0.0584,0.0146,0.003849,1.2506,150.38,0.06061
+orig,original 8-in rev-2 blade on the A hub,0.4,4.2,0.03373,0.00803,0.002117,1.2112,157.9,0.03501
+orig,original 8-in rev-2 blade on the A hub,0.4,4.4,0.00126,0.00029,7.5e-05,1.157,165.42,0.0013
+orig,original 8-in rev-2 blade on the A hub,0.4,4.6,-0.03779,-0.00822,-0.002166,1.0925,172.94,-0.03922
+orig,original 8-in rev-2 blade on the A hub,0.4,4.8,-0.08088,-0.01685,-0.004441,1.0277,180.46,-0.08393
+orig,original 8-in rev-2 blade on the A hub,0.4,5.0,-0.13443,-0.02689,-0.007087,0.9621,187.98,-0.13951
+orig,original 8-in rev-2 blade on the A hub,0.4,5.2,-0.19679,-0.03784,-0.009975,0.8949,195.5,-0.20421
+orig,original 8-in rev-2 blade on the A hub,0.4,5.4,-0.26462,-0.049,-0.012917,0.8255,203.02,-0.2746
+orig,original 8-in rev-2 blade on the A hub,0.4,5.6,-0.3389,-0.06052,-0.015952,0.7511,210.54,-0.35169
+orig,original 8-in rev-2 blade on the A hub,0.4,5.8,-0.41851,-0.07216,-0.019019,0.6607,218.05,-0.4343
+orig,original 8-in rev-2 blade on the A hub,0.4,6.0,-0.50412,-0.08402,-0.022146,0.5581,225.57,-0.52314
+orig,original 8-in rev-2 blade on the A hub,0.4,6.2,-0.60017,-0.0968,-0.025516,0.4368,233.09,-0.62282
+orig,original 8-in rev-2 blade on the A hub,0.4,6.4,-0.70506,-0.11016,-0.029038,0.3025,240.61,-0.73166
+orig,original 8-in rev-2 blade on the A hub,0.4,6.6,-0.81687,-0.12377,-0.032624,0.1625,248.13,-0.8477
+orig,original 8-in rev-2 blade on the A hub,0.4,6.8,-0.9351,-0.13752,-0.036247,0.0129,255.65,-0.97039
+orig,original 8-in rev-2 blade on the A hub,0.4,7.0,-1.07558,-0.15365,-0.040501,-0.1825,263.17,-1.11617
+orig,original 8-in rev-2 blade on the A hub,0.5,0.1,0.00507,0.05068,0.020874,1.1887,4.7,0.01027
+orig,original 8-in rev-2 blade on the A hub,0.5,0.2,0.01021,0.05107,0.021032,1.1894,9.4,0.0207
+orig,original 8-in rev-2 blade on the A hub,0.5,0.4,0.0212,0.053,0.021829,1.216,18.8,0.04297
+orig,original 8-in rev-2 blade on the A hub,0.5,0.6,0.03358,0.05597,0.02305,1.2627,28.2,0.06806
+orig,original 8-in rev-2 blade on the A hub,0.5,0.8,0.04795,0.05994,0.024685,1.3275,37.6,0.09718
+orig,original 8-in rev-2 blade on the A hub,0.5,1.0,0.06477,0.06477,0.026677,1.4081,46.99,0.13128
+orig,original 8-in rev-2 blade on the A hub,0.5,1.2,0.08479,0.07066,0.029102,1.5078,56.39,0.17186
+orig,original 8-in rev-2 blade on the A hub,0.5,1.4,0.1086,0.07757,0.031948,1.6295,65.79,0.22011
+orig,original 8-in rev-2 blade on the A hub,0.5,1.6,0.13444,0.08402,0.034606,1.7703,75.19,0.27249
+orig,original 8-in rev-2 blade on the A hub,0.5,1.8,0.1559,0.08661,0.035671,1.9052,84.59,0.31598
+orig,original 8-in rev-2 blade on the A hub,0.5,2.0,0.16199,0.081,0.033359,1.9815,93.99,0.32833
+orig,original 8-in rev-2 blade on the A hub,0.5,2.2,0.16234,0.07379,0.03039,2.0275,103.39,0.32903
+orig,original 8-in rev-2 blade on the A hub,0.5,2.4,0.16078,0.06699,0.027591,2.053,112.79,0.32588
+orig,original 8-in rev-2 blade on the A hub,0.5,2.6,0.15705,0.0604,0.024877,2.0599,122.19,0.31831
+orig,original 8-in rev-2 blade on the A hub,0.5,2.8,0.15126,0.05402,0.022249,2.058,131.58,0.30657
+orig,original 8-in rev-2 blade on the A hub,0.5,3.0,0.15179,0.0506,0.020839,2.0854,140.98,0.30766
+orig,original 8-in rev-2 blade on the A hub,0.5,3.2,0.16497,0.05155,0.021232,2.1703,150.38,0.33436
+orig,original 8-in rev-2 blade on the A hub,0.5,3.4,0.17425,0.05125,0.021107,2.2493,159.78,0.35317
+orig,original 8-in rev-2 blade on the A hub,0.5,3.6,0.17141,0.04762,0.01961,2.2693,169.18,0.34743
+orig,original 8-in rev-2 blade on the A hub,0.5,3.8,0.16009,0.04213,0.017351,2.2476,178.58,0.32447
+orig,original 8-in rev-2 blade on the A hub,0.5,4.0,0.14261,0.03565,0.014684,2.2037,187.98,0.28906
+orig,original 8-in rev-2 blade on the A hub,0.5,4.2,0.12025,0.02863,0.011792,2.1479,197.38,0.24373
+orig,original 8-in rev-2 blade on the A hub,0.5,4.4,0.093,0.02114,0.008705,2.0895,206.78,0.1885
+orig,original 8-in rev-2 blade on the A hub,0.5,4.6,0.05756,0.01251,0.005154,2.0229,216.18,0.11667
+orig,original 8-in rev-2 blade on the A hub,0.5,4.8,0.01623,0.00338,0.001392,1.9398,225.57,0.03289
+orig,original 8-in rev-2 blade on the A hub,0.5,5.0,-0.03062,-0.00612,-0.002522,1.8417,234.97,-0.06206
+orig,original 8-in rev-2 blade on the A hub,0.5,5.2,-0.08208,-0.01578,-0.006501,1.7336,244.37,-0.16636
+orig,original 8-in rev-2 blade on the A hub,0.5,5.4,-0.13831,-0.02561,-0.010549,1.6201,253.77,-0.28034
+orig,original 8-in rev-2 blade on the A hub,0.5,5.6,-0.19993,-0.0357,-0.014704,1.4983,263.17,-0.40522
+orig,original 8-in rev-2 blade on the A hub,0.5,5.8,-0.26712,-0.04606,-0.018968,1.369,272.57,-0.5414
+orig,original 8-in rev-2 blade on the A hub,0.5,6.0,-0.33971,-0.05662,-0.023318,1.2323,281.97,-0.68853
+orig,original 8-in rev-2 blade on the A hub,0.5,6.2,-0.41456,-0.06686,-0.027538,1.09,291.37,-0.84024
+orig,original 8-in rev-2 blade on the A hub,0.5,6.4,-0.49576,-0.07746,-0.031903,0.9278,300.77,-1.00482
+orig,original 8-in rev-2 blade on the A hub,0.5,6.6,-0.58695,-0.08893,-0.036627,0.7352,310.16,-1.18964
+orig,original 8-in rev-2 blade on the A hub,0.5,6.8,-0.6845,-0.10066,-0.041458,0.5303,319.56,-1.38737
+orig,original 8-in rev-2 blade on the A hub,0.5,7.0,-0.78835,-0.11262,-0.046383,0.3148,328.96,-1.59784
+orig,original 8-in rev-2 blade on the A hub,0.6,0.1,0.00507,0.0507,0.030068,1.7117,5.64,0.01776
+orig,original 8-in rev-2 blade on the A hub,0.6,0.2,0.01022,0.0511,0.030307,1.7127,11.28,0.0358
+orig,original 8-in rev-2 blade on the A hub,0.6,0.4,0.02123,0.05308,0.031481,1.7511,22.56,0.07437
+orig,original 8-in rev-2 blade on the A hub,0.6,0.6,0.03366,0.0561,0.033271,1.8186,33.84,0.11789
+orig,original 8-in rev-2 blade on the A hub,0.6,0.8,0.04813,0.06016,0.03568,1.9123,45.11,0.16857
+orig,original 8-in rev-2 blade on the A hub,0.6,1.0,0.06525,0.06525,0.038695,2.0298,56.39,0.22851
+orig,original 8-in rev-2 blade on the A hub,0.6,1.2,0.08605,0.07171,0.042529,2.1771,67.67,0.30139
+orig,original 8-in rev-2 blade on the A hub,0.6,1.4,0.11082,0.07916,0.046945,2.3578,78.95,0.38813
+orig,original 8-in rev-2 blade on the A hub,0.6,1.6,0.13766,0.08604,0.051025,2.5677,90.23,0.48212
+orig,original 8-in rev-2 blade on the A hub,0.6,1.8,0.16038,0.0891,0.052842,2.7717,101.51,0.56171
+orig,original 8-in rev-2 blade on the A hub,0.6,2.0,0.17027,0.08514,0.050492,2.904,112.79,0.59636
+orig,original 8-in rev-2 blade on the A hub,0.6,2.2,0.17478,0.07944,0.047116,2.9908,124.07,0.61213
+orig,original 8-in rev-2 blade on the A hub,0.6,2.4,0.17949,0.07479,0.044354,3.0614,135.34,0.62863
+orig,original 8-in rev-2 blade on the A hub,0.6,2.6,0.19304,0.07425,0.044033,3.1603,146.62,0.6761
+orig,original 8-in rev-2 blade on the A hub,0.6,2.8,0.20739,0.07407,0.043927,3.2695,157.9,0.72636
+orig,original 8-in rev-2 blade on the A hub,0.6,3.0,0.22198,0.07399,0.043882,3.4017,169.18,0.77744
+orig,original 8-in rev-2 blade on the A hub,0.6,3.2,0.22994,0.07185,0.042615,3.503,180.46,0.80532
+orig,original 8-in rev-2 blade on the A hub,0.6,3.4,0.22929,0.06744,0.039995,3.5357,191.74,0.80305
+orig,original 8-in rev-2 blade on the A hub,0.6,3.6,0.22284,0.0619,0.03671,3.5231,203.02,0.78045
+orig,original 8-in rev-2 blade on the A hub,0.6,3.8,0.21295,0.05604,0.033236,3.4897,214.3,0.74584
+orig,original 8-in rev-2 blade on the A hub,0.6,4.0,0.2011,0.05028,0.029817,3.4493,225.57,0.70433
+orig,original 8-in rev-2 blade on the A hub,0.6,4.2,0.18259,0.04347,0.025783,3.3895,236.85,0.63951
+orig,original 8-in rev-2 blade on the A hub,0.6,4.4,0.15538,0.03531,0.020943,3.2979,248.13,0.54419
+orig,original 8-in rev-2 blade on the A hub,0.6,4.6,0.12322,0.02679,0.015886,3.1835,259.41,0.43155
+orig,original 8-in rev-2 blade on the A hub,0.6,4.8,0.08661,0.01804,0.010701,3.0556,270.69,0.30332
+orig,original 8-in rev-2 blade on the A hub,0.6,5.0,0.04603,0.00921,0.00546,2.9265,281.97,0.16121
+orig,original 8-in rev-2 blade on the A hub,0.6,5.2,0.00176,0.00034,0.000201,2.7901,293.25,0.00618
+orig,original 8-in rev-2 blade on the A hub,0.6,5.4,-0.04637,-0.00859,-0.005092,2.6437,304.52,-0.16239
+orig,original 8-in rev-2 blade on the A hub,0.6,5.6,-0.09837,-0.01757,-0.010418,2.4868,315.8,-0.34453
+orig,original 8-in rev-2 blade on the A hub,0.6,5.8,-0.15345,-0.02646,-0.015691,2.3183,327.08,-0.53745
+orig,original 8-in rev-2 blade on the A hub,0.6,6.0,-0.21289,-0.03548,-0.021043,2.1363,338.36,-0.74562
+orig,original 8-in rev-2 blade on the A hub,0.6,6.2,-0.27718,-0.04471,-0.026514,1.9412,349.64,-0.97078
+orig,original 8-in rev-2 blade on the A hub,0.6,6.4,-0.34774,-0.05433,-0.032224,1.7296,360.92,-1.21792
+orig,original 8-in rev-2 blade on the A hub,0.6,6.6,-0.42856,-0.06493,-0.03851,1.4796,372.2,-1.50097
+orig,original 8-in rev-2 blade on the A hub,0.6,6.8,-0.51712,-0.07605,-0.045101,1.2012,383.48,-1.81116
+orig,original 8-in rev-2 blade on the A hub,0.6,7.0,-0.61092,-0.08727,-0.051759,0.9112,394.75,-2.13965
+orig,original 8-in rev-2 blade on the A hub,0.7,0.1,0.00507,0.05072,0.040945,2.3297,6.58,0.02821
+orig,original 8-in rev-2 blade on the A hub,0.7,0.2,0.01023,0.05115,0.041289,2.331,13.16,0.05689
+orig,original 8-in rev-2 blade on the A hub,0.7,0.4,0.02127,0.05318,0.04293,2.3834,26.32,0.11831
+orig,original 8-in rev-2 blade on the A hub,0.7,0.6,0.03377,0.05628,0.045432,2.4756,39.48,0.18781
+orig,original 8-in rev-2 blade on the A hub,0.7,0.8,0.04844,0.06055,0.048876,2.6044,52.63,0.2694
+orig,original 8-in rev-2 blade on the A hub,0.7,1.0,0.06597,0.06597,0.053256,2.767,65.79,0.36692
+orig,original 8-in rev-2 blade on the A hub,0.7,1.2,0.08729,0.07274,0.058719,2.9711,78.95,0.48547
+orig,original 8-in rev-2 blade on the A hub,0.7,1.4,0.11333,0.08095,0.065344,3.2267,92.11,0.63028
+orig,original 8-in rev-2 blade on the A hub,0.7,1.6,0.14266,0.08916,0.071973,3.535,105.27,0.7934
+orig,original 8-in rev-2 blade on the A hub,0.7,1.8,0.16943,0.09413,0.075981,3.8479,118.43,0.94228
+orig,original 8-in rev-2 blade on the A hub,0.7,2.0,0.18563,0.09281,0.074922,4.0748,131.58,1.03239
+orig,original 8-in rev-2 blade on the A hub,0.7,2.2,0.20965,0.0953,0.076927,4.3253,144.74,1.16602
+orig,original 8-in rev-2 blade on the A hub,0.7,2.4,0.22065,0.09194,0.074215,4.469,157.9,1.22718
+orig,original 8-in rev-2 blade on the A hub,0.7,2.6,0.23626,0.09087,0.073352,4.6447,171.06,1.31399
+orig,original 8-in rev-2 blade on the A hub,0.7,2.8,0.25284,0.0903,0.072893,4.8424,184.22,1.4062
+orig,original 8-in rev-2 blade on the A hub,0.7,3.0,0.26278,0.08759,0.070709,4.9902,197.38,1.4615
+orig,original 8-in rev-2 blade on the A hub,0.7,3.2,0.26568,0.08303,0.06702,5.0559,210.54,1.47762
+orig,original 8-in rev-2 blade on the A hub,0.7,3.4,0.2659,0.07821,0.06313,5.0744,223.69,1.47882
+orig,original 8-in rev-2 blade on the A hub,0.7,3.6,0.26255,0.07293,0.058872,5.0628,236.85,1.46021
+orig,original 8-in rev-2 blade on the A hub,0.7,3.8,0.2554,0.06721,0.054254,5.0345,250.01,1.42042
+orig,original 8-in rev-2 blade on the A hub,0.7,4.0,0.24231,0.06058,0.048899,4.9721,263.17,1.34761
+orig,original 8-in rev-2 blade on the A hub,0.7,4.2,0.22199,0.05285,0.042666,4.86,276.33,1.23462
+orig,original 8-in rev-2 blade on the A hub,0.7,4.4,0.1976,0.04491,0.036252,4.7216,289.49,1.09897
+orig,original 8-in rev-2 blade on the A hub,0.7,4.6,0.1698,0.03691,0.029798,4.5747,302.65,0.94438
+orig,original 8-in rev-2 blade on the A hub,0.7,4.8,0.13906,0.02897,0.023387,4.4326,315.8,0.77341
+orig,original 8-in rev-2 blade on the A hub,0.7,5.0,0.1049,0.02098,0.016936,4.2786,328.96,0.58342
+orig,original 8-in rev-2 blade on the A hub,0.7,5.2,0.06711,0.0129,0.010417,4.1093,342.12,0.37322
+orig,original 8-in rev-2 blade on the A hub,0.7,5.4,0.02565,0.00475,0.003834,3.9209,355.28,0.14266
+orig,original 8-in rev-2 blade on the A hub,0.7,5.6,-0.02163,-0.00386,-0.003118,3.7014,368.44,-0.12032
+orig,original 8-in rev-2 blade on the A hub,0.7,5.8,-0.07341,-0.01266,-0.010217,3.4669,381.6,-0.40826
+orig,original 8-in rev-2 blade on the A hub,0.7,6.0,-0.12902,-0.0215,-0.017359,3.2209,394.75,-0.71758
+orig,original 8-in rev-2 blade on the A hub,0.7,6.2,-0.18856,-0.03041,-0.024551,2.9642,407.91,-1.04872
+orig,original 8-in rev-2 blade on the A hub,0.7,6.4,-0.25197,-0.03937,-0.031781,2.6971,421.07,-1.40138
+orig,original 8-in rev-2 blade on the A hub,0.7,6.6,-0.31992,-0.04847,-0.039129,2.4144,434.23,-1.7793
+orig,original 8-in rev-2 blade on the A hub,0.7,6.8,-0.397,-0.05838,-0.047128,2.0756,447.39,-2.20796
+orig,original 8-in rev-2 blade on the A hub,0.7,7.0,-0.47981,-0.06854,-0.055331,1.7103,460.55,-2.66853
+orig,original 8-in rev-2 blade on the A hub,0.8,0.1,0.00508,0.05075,0.053511,3.0426,7.52,0.04213
+orig,original 8-in rev-2 blade on the A hub,0.8,0.2,0.01024,0.0512,0.053985,3.0443,15.04,0.08502
+orig,original 8-in rev-2 blade on the A hub,0.8,0.4,0.02132,0.0533,0.056196,3.1129,30.08,0.177
+orig,original 8-in rev-2 blade on the A hub,0.8,0.6,0.03392,0.05653,0.059601,3.234,45.11,0.28158
+orig,original 8-in rev-2 blade on the A hub,0.8,0.8,0.04885,0.06106,0.064379,3.404,60.15,0.40554
+orig,original 8-in rev-2 blade on the A hub,0.8,1.0,0.06702,0.06702,0.070662,3.6212,75.19,0.55639
+orig,original 8-in rev-2 blade on the A hub,0.8,1.2,0.08982,0.07485,0.078916,3.9,90.23,0.74566
+orig,original 8-in rev-2 blade on the A hub,0.8,1.4,0.11872,0.0848,0.08941,4.2663,105.27,0.98562
+orig,original 8-in rev-2 blade on the A hub,0.8,1.6,0.15187,0.09492,0.100074,4.72,120.31,1.26077
+orig,original 8-in rev-2 blade on the A hub,0.8,1.8,0.19467,0.10815,0.114026,5.2783,135.34,1.61611
+orig,original 8-in rev-2 blade on the A hub,0.8,2.0,0.22946,0.11473,0.120966,5.7645,150.38,1.90498
+orig,original 8-in rev-2 blade on the A hub,0.8,2.2,0.23863,0.10847,0.114364,5.9581,165.42,1.98111
+orig,original 8-in rev-2 blade on the A hub,0.8,2.4,0.25018,0.10424,0.109907,6.1761,180.46,2.07699
+orig,original 8-in rev-2 blade on the A hub,0.8,2.6,0.26838,0.10322,0.108832,6.4605,195.5,2.22805
+orig,original 8-in rev-2 blade on the A hub,0.8,2.8,0.28246,0.10088,0.106362,6.6946,210.54,2.34499
+orig,original 8-in rev-2 blade on the A hub,0.8,3.0,0.29003,0.09668,0.101929,6.8224,225.57,2.40777
+orig,original 8-in rev-2 blade on the A hub,0.8,3.2,0.29309,0.09159,0.096569,6.8751,240.61,2.43323
+orig,original 8-in rev-2 blade on the A hub,0.8,3.4,0.29316,0.08622,0.090909,6.8899,255.65,2.43379
+orig,original 8-in rev-2 blade on the A hub,0.8,3.6,0.28991,0.08053,0.084906,6.883,270.69,2.40678
+orig,original 8-in rev-2 blade on the A hub,0.8,3.8,0.28148,0.07407,0.078098,6.8282,285.73,2.33679
+orig,original 8-in rev-2 blade on the A hub,0.8,4.0,0.26728,0.06682,0.07045,6.7036,300.77,2.2189
+orig,original 8-in rev-2 blade on the A hub,0.8,4.2,0.25007,0.05954,0.062776,6.5543,315.8,2.07604
+orig,original 8-in rev-2 blade on the A hub,0.8,4.4,0.2298,0.05223,0.055066,6.3953,330.84,1.90781
+orig,original 8-in rev-2 blade on the A hub,0.8,4.6,0.20636,0.04486,0.047299,6.2408,345.88,1.7132
+orig,original 8-in rev-2 blade on the A hub,0.8,4.8,0.17854,0.03719,0.039216,6.0586,360.92,1.48219
+orig,original 8-in rev-2 blade on the A hub,0.8,5.0,0.14591,0.02918,0.030768,5.8453,375.96,1.21133
+orig,original 8-in rev-2 blade on the A hub,0.8,5.2,0.11029,0.02121,0.022361,5.6152,390.99,0.91558
+orig,original 8-in rev-2 blade on the A hub,0.8,5.4,0.07164,0.01327,0.013987,5.3655,406.03,0.59472
+orig,original 8-in rev-2 blade on the A hub,0.8,5.6,0.02972,0.00531,0.005596,5.1019,421.07,0.24676
+orig,original 8-in rev-2 blade on the A hub,0.8,5.8,-0.01562,-0.00269,-0.00284,4.8248,436.11,-0.12968
+orig,original 8-in rev-2 blade on the A hub,0.8,6.0,-0.06421,-0.0107,-0.011284,4.5352,451.15,-0.5331
+orig,original 8-in rev-2 blade on the A hub,0.8,6.2,-0.11611,-0.01873,-0.019745,4.233,466.19,-0.96395
+orig,original 8-in rev-2 blade on the A hub,0.8,6.4,-0.17162,-0.02682,-0.028272,3.9151,481.22,-1.42475
+orig,original 8-in rev-2 blade on the A hub,0.8,6.6,-0.23111,-0.03502,-0.03692,3.5777,496.26,-1.91866
+orig,original 8-in rev-2 blade on the A hub,0.8,6.8,-0.29741,-0.04374,-0.046114,3.1878,511.3,-2.46909
+orig,original 8-in rev-2 blade on the A hub,0.8,7.0,-0.37187,-0.05312,-0.056011,2.7307,526.34,-3.08722
+orig,original 8-in rev-2 blade on the A hub,0.9,0.1,0.00508,0.0508,0.067792,3.8503,8.46,0.06005
+orig,original 8-in rev-2 blade on the A hub,0.9,0.2,0.01026,0.0513,0.068455,3.8523,16.92,0.12128
+orig,original 8-in rev-2 blade on the A hub,0.9,0.4,0.02143,0.05357,0.071485,3.9392,33.84,0.25329
+orig,original 8-in rev-2 blade on the A hub,0.9,0.6,0.03427,0.05711,0.076213,4.0942,50.75,0.40507
+orig,original 8-in rev-2 blade on the A hub,0.9,0.8,0.04973,0.06216,0.082945,4.3137,67.67,0.5878
+orig,original 8-in rev-2 blade on the A hub,0.9,1.0,0.0689,0.0689,0.091943,4.598,84.59,0.81445
+orig,original 8-in rev-2 blade on the A hub,0.9,1.2,0.09374,0.07812,0.104242,4.9755,101.51,1.10808
+orig,original 8-in rev-2 blade on the A hub,0.9,1.4,0.12681,0.09058,0.120868,5.5118,118.43,1.49896
+orig,original 8-in rev-2 blade on the A hub,0.9,1.6,0.17618,0.11011,0.146933,6.2618,135.34,2.08252
+orig,original 8-in rev-2 blade on the A hub,0.9,1.8,0.23249,0.12916,0.172353,7.1998,152.26,2.74815
+orig,original 8-in rev-2 blade on the A hub,0.9,2.0,0.25279,0.1264,0.168663,7.6507,169.18,2.98812
+orig,original 8-in rev-2 blade on the A hub,0.9,2.2,0.25864,0.11757,0.15688,7.8672,186.1,3.05731
+orig,original 8-in rev-2 blade on the A hub,0.9,2.4,0.27433,0.1143,0.152526,8.2215,203.02,3.24267
+orig,original 8-in rev-2 blade on the A hub,0.9,2.6,0.29366,0.11294,0.150713,8.5956,219.93,3.47115
+orig,original 8-in rev-2 blade on the A hub,0.9,2.8,0.30338,0.10835,0.144581,8.7984,236.85,3.58608
+orig,original 8-in rev-2 blade on the A hub,0.9,3.0,0.30861,0.10287,0.137271,8.8993,253.77,3.64796
+orig,original 8-in rev-2 blade on the A hub,0.9,3.2,0.31123,0.09726,0.129781,8.9499,270.69,3.67883
+orig,original 8-in rev-2 blade on the A hub,0.9,3.4,0.31056,0.09134,0.121885,8.9642,287.61,3.67094
+orig,original 8-in rev-2 blade on the A hub,0.9,3.6,0.30621,0.08506,0.113503,8.9315,304.52,3.61959
+orig,original 8-in rev-2 blade on the A hub,0.9,3.8,0.29796,0.07841,0.104631,8.8254,321.44,3.52204
+orig,original 8-in rev-2 blade on the A hub,0.9,4.0,0.28662,0.07165,0.095616,8.6717,338.36,3.38797
+orig,original 8-in rev-2 blade on the A hub,0.9,4.2,0.27197,0.06475,0.086408,8.4955,355.28,3.2148
+orig,original 8-in rev-2 blade on the A hub,0.9,4.4,0.25225,0.05733,0.076501,8.2949,372.2,2.98173
+orig,original 8-in rev-2 blade on the A hub,0.9,4.6,0.22938,0.04986,0.066539,8.086,389.12,2.71135
+orig,original 8-in rev-2 blade on the A hub,0.9,4.8,0.20365,0.04243,0.056615,7.8606,406.03,2.40723
+orig,original 8-in rev-2 blade on the A hub,0.9,5.0,0.17531,0.03506,0.046787,7.6165,422.95,2.07228
+orig,original 8-in rev-2 blade on the A hub,0.9,5.2,0.14429,0.02775,0.037026,7.3483,439.87,1.70555
+orig,original 8-in rev-2 blade on the A hub,0.9,5.4,0.11046,0.02045,0.027295,7.0628,456.79,1.30564
+orig,original 8-in rev-2 blade on the A hub,0.9,5.6,0.07383,0.01318,0.017593,6.7626,473.71,0.87272
+orig,original 8-in rev-2 blade on the A hub,0.9,5.8,0.03428,0.00591,0.007887,6.4464,490.62,0.40522
+orig,original 8-in rev-2 blade on the A hub,0.9,6.0,-0.00848,-0.00141,-0.001886,6.1117,507.54,-0.10022
+orig,original 8-in rev-2 blade on the A hub,0.9,6.2,-0.05504,-0.00888,-0.011847,5.7482,524.46,-0.65065
+orig,original 8-in rev-2 blade on the A hub,0.9,6.4,-0.10729,-0.01676,-0.022369,5.342,541.38,-1.26818
+orig,original 8-in rev-2 blade on the A hub,0.9,6.6,-0.16615,-0.02517,-0.033593,4.8913,558.3,-1.96397
+orig,original 8-in rev-2 blade on the A hub,0.9,6.8,-0.22999,-0.03382,-0.045131,4.4089,575.21,-2.71853
+orig,original 8-in rev-2 blade on the A hub,0.9,7.0,-0.30328,-0.04333,-0.057813,3.8265,592.13,-3.58489
+orig,original 8-in rev-2 blade on the A hub,1.0,0.1,0.00509,0.05091,0.083864,4.7519,9.4,0.08254
+orig,original 8-in rev-2 blade on the A hub,1.0,0.2,0.0103,0.05149,0.084823,4.754,18.8,0.16697
+orig,original 8-in rev-2 blade on the A hub,1.0,0.4,0.02163,0.05407,0.089073,4.8619,37.6,0.35068
+orig,original 8-in rev-2 blade on the A hub,1.0,0.6,0.0348,0.058,0.095544,5.0563,56.39,0.56424
+orig,original 8-in rev-2 blade on the A hub,1.0,0.8,0.05093,0.06366,0.104882,5.3342,75.19,0.82584
+orig,original 8-in rev-2 blade on the A hub,1.0,1.0,0.07147,0.07147,0.11774,5.7023,93.99,1.15886
+orig,original 8-in rev-2 blade on the A hub,1.0,1.2,0.09941,0.08284,0.136476,6.2176,112.79,1.61192
+orig,original 8-in rev-2 blade on the A hub,1.0,1.4,0.14439,0.10313,0.169904,7.0497,131.58,2.34119
+orig,original 8-in rev-2 blade on the A hub,1.0,1.6,0.20629,0.12893,0.212401,8.218,150.38,3.3449
+orig,original 8-in rev-2 blade on the A hub,1.0,1.8,0.25958,0.14421,0.237572,9.4684,169.18,4.20895
+orig,original 8-in rev-2 blade on the A hub,1.0,2.0,0.26698,0.13349,0.219913,9.7689,187.98,4.32899
+orig,original 8-in rev-2 blade on the A hub,1.0,2.2,0.27755,0.12616,0.207835,10.1491,206.78,4.50037
+orig,original 8-in rev-2 blade on the A hub,1.0,2.4,0.29724,0.12385,0.204034,10.6497,225.57,4.8197
+orig,original 8-in rev-2 blade on the A hub,1.0,2.6,0.30934,0.11898,0.196001,10.9596,244.37,5.01576
+orig,original 8-in rev-2 blade on the A hub,1.0,2.8,0.31651,0.11304,0.186219,11.1324,263.17,5.13203
+orig,original 8-in rev-2 blade on the A hub,1.0,3.0,0.32056,0.10685,0.17603,11.2162,281.97,5.19774
+orig,original 8-in rev-2 blade on the A hub,1.0,3.2,0.3221,0.10066,0.165823,11.2595,300.77,5.22278
+orig,original 8-in rev-2 blade on the A hub,1.0,3.4,0.3213,0.0945,0.155679,11.2682,319.56,5.20972
+orig,original 8-in rev-2 blade on the A hub,1.0,3.6,0.31776,0.08827,0.145413,11.2096,338.36,5.15243
+orig,original 8-in rev-2 blade on the A hub,1.0,3.8,0.31064,0.08175,0.134671,11.048,357.16,5.03691
+orig,original 8-in rev-2 blade on the A hub,1.0,4.0,0.2996,0.0749,0.123393,10.8353,375.96,4.85798
+orig,original 8-in rev-2 blade on the A hub,1.0,4.2,0.28532,0.06793,0.111916,10.6123,394.75,4.62643
+orig,original 8-in rev-2 blade on the A hub,1.0,4.4,0.26794,0.06089,0.100318,10.3977,413.55,4.34448
+orig,original 8-in rev-2 blade on the A hub,1.0,4.6,0.24796,0.0539,0.088802,10.1684,432.35,4.02057
+orig,original 8-in rev-2 blade on the A hub,1.0,4.8,0.22568,0.04702,0.077457,9.9198,451.15,3.6594
+orig,original 8-in rev-2 blade on the A hub,1.0,5.0,0.20113,0.04023,0.06627,9.6452,469.95,3.2613
+orig,original 8-in rev-2 blade on the A hub,1.0,5.2,0.17405,0.03347,0.05514,9.3449,488.74,2.82213
+orig,original 8-in rev-2 blade on the A hub,1.0,5.4,0.14423,0.02671,0.044001,9.0236,507.54,2.33862
+orig,original 8-in rev-2 blade on the A hub,1.0,5.6,0.11164,0.01994,0.032842,8.6816,526.34,1.81021
+orig,original 8-in rev-2 blade on the A hub,1.0,5.8,0.07376,0.01272,0.020952,8.2859,545.14,1.19607
+orig,original 8-in rev-2 blade on the A hub,1.0,6.0,0.0303,0.00505,0.008321,7.8316,563.93,0.49138
+orig,original 8-in rev-2 blade on the A hub,1.0,6.2,-0.01706,-0.00275,-0.004533,7.3459,582.73,-0.2766
+orig,original 8-in rev-2 blade on the A hub,1.0,6.4,-0.06818,-0.01065,-0.017551,6.8363,601.53,-1.10555
+orig,original 8-in rev-2 blade on the A hub,1.0,6.6,-0.12283,-0.01861,-0.030658,6.3055,620.33,-1.99157
+orig,original 8-in rev-2 blade on the A hub,1.0,6.8,-0.18119,-0.02665,-0.043896,5.7507,639.13,-2.93789
+orig,original 8-in rev-2 blade on the A hub,1.0,7.0,-0.24724,-0.03532,-0.058186,5.0991,657.92,-4.00889
+orig,original 8-in rev-2 blade on the A hub,1.25,0.1,0.00513,0.05129,0.132019,7.4147,11.75,0.16242
+orig,original 8-in rev-2 blade on the A hub,1.25,0.2,0.01046,0.05228,0.134572,7.4149,23.5,0.33113
+orig,original 8-in rev-2 blade on the A hub,1.25,0.4,0.02234,0.05585,0.143749,7.586,46.99,0.70743
+orig,original 8-in rev-2 blade on the A hub,1.25,0.6,0.03669,0.06116,0.157418,7.9078,70.49,1.16205
+orig,original 8-in rev-2 blade on the A hub,1.25,0.8,0.05544,0.0693,0.178376,8.3851,93.99,1.75567
+orig,original 8-in rev-2 blade on the A hub,1.25,1.0,0.08386,0.08386,0.215867,9.1187,117.49,2.65584
+orig,original 8-in rev-2 blade on the A hub,1.25,1.2,0.12789,0.10657,0.274331,10.3374,140.98,4.05016
+orig,original 8-in rev-2 blade on the A hub,1.25,1.4,0.19144,0.13674,0.35198,12.1621,164.48,6.06264
+orig,original 8-in rev-2 blade on the A hub,1.25,1.6,0.26393,0.16495,0.424602,14.7883,187.98,8.3583
+orig,original 8-in rev-2 blade on the A hub,1.25,1.8,0.28223,0.1568,0.403607,15.8556,211.48,8.93816
+orig,original 8-in rev-2 blade on the A hub,1.25,2.0,0.2957,0.14785,0.380579,16.5962,234.97,9.36465
+orig,original 8-in rev-2 blade on the A hub,1.25,2.2,0.31081,0.14128,0.363659,17.2371,258.47,9.84313
+orig,original 8-in rev-2 blade on the A hub,1.25,2.4,0.32033,0.13347,0.343569,17.5866,281.97,10.14476
+orig,original 8-in rev-2 blade on the A hub,1.25,2.6,0.32702,0.12578,0.323754,17.793,305.46,10.35632
+orig,original 8-in rev-2 blade on the A hub,1.25,2.8,0.33246,0.11874,0.305634,17.949,328.96,10.52875
+orig,original 8-in rev-2 blade on the A hub,1.25,3.0,0.33615,0.11205,0.288424,18.0545,352.46,10.64559
+orig,original 8-in rev-2 blade on the A hub,1.25,3.2,0.3373,0.10541,0.271321,18.0289,375.96,10.68194
+orig,original 8-in rev-2 blade on the A hub,1.25,3.4,0.33678,0.09905,0.254972,17.9164,399.45,10.66564
+orig,original 8-in rev-2 blade on the A hub,1.25,3.6,0.33429,0.09286,0.239026,17.7237,422.95,10.58679
+orig,original 8-in rev-2 blade on the A hub,1.25,3.8,0.32935,0.08667,0.2231,17.4931,446.45,10.43039
+orig,original 8-in rev-2 blade on the A hub,1.25,4.0,0.32197,0.08049,0.207197,17.2522,469.95,10.19668
+orig,original 8-in rev-2 blade on the A hub,1.25,4.2,0.31192,0.07427,0.191168,17.0197,493.44,9.87827
+orig,original 8-in rev-2 blade on the A hub,1.25,4.4,0.29974,0.06812,0.175351,16.7789,516.94,9.49245
+orig,original 8-in rev-2 blade on the A hub,1.25,4.6,0.2847,0.06189,0.159313,16.4766,540.44,9.01626
+orig,original 8-in rev-2 blade on the A hub,1.25,4.8,0.26585,0.05539,0.142568,16.0851,563.93,8.41936
+orig,original 8-in rev-2 blade on the A hub,1.25,5.0,0.24417,0.04883,0.125703,15.6441,587.43,7.73269
+orig,original 8-in rev-2 blade on the A hub,1.25,5.2,0.21965,0.04224,0.108731,15.1643,610.93,6.9562
+orig,original 8-in rev-2 blade on the A hub,1.25,5.4,0.1924,0.03563,0.091712,14.6483,634.43,6.09305
+orig,original 8-in rev-2 blade on the A hub,1.25,5.6,0.1622,0.02897,0.074558,14.0921,657.92,5.13688
+orig,original 8-in rev-2 blade on the A hub,1.25,5.8,0.12876,0.0222,0.057146,13.4884,681.42,4.07787
+orig,original 8-in rev-2 blade on the A hub,1.25,6.0,0.09207,0.01535,0.0395,12.8421,704.92,2.91581
+orig,original 8-in rev-2 blade on the A hub,1.25,6.2,0.05038,0.00813,0.020916,12.1261,728.42,1.59547
+orig,original 8-in rev-2 blade on the A hub,1.25,6.4,0.00374,0.00058,0.001505,11.3419,751.91,0.11848
+orig,original 8-in rev-2 blade on the A hub,1.25,6.6,-0.04686,-0.0071,-0.018275,10.5099,775.41,-1.48397
+orig,original 8-in rev-2 blade on the A hub,1.25,6.8,-0.1016,-0.01494,-0.03846,9.6286,798.91,-3.21764
+orig,original 8-in rev-2 blade on the A hub,1.25,7.0,-0.16236,-0.02319,-0.059702,8.6462,822.4,-5.14169
+orig,original 8-in rev-2 blade on the A hub,1.5,0.1,0.00518,0.05183,0.192123,10.6552,14.1,0.28365
+orig,original 8-in rev-2 blade on the A hub,1.5,0.2,0.01066,0.05331,0.197587,10.6508,28.2,0.58343
+orig,original 8-in rev-2 blade on the A hub,1.5,0.4,0.02326,0.05815,0.215545,10.9006,56.39,1.2729
+orig,original 8-in rev-2 blade on the A hub,1.5,0.6,0.03951,0.06585,0.244066,11.3993,84.59,2.162
+orig,original 8-in rev-2 blade on the A hub,1.5,0.8,0.0635,0.07938,0.294217,12.2232,112.79,3.475
+orig,original 8-in rev-2 blade on the A hub,1.5,1.0,0.10027,0.10027,0.371668,13.697,140.98,5.48723
+orig,original 8-in rev-2 blade on the A hub,1.5,1.2,0.15358,0.12798,0.474377,15.7743,169.18,8.40431
+orig,original 8-in rev-2 blade on the A hub,1.5,1.4,0.22453,0.16038,0.594457,19.0888,197.38,12.28701
+orig,original 8-in rev-2 blade on the A hub,1.5,1.6,0.27888,0.1743,0.646082,22.4873,225.57,15.26178
+orig,original 8-in rev-2 blade on the A hub,1.5,1.8,0.2965,0.16472,0.610561,24.1757,253.77,16.22553
+orig,original 8-in rev-2 blade on the A hub,1.5,2.0,0.30923,0.15461,0.5731,24.887,281.97,16.92225
+orig,original 8-in rev-2 blade on the A hub,1.5,2.2,0.31969,0.14531,0.538633,25.3981,310.16,17.49498
+orig,original 8-in rev-2 blade on the A hub,1.5,2.4,0.32842,0.13684,0.507226,25.794,338.36,17.97256
+orig,original 8-in rev-2 blade on the A hub,1.5,2.6,0.335,0.12885,0.47759,26.0161,366.56,18.33269
+orig,original 8-in rev-2 blade on the A hub,1.5,2.8,0.34,0.12143,0.4501,26.1645,394.75,18.60651
+orig,original 8-in rev-2 blade on the A hub,1.5,3.0,0.34347,0.11449,0.424377,26.224,422.95,18.79621
+orig,original 8-in rev-2 blade on the A hub,1.5,3.2,0.3458,0.10806,0.40055,26.1338,451.15,18.92363
+orig,original 8-in rev-2 blade on the A hub,1.5,3.4,0.34704,0.10207,0.378338,25.9543,479.34,18.99139
+orig,original 8-in rev-2 blade on the A hub,1.5,3.6,0.34627,0.09619,0.356533,25.7221,507.54,18.94961
+orig,original 8-in rev-2 blade on the A hub,1.5,3.8,0.34297,0.09026,0.334548,25.4574,535.74,18.76894
+orig,original 8-in rev-2 blade on the A hub,1.5,4.0,0.33659,0.08415,0.311908,25.1433,563.93,18.41976
+orig,original 8-in rev-2 blade on the A hub,1.5,4.2,0.32751,0.07798,0.289039,24.8166,592.13,17.92268
+orig,original 8-in rev-2 blade on the A hub,1.5,4.4,0.31625,0.07187,0.266414,24.43,620.33,17.30643
+orig,original 8-in rev-2 blade on the A hub,1.5,4.6,0.30269,0.0658,0.243909,23.9776,648.53,16.56471
+orig,original 8-in rev-2 blade on the A hub,1.5,4.8,0.28673,0.05974,0.221418,23.4513,676.72,15.69104
+orig,original 8-in rev-2 blade on the A hub,1.5,5.0,0.2683,0.05366,0.198897,22.8663,704.92,14.68233
+orig,original 8-in rev-2 blade on the A hub,1.5,5.2,0.24615,0.04734,0.175458,22.1932,733.12,13.4702
+orig,original 8-in rev-2 blade on the A hub,1.5,5.4,0.2206,0.04085,0.151427,21.441,761.31,12.07245
+orig,original 8-in rev-2 blade on the A hub,1.5,5.6,0.19179,0.03425,0.126947,20.615,789.51,10.49563
+orig,original 8-in rev-2 blade on the A hub,1.5,5.8,0.15942,0.02749,0.101882,19.7101,817.71,8.72415
+orig,original 8-in rev-2 blade on the A hub,1.5,6.0,0.12364,0.02061,0.076382,18.7362,845.9,6.76611
+orig,original 8-in rev-2 blade on the A hub,1.5,6.2,0.08431,0.0136,0.050403,17.6927,874.1,4.61367
+orig,original 8-in rev-2 blade on the A hub,1.5,6.4,0.04133,0.00646,0.023936,16.5808,902.3,2.26171
+orig,original 8-in rev-2 blade on the A hub,1.5,6.6,-0.00529,-0.0008,-0.002969,15.4022,930.49,-0.28929
+orig,original 8-in rev-2 blade on the A hub,1.5,6.8,-0.05568,-0.00819,-0.030352,14.1559,958.69,-3.04717
+orig,original 8-in rev-2 blade on the A hub,1.5,7.0,-0.11145,-0.01592,-0.059017,12.7819,986.89,-6.09915
+orig,original 8-in rev-2 blade on the A hub,2.0,0.1,0.00531,0.05314,0.350192,18.848,18.8,0.68935
+orig,original 8-in rev-2 blade on the A hub,2.0,0.2,0.01111,0.05556,0.366129,18.8207,37.6,1.44145
+orig,original 8-in rev-2 blade on the A hub,2.0,0.4,0.02544,0.06359,0.419033,19.2708,75.19,3.29947
+orig,original 8-in rev-2 blade on the A hub,2.0,0.6,0.04573,0.07622,0.502269,20.2998,112.79,5.93231
+orig,original 8-in rev-2 blade on the A hub,2.0,0.8,0.07641,0.09552,0.629426,22.2406,150.38,9.91222
+orig,original 8-in rev-2 blade on the A hub,2.0,1.0,0.12045,0.12045,0.793691,25.4055,187.98,15.62383
+orig,original 8-in rev-2 blade on the A hub,2.0,1.2,0.18448,0.15373,1.013042,30.347,225.57,23.93014
+orig,original 8-in rev-2 blade on the A hub,2.0,1.4,0.24971,0.17836,1.175334,36.4178,263.17,32.3911
+orig,original 8-in rev-2 blade on the A hub,2.0,1.6,0.28915,0.18072,1.19088,41.3142,300.77,37.50803
+orig,original 8-in rev-2 blade on the A hub,2.0,1.8,0.30512,0.16951,1.117007,43.9265,338.36,39.579
+orig,original 8-in rev-2 blade on the A hub,2.0,2.0,0.31683,0.15842,1.04391,45.0064,375.96,41.09882
+orig,original 8-in rev-2 blade on the A hub,2.0,2.2,0.32695,0.14861,0.979302,45.7502,413.55,42.41071
+orig,original 8-in rev-2 blade on the A hub,2.0,2.4,0.3357,0.13987,0.921719,46.3062,451.15,43.54577
+orig,original 8-in rev-2 blade on the A hub,2.0,2.6,0.34304,0.13194,0.869419,46.7425,488.74,44.49782
+orig,original 8-in rev-2 blade on the A hub,2.0,2.8,0.34866,0.12452,0.820559,46.9933,526.34,45.22768
+orig,original 8-in rev-2 blade on the A hub,2.0,3.0,0.3528,0.1176,0.774944,46.9522,563.93,45.76443
+orig,original 8-in rev-2 blade on the A hub,2.0,3.2,0.35667,0.11146,0.734485,46.6213,601.53,46.26677
+orig,original 8-in rev-2 blade on the A hub,2.0,3.4,0.35917,0.10564,0.696111,46.2286,639.13,46.59011
+orig,original 8-in rev-2 blade on the A hub,2.0,3.6,0.35897,0.09971,0.657074,45.8588,676.72,46.56433
+orig,original 8-in rev-2 blade on the A hub,2.0,3.8,0.3562,0.09374,0.617693,45.4908,714.32,46.20541
+orig,original 8-in rev-2 blade on the A hub,2.0,4.0,0.35105,0.08776,0.578315,45.0307,751.91,45.5366
+orig,original 8-in rev-2 blade on the A hub,2.0,4.2,0.34376,0.08185,0.539338,44.4591,789.51,44.59097
+orig,original 8-in rev-2 blade on the A hub,2.0,4.4,0.3344,0.076,0.500815,43.7726,827.1,43.37766
+orig,original 8-in rev-2 blade on the A hub,2.0,4.6,0.32281,0.07018,0.462433,42.9617,864.7,41.87382
+orig,original 8-in rev-2 blade on the A hub,2.0,4.8,0.30883,0.06434,0.423978,42.0134,902.3,40.06089
+orig,original 8-in rev-2 blade on the A hub,2.0,5.0,0.29236,0.05847,0.385314,40.9445,939.89,37.92465
+orig,original 8-in rev-2 blade on the A hub,2.0,5.2,0.27326,0.05255,0.34628,39.7537,977.49,35.44602
+orig,original 8-in rev-2 blade on the A hub,2.0,5.4,0.25131,0.04654,0.306678,38.438,1015.08,32.59966
+orig,original 8-in rev-2 blade on the A hub,2.0,5.6,0.22639,0.04043,0.266397,36.9959,1052.68,29.36662
+orig,original 8-in rev-2 blade on the A hub,2.0,5.8,0.19752,0.03405,0.224406,35.4061,1090.27,25.62111
+orig,original 8-in rev-2 blade on the A hub,2.0,6.0,0.16472,0.02745,0.180905,33.6756,1127.87,21.36679
+orig,original 8-in rev-2 blade on the A hub,2.0,6.2,0.12831,0.0207,0.136377,31.8148,1165.47,16.64447
+orig,original 8-in rev-2 blade on the A hub,2.0,6.4,0.08807,0.01376,0.090678,29.82,1203.06,11.42394
+orig,original 8-in rev-2 blade on the A hub,2.0,6.6,0.04395,0.00666,0.043886,27.6938,1240.66,5.70168
+orig,original 8-in rev-2 blade on the A hub,2.0,6.8,-0.0042,-0.00062,-0.004074,25.4355,1278.25,-0.54537
+orig,original 8-in rev-2 blade on the A hub,2.0,7.0,-0.05777,-0.00825,-0.054379,22.9564,1315.85,-7.49316

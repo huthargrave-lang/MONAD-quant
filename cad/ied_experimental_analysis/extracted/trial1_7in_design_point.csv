@@ -1,0 +1,15 @@
+quantity,value,unit
+design flow velocity,2.2,m/s
+tip radius,88.89999999999999,mm
+hub radius,29.8,mm
+blades,3,-
+rotor speed,989.8800840543522,rpm
+tip-speed ratio,4.188806363636362,-
+shaft torque,0.49946113226469274,N m
+water power,132.00275736859498,W
+Cp,0.3922201475381887,-
+Cq = Cp / TSR,0.09363530167999859,-
+shaft power,51.77414097055805,W
+polar (unidentified section),"CL 1.0, CD 0.0127 at alpha 5 deg, Re 2e5",
+rho / nu,998.6 / 1.053e-06,kg/m3 / m2/s
+lambda_run (exported cell; derivation not recoverable),6.493,-

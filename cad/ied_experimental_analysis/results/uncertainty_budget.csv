@@ -1,0 +1,16 @@
+source,basis,magnitude,affects,effect
+"revolution count, resolution",measured (counts recorded in 0.5-rev steps),+-0.25 rev,unloaded rpm and TSR,2.5 to 3.6 %
+"revolution count, start/stop phase judgement",assumed scenario,+-0.5 rev,unloaded rpm and TSR,5.0 to 7.1 %
+timing,measured stamps (0.01 s); scenario +-1 video frame at 30 fps at each end,+-0.047 s,velocity and rpm (cancels in TSR),0.5 to 1.1 %
+distance 1.5 m,assumed scenario (tolerance not recorded),+-0.02 m,"velocity (+), TSR (-)",1.3 %
+"flow velocity representativeness (tow/float method, spin-up, wall/wake effects)",assumed scenario,+-10 %,available power,+33 / -27 %
+"  -> same, effect on the electrical upper bound",derived,+-10 % velocity,bound P_elec,+35..36 % / -29..-28 %
+generator calibration coefficient c,"measured (bench, 18 loaded points)",95 % CI 3.473e-05..3.565e-05,electrical power at a given rpm,+-1.3 % (fit); point scatter 4.7 % (1 sigma)
+meter response at 5.8-37 Hz electrical,unknown (instrument not recorded),-,open-circuit and loaded voltages,"systematic, unquantified"
+internal resistance / generator torque coefficient,measured range (bench) to manufacturer-chart scenario,k 6.290e-04..7.860e-04 N m/rpm (R_i 4.9..7.5 ohm),bound P_elec,+7 % / -19 %
+water temperature 15-25 C,assumed (not recorded),"rho 997-999, nu 0.89-1.14e-6",Re; available power,Re +-13 %; power +-0.1 %
+hydrodynamic model (BEM) at design Reynolds numbers,"model, v3 report",-30 / +10 %,rotor power,not used here
+Reynolds-number extrapolation,data coverage,test Re 3960-46472; polars 2e4-5e5,any BEM result,not quantifiable: replaced by physical bounds
+generator no-load (iron + bearing) loss,assumed model value / manufacturer no-load-current upper bound,0.32..2.15 W at 516 rpm (scaled rpm^1.5),share of the bound shaft power,5 to 64 % (lowers output; not in the bound)
+GL60 cogging torque,"inferred from the GL60 II listing, never measured",24 mN m,self-starting under load,decisive; must be measured
+test-rig bearing friction (unloaded pool test),unknown,-,measured unloaded rpm,lowers it below the hydrodynamic runaway
