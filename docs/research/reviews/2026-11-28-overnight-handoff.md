@@ -376,3 +376,102 @@
   `test_data_inventory`, `test_front_door_links`, `test_reproduce_recomputations`): 165 OK;
   `tutorial_check docs/REPRODUCE.md` passes; links clean.
 - Next: a seventh, narrower review of `26a8083..a7f0771`, then final verification from 06:30 ET.
+
+### C14 — 2026-11-28 ~11:30 UTC (06:30 ET) — seventh review round closed, final verification run
+
+- A seventh review (2 reviewers, 7 verifiers) of `26a8083..a7f0771`: 6 findings confirmed and fixed
+  in `958c335` and `6f43e77`, 1 refuted.
+  - `relative` now pairs only *diagnostic* runs by role. `tools/domain_search.py latest()` itself
+    judges searches against exact beta-exposure replays and reuses a reference run's 2x benchmark
+    for a cost stress; both reproduce the recorded verdicts and are accepted again. A leave-one-out
+    or weights diagnostic still pairs only with its own benchmark. Without `--prior`, the declared
+    prior is read from every run given (an all-flat run's prior had been dropped).
+  - R22's test runs the vol-matched recipe in any clone, checks each cited p-value at the block and
+    of the kind its cell names, and holds the findings the Shows paragraph names; `F404712` (block
+    63 is 0.9678 against a recorded 0.98) and `F404733` (block 20 is 0.4150, printed 0.41) are named
+    as edge cases. Eighteen mutations of the index each fail it.
+- An eighth review of `958c335..6f43e77` was started and did not run (a usage limit stopped both
+  reviewers); those two commits have had no independent review.
+
+## Handoff — written 2026-12-11 20:35 UTC (15:35 ET)
+
+**This handoff is late.** The session stopped after the final verification on 2026-11-28 (about
+11:30 UTC, 06:30 ET) and resumed on 2026-12-11. No work was done in between. The owner has since
+authorized the push.
+
+### Branch and worktree
+
+- `claude/fervent-heisenberg-6wcaxi`, 57 commits on `development` @ `8c49117` (which has not moved),
+  in `/home/user/MONAD-quant`. Verified HEAD `6f43e77`; this section is the only later change.
+  Pushed to `origin` on the owner's go-ahead; no pull request has been opened.
+- Working tree clean. Nothing restricted, private or generated is committed (secret scan on every
+  commit; `local_research_data/`, `*.db` and logs stay ignored). No `live/`, `config.py`,
+  `config_modules/` or `context_map.json` edit; no research verdict or frozen protocol changed.
+- Disposable verification clones outside the repo: `/root/verify/` (CI-like clones, logs, a Python
+  3.11 venv) and `/home/user/repro-audit/`; `/root/MONAD-quant` links to the last CI-like clone.
+
+### What an outside researcher can now do
+
+1. **Find a study by the problem it solves:** the problem maps in the README and the compendium,
+   LESSONS by topic, and glossary terms for each method.
+2. **Run four tutorials offline from a clean checkout:** a point-in-time index revision traced to a
+   corporate-action outcome; counting every trial (verify and deflate the ledger); execution
+   assumptions (a bracket's break-even win rate after costs); choosing the benchmark. Every block's
+   output is pinned and checked by `tests/test_tutorials.py`.
+3. **Trace conclusions to evidence:** `docs/REPRODUCE.md` has 22 entries (R1–R22), each saying what
+   it needs, shows and does not show, and classifies all 194 study writeups. `tools/trial_ledger.py
+   relative` re-judges a recorded search against its benchmark from the committed ledger alone;
+   24 of 25 recorded daily verdicts recompute (R22), and a test re-runs all 25 on every run.
+4. **Tell which results they can reproduce with their data:** each entry is labelled committed,
+   private, public network, synthetic or not obtainable; a table maps the 31 private data sets to
+   the 219 trials, families, entries, findings and writeups they unlock; `tools/data_inventory.py`
+   says which are present; 31 entry points exit 2 with the reason and remedy when data is missing
+   or altered, instead of a traceback.
+
+### What was verified, at `6f43e77`
+
+- **Full suite**, fresh CI-like clone with CI's own layout and install list, **Python 3.11** (CI's
+  interpreter): **3,805 tests OK, 85 skipped**, 1,701 s. Python 3.13 was last run in full at
+  `3138651` (3,794 OK, 85 skipped); the 3.13 run at `6f43e77` did not happen.
+- **Offline fresh clone** (`unshare -n`, empty private `/tmp`): tutorials 1–4 and
+  `docs/REPRODUCE.md` pass `tests/tutorial_check.py` (15/8/3/7 and 23 blocks run), checkout unchanged.
+- `ctx web --lint` 0 problems; `ctx health` 100/100; `ctx drift` 0 problems (2 unknowns: the
+  ignored experiments ledger and per-user memory); front-door links and the h38 commit-subject
+  audit pass.
+- Seven review rounds, each finding reproduced before it was fixed; refuted findings are recorded
+  in the checkpoints above.
+
+### Decisions made
+
+- No verdict or protocol changed: F241's superseded headline got a dated note, its text untouched.
+- Cited line numbers kept true: edits to README, VISION, compendium and METHODS stay within their
+  lines; new code goes below cited lines; dated records that cite since-moved lines were left as
+  history.
+- Vol-matched comparisons (tutorial 4 step 5, R22's `F404737`/`F404738`) recover the cash leg from
+  the ledger's turn-of-month trial and are labelled post-hoc diagnostics.
+- The R22 test always runs (about 45 s on four workers): a guard its environment can disable is a
+  limitation, not a test (CI's own note).
+- `screener_lab refresh` still exits 0 offline with an all-OFF snapshot: it feeds the public site.
+
+### Owner items
+
+1. Open a pull request into `development` if wanted (the branch is pushed; CI will run on it).
+2. The two latest commits (`958c335`, `6f43e77`) had no independent review (round eight did not run).
+3. Forward-watch logs for H366200/H366201 were last committed 2026-10-10, with no `window_open` line.
+4. Where a family forms one cluster, SR0 is 0 and the declared prior never moves the DSR (R22 names
+   the 13 rows); the recorded DSRs share this.
+5. `ctx health` exits 0 even when it reports problems; gating CI on it is a policy choice.
+6. Dated records cite lines that have since moved (`RESEARCH_WEB.md:2008`,
+   `reeval/decisions.jsonl:63`, the 2026-10-30 factcheck docs).
+7. `relative` does not print `F404729`'s v2 gate statistic (`p_gate`).
+
+### The single best remaining task
+
+**Fresh-replay the index against today's vendor data, in a session whose network allows the
+public data hosts** (`query1.finance.yahoo.com`, `fred.stlouisfed.org`, `www.sec.gov`, all refused
+here). Every "Verified here" line in `docs/REPRODUCE.md` is an offline check: committed inputs, or
+a clean refusal when they are absent. That answers "can I re-run it?" but not the next question an
+outside researcher asks, "does it survive *my* download?". For each entry labelled public network,
+and each private-tier study whose tool refetches when its snapshot is absent, run its command in a
+fresh clone, compare the result with the recorded figure, and add a dated fresh-replay line
+(agrees, or differs by how much, noting the vendor's revision).
