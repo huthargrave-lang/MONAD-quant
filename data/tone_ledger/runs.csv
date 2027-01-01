@@ -591,3 +591,7 @@ run_utc,host,build,universe,source,state,documents,base
 2026-12-31T08:09:00+00:00,ci,tone_only,225,reddit,unavailable,0,
 2026-12-31T08:09:00+00:00,ci,tone_only,225,yahoo,live,4252,
 2026-12-31T08:09:00+00:00,ci,tone_only,225,stocktwits,degraded,6559,0.65
+2027-01-01T08:25:29+00:00,ci,tone_only,225,bloomberg,live,102,
+2027-01-01T08:25:29+00:00,ci,tone_only,225,reddit,unavailable,0,
+2027-01-01T08:25:29+00:00,ci,tone_only,225,yahoo,live,4281,
+2027-01-01T08:25:29+00:00,ci,tone_only,225,stocktwits,degraded,6561,0.6523
